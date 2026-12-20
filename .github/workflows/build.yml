@@ -20,11 +20,15 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
-      - name: Install Capacitor & add Android
+      - name: Install Capacitor, BLE plugin & add Android
         run: |
-          npm install --no-audit --no-fund @capacitor/core@8.6.2 @capacitor/cli@8.6.2 @capacitor/android@8.6.2
+          npm install --no-audit --no-fund \
+            @capacitor/core@8.6.2 \
+            @capacitor/cli@8.6.2 \
+            @capacitor/android@8.6.2 \
+            @capgo/capacitor-bluetooth-low-energy@8
           npx cap add android
-          npx cap copy android
+          npx cap sync android
 
       - name: Apply custom Android icon
         run: |
@@ -93,11 +97,22 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Install Capacitor & add iOS
+      - name: Install Capacitor, BLE plugin & add iOS
         run: |
-          npm install --no-audit --no-fund @capacitor/core@8.6.2 @capacitor/cli@8.6.2 @capacitor/ios@8.6.2
+          npm install --no-audit --no-fund \
+            @capacitor/core@8.6.2 \
+            @capacitor/cli@8.6.2 \
+            @capacitor/ios@8.6.2 \
+            @capgo/capacitor-bluetooth-low-energy@8
           npx cap add ios
-          npx cap copy ios
+          npx cap sync ios
+
+      - name: Add iOS Bluetooth permission description
+        run: |
+          /usr/libexec/PlistBuddy -c "Add :NSBluetoothAlwaysUsageDescription string MR. UNO uses Bluetooth to connect two nearby phones for local multiplayer." ios/App/App/Info.plist 2>/dev/null || \
+          /usr/libexec/PlistBuddy -c "Set :NSBluetoothAlwaysUsageDescription MR. UNO uses Bluetooth to connect two nearby phones for local multiplayer." ios/App/App/Info.plist
+          /usr/libexec/PlistBuddy -c "Add :NSBluetoothPeripheralUsageDescription string MR. UNO uses Bluetooth to host a local multiplayer game." ios/App/App/Info.plist 2>/dev/null || \
+          /usr/libexec/PlistBuddy -c "Set :NSBluetoothPeripheralUsageDescription MR. UNO uses Bluetooth to host a local multiplayer game." ios/App/App/Info.plist
 
       - name: Apply custom iOS icon
         run: |
