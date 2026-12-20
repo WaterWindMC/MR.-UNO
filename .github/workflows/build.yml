@@ -22,7 +22,7 @@ jobs:
 
       - name: Install Capacitor & build debug APK
         run: |
-          npm install --no-audit --no-fund @capacitor/core @capacitor/cli @capacitor/android
+          npm install --no-audit --no-fund @capacitor/core@8.6.2 @capacitor/cli@8.6.2 @capacitor/android@8.6.2
           npx cap add android
           npx cap copy android
           cd android
@@ -48,7 +48,7 @@ jobs:
 
       - name: Install Capacitor & build unsigned IPA
         run: |
-          npm install --no-audit --no-fund @capacitor/core @capacitor/cli @capacitor/ios
+          npm install --no-audit --no-fund @capacitor/core@8.6.2 @capacitor/cli@8.6.2 @capacitor/ios@8.6.2
           npx cap add ios
           npx cap copy ios
 
