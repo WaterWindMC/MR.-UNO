@@ -20,11 +20,58 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
-      - name: Install Capacitor & build debug APK
+      - name: Install Capacitor & add Android
         run: |
           npm install --no-audit --no-fund @capacitor/core@8.6.2 @capacitor/cli@8.6.2 @capacitor/android@8.6.2
           npx cap add android
           npx cap copy android
+
+      - name: Apply custom Android icon
+        run: |
+          python3 -m venv "$RUNNER_TEMP/imgvenv"
+          "$RUNNER_TEMP/imgvenv/bin/pip" install -q pillow
+          "$RUNNER_TEMP/imgvenv/bin/python" - <<'PY'
+          import glob, os
+          from PIL import Image
+
+          candidates = ["assets/icon.png", "assets/icon.jpg", "assets/icon.jpeg", "assets/icon.webp"]
+          src_path = next((p for p in candidates if os.path.isfile(p)), None)
+          if not src_path:
+              raise SystemExit("No icon found in assets/ (expected icon.png, icon.jpg, icon.jpeg, or icon.webp)")
+
+          src = Image.open(src_path).convert("RGB")
+          w, h = src.size
+          side = min(w, h)
+          left = (w - side) // 2
+          top = (h - side) // 2
+          src = src.crop((left, top, left + side, top + side))
+          bg_color = src.getpixel((4, 4))
+
+          paths = glob.glob("android/app/src/main/res/mipmap-*/ic_launcher*.png")
+          if not paths:
+              raise SystemExit("No Android launcher PNGs found!")
+
+          for path in paths:
+              with Image.open(path) as existing:
+                  target_size = existing.size
+              name = os.path.basename(path)
+              if "background" in name:
+                  out = Image.new("RGB", target_size, bg_color)
+              elif "foreground" in name:
+                  canvas = Image.new("RGBA", target_size, (*bg_color, 255))
+                  fg_size = int(min(target_size) * 0.72)
+                  resized = src.resize((fg_size, fg_size), Image.Resampling.LANCZOS)
+                  offset = ((target_size[0] - fg_size) // 2, (target_size[1] - fg_size) // 2)
+                  canvas.paste(resized, offset)
+                  out = canvas
+              else:
+                  out = src.resize(target_size, Image.Resampling.LANCZOS)
+              out.save(path, "PNG")
+              print(f"Updated {path} ({target_size[0]}x{target_size[1]})")
+          PY
+
+      - name: Build debug APK
+        run: |
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
@@ -46,12 +93,46 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Install Capacitor & build unsigned IPA
+      - name: Install Capacitor & add iOS
         run: |
           npm install --no-audit --no-fund @capacitor/core@8.6.2 @capacitor/cli@8.6.2 @capacitor/ios@8.6.2
           npx cap add ios
           npx cap copy ios
 
+      - name: Apply custom iOS icon
+        run: |
+          python3 -m venv "$RUNNER_TEMP/imgvenv"
+          "$RUNNER_TEMP/imgvenv/bin/pip" install -q pillow
+          "$RUNNER_TEMP/imgvenv/bin/python" - <<'PY'
+          import glob, os
+          from PIL import Image
+
+          candidates = ["assets/icon.png", "assets/icon.jpg", "assets/icon.jpeg", "assets/icon.webp"]
+          src_path = next((p for p in candidates if os.path.isfile(p)), None)
+          if not src_path:
+              raise SystemExit("No icon found in assets/ (expected icon.png, icon.jpg, icon.jpeg, or icon.webp)")
+
+          src = Image.open(src_path).convert("RGB")
+          w, h = src.size
+          side = min(w, h)
+          left = (w - side) // 2
+          top = (h - side) // 2
+          src = src.crop((left, top, left + side, top + side))
+
+          paths = glob.glob("ios/App/App/Assets.xcassets/AppIcon.appiconset/*.png")
+          if not paths:
+              raise SystemExit("No iOS AppIcon PNGs found!")
+
+          for path in paths:
+              with Image.open(path) as existing:
+                  target_size = existing.size
+              out = src.resize(target_size, Image.Resampling.LANCZOS)
+              out.save(path, "PNG")
+              print(f"Updated {path} ({target_size[0]}x{target_size[1]})")
+          PY
+
+      - name: Build unsigned IPA
+        run: |
           if [ -d "ios/App/App.xcworkspace" ]; then
             TARGET_FLAG="-workspace ios/App/App.xcworkspace"
           else
