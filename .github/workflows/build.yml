@@ -20,6 +20,20 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
+      - name: Install Supabase JS & write client config
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          npm install --no-audit --no-fund @supabase/supabase-js@2
+          mkdir -p www
+          cat <<EOF > www/supabase-config.js
+          window.SUPABASE_CONFIG = {
+            url: "${SUPABASE_URL}",
+            publishableKey: "${SUPABASE_PUBLISHABLE_KEY}"
+          };
+          EOF
+
       - name: Install Capacitor, BLE plugin & add Android
         run: |
           npm install --no-audit --no-fund \
@@ -97,6 +111,20 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Install Supabase JS & write client config
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          npm install --no-audit --no-fund @supabase/supabase-js@2
+          mkdir -p www
+          cat <<EOF > www/supabase-config.js
+          window.SUPABASE_CONFIG = {
+            url: "${SUPABASE_URL}",
+            publishableKey: "${SUPABASE_PUBLISHABLE_KEY}"
+          };
+          EOF
+
       - name: Install Capacitor, BLE plugin & add iOS
         run: |
           npm install --no-audit --no-fund \
@@ -161,7 +189,7 @@ jobs:
             -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_IDENTITY="" \
             build
 
           mkdir -p Payload
