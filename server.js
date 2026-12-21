@@ -134,7 +134,8 @@ io.on('connection', (socket) => {
       if (seat !== 0) return socket.emit('ROOM_ERR', 'Only the host can start the game');
       room.started = true;
       if (action.deckMode) room.deckMode = action.deckMode;
-      io.to(room.code).emit('GAME_ACTION', action);
+      // Host already emits gameStarted locally in net.js; notify peers only.
+      socket.to(room.code).emit('GAME_ACTION', action);
       broadcastLobby(room);
       return;
     }
