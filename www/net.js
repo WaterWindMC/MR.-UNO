@@ -151,13 +151,18 @@
   const transports = new Map();
   let socket = null;
 
+  function syncHostFromLobby() {
+    const me = netState.players.find(p => p && p.seat === netState.seat);
+    netState.isHost = me ? Boolean(me.isHost) : (netState.seat === 0);
+  }
+
   function applyLobbyPayload(data) {
     if (!data || typeof data !== 'object') return;
     if (data.code) netState.roomCode = cleanCode(data.code);
     if (typeof data.started === 'boolean') netState.started = data.started;
+    if (data.deckMode) netState.deckMode = data.deckMode;
     if (Array.isArray(data.players)) netState.players = data.players;
-    const me = netState.players.find(p => p && p.seat === netState.seat);
-    netState.isHost = me ? Boolean(me.isHost) : (netState.seat === 0);
+    syncHostFromLobby();
     emitLocal('roomUpdate', { ...netState });
     renderLobby();
   }
@@ -240,7 +245,7 @@
         netState.roomCode = cleanCode(data.code);
         netState.sessionId = data.sessionId || null;
         netState.seat = typeof data.seat === 'number' ? data.seat : -1;
-        netState.isHost = netState.seat === 0;
+        syncHostFromLobby();
         netState.lastError = '';
         saveSession({
           code: netState.roomCode,
