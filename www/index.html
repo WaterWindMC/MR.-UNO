@@ -4718,7 +4718,38 @@
   <script src="icons.js"></script>
   <script src="net.js"></script>
   <script src="/socket.io/socket.io.js"></script>
-  <script src="icons.js"></script>
-  <script src="net.js"></script>
+<script src="icons.js"></script>
+<script src="net.js"></script>
+<script>
+(() => {
+  if (!window.UnoNet) return;
+
+  function launchOnlineMatch(payload = {}) {
+    const netState = window.UnoNet.getState();
+    const count = Math.max(2, (netState.players && netState.players.length) || 2);
+
+    const startScreen = document.getElementById('startScreen');
+    if (startScreen) startScreen.classList.add('hidden');
+
+    if (typeof window.startGame === 'function') {
+      window.startGame({ mode: 'online', players: count, deckMode: payload.deckMode || netState.deckMode });
+    } else if (typeof window.initGame === 'function') {
+      window.initGame(count, 'online');
+    } else {
+      const countInput = document.querySelector('[data-player-count], #playerCount');
+      if (countInput) countInput.value = String(count);
+      const playBtn = document.querySelector('#playVsAiBtn, #passPlayBtn, [data-start-game]');
+      if (playBtn) playBtn.click();
+    }
+  }
+
+  window.UnoNet.on('gameStarted', launchOnlineMatch);
+  window.UnoNet.on('stateUpdate', (state) => {
+    if (state && typeof window.applyNetState === 'function') window.applyNetState(state);
+  });
+})();
+</script>
+</body>
+</html>
 </body>
 </html>
