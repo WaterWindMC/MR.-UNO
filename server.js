@@ -1,3 +1,5 @@
+'use strict';
+
 const path = require('path');
 const express = require('express');
 const http = require('http');
@@ -6,21 +8,38 @@ const { Server } = require('socket.io');
 
 const app = express();
 const server = http.createServer(app);
-const io = new Server(server, { cors: { origin: '*' } });
+const io = new Server(server, {
+  cors: { origin: '*', methods: ['GET', 'POST'] },
+  transports: ['websocket', 'polling']
+});
 
-// Serves your existing Capacitor www/ folder directly
 app.use(express.static(path.join(__dirname, 'www')));
-app.get('/', (req, res) => {
+app.get('/health', (_req, res) => res.status(200).json({ ok: true }));
+app.get('/', (_req, res) => {
   res.sendFile(path.join(__dirname, 'www', 'index.html'));
 });
 
 const rooms = new Map();
-const makeCode = () => crypto.randomBytes(2).toString('hex').toUpperCase(); // e.g. 4F9A
+const MAX_PLAYERS = 10;
+
+function makeCode() {
+  let code = '';
+  do {
+    code = crypto.randomBytes(2).toString('hex').toUpperCase();
+  } while (rooms.has(code));
+  return code;
+}
+
+function cleanName(raw, fallback) {
+  const s = String(raw || '').trim().slice(0, 20);
+  return s || fallback;
+}
 
 function broadcastLobby(room) {
   io.to(room.code).emit('LOBBY_UPDATE', {
     code: room.code,
     started: room.started,
+    deckMode: room.deckMode,
     players: room.players.map((p, seat) => ({
       seat,
       name: p.name,
@@ -34,17 +53,19 @@ io.on('connection', (socket) => {
   let currentCode = null;
   let mySession = null;
 
-  socket.on('CREATE_ROOM', ({ name, deckMode = 'classic' }) => {
+  socket.on('CREATE_ROOM', ({ name, deckMode = 'classic' } = {}) => {
     const code = makeCode();
     mySession = crypto.randomUUID();
     const room = {
       code,
       started: false,
-      deckMode,
+      deckMode: deckMode === 'minecraft' ? 'minecraft' : 'classic',
+      lastGameState: null,
+      cleanupTimer: null,
       players: [{
         sessionId: mySession,
         socketId: socket.id,
-        name: String(name || 'Host').slice(0, 20),
+        name: cleanName(name, 'Host'),
         connected: true
       }]
     };
@@ -55,55 +76,114 @@ io.on('connection', (socket) => {
     broadcastLobby(room);
   });
 
-  socket.on('JOIN_ROOM', ({ code, name, sessionId }) => {
-    const room = rooms.get(String(code || '').toUpperCase().trim());
+  socket.on('JOIN_ROOM', ({ code, name, sessionId } = {}) => {
+    const clean = String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
+    const room = rooms.get(clean);
     if (!room) return socket.emit('ROOM_ERR', 'Room not found');
 
-    let p = sessionId ? room.players.find(x => x.sessionId === sessionId) : null;
+    if (room.cleanupTimer) {
+      clearTimeout(room.cleanupTimer);
+      room.cleanupTimer = null;
+    }
+
+    let p = sessionId ? room.players.find((x) => x.sessionId === sessionId) : null;
     if (p) {
       p.socketId = socket.id;
       p.connected = true;
+      if (name) p.name = cleanName(name, p.name);
       mySession = p.sessionId;
     } else {
-      if (room.players.length >= 10) return socket.emit('ROOM_ERR', 'Room full');
+      if (room.started) return socket.emit('ROOM_ERR', 'Match already started');
+      if (room.players.length >= MAX_PLAYERS) return socket.emit('ROOM_ERR', 'Room full');
       mySession = crypto.randomUUID();
       p = {
         sessionId: mySession,
         socketId: socket.id,
-        name: String(name || `Player ${room.players.length + 1}`).slice(0, 20),
+        name: cleanName(name, `Player ${room.players.length + 1}`),
         connected: true
       };
       room.players.push(p);
     }
+
     currentCode = room.code;
     socket.join(room.code);
-    socket.emit('ROOM_JOINED', { code: room.code, sessionId: mySession, seat: room.players.indexOf(p) });
+    const seat = room.players.indexOf(p);
+    socket.emit('ROOM_JOINED', { code: room.code, sessionId: mySession, seat });
     broadcastLobby(room);
+
+    if (room.started && room.lastGameState) {
+      socket.emit('GAME_ACTION', {
+        type: 'STATE_SYNC',
+        seat,
+        code: room.code,
+        state: room.lastGameState
+      });
+    }
   });
 
-  socket.on('GAME_ACTION', (payload) => {
+  socket.on('GAME_ACTION', (payload = {}) => {
     if (!currentCode) return;
-    socket.to(currentCode).emit('GAME_ACTION', payload);
-  });
-
-  socket.on('SEND_EMOJI', ({ icon }) => {
     const room = rooms.get(currentCode);
     if (!room) return;
-    const seat = room.players.findIndex(p => p.sessionId === mySession);
-    if (seat >= 0) io.to(room.code).emit('EMOJI_BURST', { seat, icon });
+    const seat = room.players.findIndex((p) => p.sessionId === mySession);
+    if (seat < 0) return;
+
+    const action = { ...payload, code: room.code, seat };
+
+    if (action.type === 'START_GAME') {
+      if (seat !== 0) return socket.emit('ROOM_ERR', 'Only the host can start the game');
+      room.started = true;
+      if (action.deckMode) room.deckMode = action.deckMode;
+      io.to(room.code).emit('GAME_ACTION', action);
+      broadcastLobby(room);
+      return;
+    }
+
+    if (action.type === 'STATE_SYNC' && action.state) {
+      room.lastGameState = action.state;
+    }
+
+    if (action.type === 'REQUEST_SYNC') {
+      if (room.lastGameState) {
+        socket.emit('GAME_ACTION', {
+          type: 'STATE_SYNC',
+          seat,
+          code: room.code,
+          state: room.lastGameState
+        });
+      }
+      return;
+    }
+
+    socket.to(room.code).emit('GAME_ACTION', action);
+  });
+
+  socket.on('SEND_EMOJI', ({ icon } = {}) => {
+    const room = rooms.get(currentCode);
+    if (!room) return;
+    const seat = room.players.findIndex((p) => p.sessionId === mySession);
+    const cleanIcon = String(icon || '').slice(0, 12);
+    if (seat >= 0 && cleanIcon) {
+      io.to(room.code).emit('EMOJI_BURST', { seat, icon: cleanIcon });
+    }
   });
 
   socket.on('disconnect', () => {
     const room = rooms.get(currentCode);
     if (!room) return;
-    const p = room.players.find(x => x.sessionId === mySession);
+    const p = room.players.find((x) => x.sessionId === mySession);
     if (p) {
       p.connected = false;
       p.socketId = null;
       broadcastLobby(room);
     }
+    if (!room.players.some((x) => x.connected) && !room.cleanupTimer) {
+      room.cleanupTimer = setTimeout(() => {
+        if (!room.players.some((x) => x.connected)) rooms.delete(room.code);
+      }, 10 * 60 * 1000);
+    }
   });
 });
 
-const PORT = process.env.PORT || 3000;
-server.listen(PORT, () => console.log(`MR. UNO running at http://localhost:${PORT}`));
+const PORT = Number(process.env.PORT || 3000);
+server.listen(PORT, () => console.log(`MR. UNO running on http://localhost:${PORT}`));
