@@ -67,9 +67,18 @@
   const readLocal = (k, d = '') => { try { return localStorage.getItem(k) || d; } catch (e) { return d; } };
   const saveLocal = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
   const dropLocal = k => { try { localStorage.removeItem(k); } catch (e) {} };
+
+  // Use sessionStorage for room session so 2 browser tabs never share/hijack the same seat.
+  const readSessionLocal = (k, d = '') => { try { return sessionStorage.getItem(k) || d; } catch (e) { return d; } };
+  const saveSessionLocal = (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) {} };
+  const dropSessionLocal = k => { try { sessionStorage.removeItem(k); } catch (e) {} };
+
   const readPrefs = () => { try { return JSON.parse(localStorage.getItem(PREFS_KEY) || '{}') || {}; } catch (e) { return {}; } };
-  const loadSession = () => { try { return JSON.parse(readLocal(SESSION_KEY, 'null')); } catch (e) { return null; } };
-  const saveSession = s => saveLocal(SESSION_KEY, JSON.stringify(s));
+  const loadSession = () => { try { return JSON.parse(readSessionLocal(SESSION_KEY, 'null')); } catch (e) { return null; } };
+  const saveSession = s => saveSessionLocal(SESSION_KEY, JSON.stringify(s));
+
+  // Clear any legacy shared localStorage session from older net.js versions.
+  dropLocal(SESSION_KEY);
 
   const t = (key, vars = {}) => {
     const lang = readPrefs().lang === 'fr' ? 'fr' : 'en';
@@ -372,6 +381,7 @@
 
   function leaveRoom() {
     emitLocal('leave', {});
+    dropSessionLocal(SESSION_KEY);
     dropLocal(SESSION_KEY);
     Object.assign(netState, {
       roomCode: null, sessionId: null, seat: -1,
@@ -387,7 +397,12 @@
 
   function startGame(options = {}) {
     if (!netState.roomCode) return false;
-    if (netState.players.length > 0 && netState.players.length < 2) {
+    if (!netState.isHost) {
+      netState.lastError = t('waitHost');
+      renderLobby();
+      return false;
+    }
+    if (netState.players.length < 2) {
       netState.lastError = t('need2');
       renderLobby();
       return false;
