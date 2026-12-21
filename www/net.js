@@ -1,6 +1,6 @@
 /* =====================================================================
-   MR. UNO — net.js (Socket.IO Client + Pluggable Transport Layer)
-   Put inside: www/net.js (loaded after /socket.io/socket.io.js & icons.js)
+   MR. UNO — net.js (1:1 Match for server.js + Pluggable Transport)
+   Save as: www/net.js (loaded after /socket.io/socket.io.js & icons.js)
    Offline-safe: Play vs AI and Pass & Play keep working when disconnected.
    ===================================================================== */
 (() => {
@@ -9,8 +9,9 @@
   const PREFS_KEY = 'mr_uno_v5_data';
   const SERVER_KEY = 'mr_uno_server_url';
   const NAME_KEY = 'mr_uno_net_name';
+  const SESSION_KEY = 'mr_uno_net_session';
 
-  // Edit these if your server.js uses a hosted URL or different event names.
+  // Matches your server.js events 1:1
   const CONFIG = {
     serverUrl: (() => {
       try { return (localStorage.getItem(SERVER_KEY) || '').trim(); } catch (e) { return ''; }
@@ -19,22 +20,13 @@
       // Client -> Server
       createRoom: 'CREATE_ROOM',
       joinRoom:   'JOIN_ROOM',
-      leaveRoom:  'LEAVE_ROOM',
-      startGame:  'START_GAME',
-      playCard:   'PLAY_CARD',
-      drawCard:   'DRAW_CARD',
-      passTurn:   'PASS_TURN',
-      callUno:    'CALL_UNO',
-      catchUno:   'CATCH_UNO',
-      challenge:  'CHALLENGE',
+      gameAction: 'GAME_ACTION',
       sendEmoji:  'SEND_EMOJI',
       // Server -> Client
-      roomUpdate:  'ROOM_UPDATE',
-      gameStarted: 'GAME_STARTED',
-      stateUpdate: 'STATE_UPDATE',
-      gameOver:    'GAME_OVER',
-      emoji:       'EMOJI_RECEIVED',
-      error:       'ERROR_MSG'
+      roomJoined:  'ROOM_JOINED',
+      lobbyUpdate: 'LOBBY_UPDATE',
+      roomErr:     'ROOM_ERR',
+      emojiBurst:  'EMOJI_BURST'
     }
   };
 
@@ -45,9 +37,9 @@
       statusNoLib: 'Socket.IO not loaded (offline mode)',
       nameLbl: 'Your Name', namePh: 'Player',
       serverLbl: 'Server URL (optional)', serverPh: 'Same server (leave blank)',
-      roomLbl: 'Room Code', roomPh: 'e.g. AB12',
+      roomLbl: 'Room Code', roomPh: 'e.g. 4F9A',
       createBtn: 'CREATE ROOM', joinBtn: 'JOIN',
-      playersHdr: 'Players in Room', hostTag: 'HOST', youTag: 'YOU',
+      playersHdr: 'Players in Room', hostTag: 'HOST', youTag: 'YOU', offTag: 'OFFLINE',
       copyBtn: 'COPY', copied: 'Copied!',
       startBtn: 'START GAME', leaveBtn: 'LEAVE',
       waitHost: 'Waiting for host to start...',
@@ -62,9 +54,9 @@
       statusNoLib: 'Socket.IO absent (mode hors ligne)',
       nameLbl: 'Ton pseudo', namePh: 'Joueur',
       serverLbl: 'URL du serveur (optionnel)', serverPh: 'Même serveur (laisser vide)',
-      roomLbl: 'Code du salon', roomPh: 'ex: AB12',
+      roomLbl: 'Code du salon', roomPh: 'ex: 4F9A',
       createBtn: 'CRÉER UN SALON', joinBtn: 'REJOINDRE',
-      playersHdr: 'Joueurs dans le salon', hostTag: 'HÔTE', youTag: 'TOI',
+      playersHdr: 'Joueurs dans le salon', hostTag: 'HÔTE', youTag: 'TOI', offTag: 'HORS LIGNE',
       copyBtn: 'COPIER', copied: 'Copié !',
       startBtn: 'LANCER LA PARTIE', leaveBtn: 'QUITTER',
       waitHost: "En attente de l'hôte...",
@@ -79,7 +71,11 @@
 
   const readLocal = (k, d = '') => { try { return localStorage.getItem(k) || d; } catch (e) { return d; } };
   const saveLocal = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+  const dropLocal = k => { try { localStorage.removeItem(k); } catch (e) {} };
   const readPrefs = () => { try { return JSON.parse(localStorage.getItem(PREFS_KEY) || '{}') || {}; } catch (e) { return {}; } };
+  const loadSession = () => { try { return JSON.parse(readLocal(SESSION_KEY, 'null')); } catch (e) { return null; } };
+  const saveSession = s => saveLocal(SESSION_KEY, JSON.stringify(s));
+
   const t = (key, vars = {}) => {
     const lang = readPrefs().lang === 'fr' ? 'fr' : 'en';
     let s = (TXT[lang] && TXT[lang][key]) || TXT.en[key] || key;
@@ -112,31 +108,40 @@
   // Shared state & pluggable transports (Socket.IO now, Bluetooth later)
   const netState = {
     transport: 'socket', connected: false, connecting: false,
-    socketId: null, roomCode: null, isHost: false,
+    socketId: null, roomCode: null, sessionId: null, seat: -1,
+    isHost: false, started: false, deckMode: 'classic',
     players: [], gameState: null, lastError: ''
   };
   const transports = new Map();
   let socket = null;
 
-  function applyRoomPayload(data) {
+  function applyLobbyPayload(data) {
     if (!data || typeof data !== 'object') return;
-    const code = data.roomCode || data.code || data.room || netState.roomCode;
-    if (code) netState.roomCode = cleanCode(code);
+    if (data.code) netState.roomCode = cleanCode(data.code);
+    if (typeof data.started === 'boolean') netState.started = data.started;
     if (Array.isArray(data.players)) netState.players = data.players;
-
-    const me = netState.socketId
-      ? netState.players.find(p => p && typeof p === 'object' && p.id === netState.socketId)
-      : null;
-    const hostId = data.hostId || (data.host && data.host.id);
-    if (me && typeof me.isHost === 'boolean') netState.isHost = me.isHost;
-    else if (hostId && netState.socketId) netState.isHost = hostId === netState.socketId;
-    else if (typeof data.isHost === 'boolean') netState.isHost = data.isHost;
-    else if (netState.players.length && netState.socketId && typeof netState.players[0] === 'object') {
-      netState.isHost = netState.players[0].id === netState.socketId;
-    }
-
+    const me = netState.players.find(p => p && p.seat === netState.seat);
+    if (me) netState.isHost = Boolean(me.isHost);
+    else netState.isHost = netState.seat === 0;
     emitLocal('roomUpdate', { ...netState });
     renderLobby();
+  }
+
+  function handleGameAction(payload) {
+    emitLocal('gameAction', payload);
+    if (!payload || typeof payload !== 'object') return;
+    if (payload.type === 'START_GAME') {
+      netState.started = true;
+      if (payload.deckMode) netState.deckMode = payload.deckMode;
+      showFlash(t('matchLive', { c: netState.roomCode || '' }));
+      emitLocal('gameStarted', payload);
+      renderLobby();
+    } else if (payload.type === 'STATE_SYNC') {
+      netState.gameState = payload.state;
+      emitLocal('stateUpdate', payload.state);
+    } else if (payload.type === 'GAME_OVER') {
+      emitLocal('gameOver', payload);
+    }
   }
 
   const socketTransport = {
@@ -168,14 +173,24 @@
         netState.socketId = socket.id;
         netState.lastError = '';
         emitLocal('connect', { id: socket.id });
+        // Auto-reclaim seat if dropped during an active room
+        if (netState.roomCode && netState.sessionId) {
+          socket.emit(ev.joinRoom, {
+            code: netState.roomCode,
+            name: readLocal(NAME_KEY, t('namePh')),
+            sessionId: netState.sessionId
+          });
+        }
         renderLobby();
       });
+
       socket.on('disconnect', reason => {
         netState.connected = false;
         netState.connecting = false;
         emitLocal('disconnect', { reason });
         renderLobby();
       });
+
       socket.on('connect_error', () => {
         netState.connected = false;
         netState.connecting = false;
@@ -183,49 +198,61 @@
         emitLocal('error', { message: netState.lastError });
         renderLobby();
       });
-      socket.on(ev.roomUpdate, applyRoomPayload);
-      socket.on(ev.gameStarted, data => {
-        netState.gameState = data || netState.gameState;
-        showFlash(t('matchLive', { c: netState.roomCode || '' }));
-        emitLocal('gameStarted', data);
+
+      socket.on(ev.roomJoined, data => {
+        if (!data || typeof data !== 'object') return;
+        netState.roomCode = cleanCode(data.code);
+        netState.sessionId = data.sessionId || null;
+        netState.seat = typeof data.seat === 'number' ? data.seat : -1;
+        netState.isHost = netState.seat === 0;
+        netState.lastError = '';
+        saveSession({
+          code: netState.roomCode,
+          sessionId: netState.sessionId,
+          seat: netState.seat,
+          name: readLocal(NAME_KEY, t('namePh'))
+        });
+        emitLocal('roomJoined', { ...netState });
         renderLobby();
       });
-      socket.on(ev.stateUpdate, data => {
-        netState.gameState = data;
-        emitLocal('stateUpdate', data);
-      });
-      socket.on(ev.gameOver, data => emitLocal('gameOver', data));
-      socket.on(ev.emoji, data => {
-        emitLocal('emoji', data);
-        if (data && data.emoji) {
-          const who = data.name || data.from || '';
-          showFlash(who ? `${who}: ${data.emoji}` : String(data.emoji));
-        }
-      });
-      socket.on(ev.error, data => {
-        const msg = typeof data === 'string' ? data : (data && data.message) || t('connErr');
-        netState.lastError = msg;
-        showFlash(msg);
-        emitLocal('error', { message: msg });
+
+      socket.on(ev.lobbyUpdate, applyLobbyPayload);
+
+      socket.on(ev.roomErr, msg => {
+        const text = typeof msg === 'string' ? msg : (msg && msg.message) || t('connErr');
+        netState.lastError = text;
+        showFlash(text);
+        emitLocal('error', { message: text });
         renderLobby();
       });
+
+      socket.on(ev.gameAction, handleGameAction);
+
+      socket.on(ev.emojiBurst, data => {
+        if (!data || typeof data !== 'object') return;
+        const p = netState.players.find(x => x && x.seat === data.seat);
+        const name = p ? p.name : '';
+        const icon = String(data.icon || '');
+        emitLocal('emoji', { seat: data.seat, icon, name });
+        if (icon) showFlash(name ? `${name}: ${icon}` : icon);
+      });
+
       return socket;
     },
+
     disconnect() {
       if (socket) { try { socket.disconnect(); } catch (e) {} socket = null; }
       Object.assign(netState, {
         connected: false, connecting: false, socketId: null,
-        roomCode: null, isHost: false, players: [], gameState: null
+        roomCode: null, sessionId: null, seat: -1,
+        isHost: false, started: false, players: [], gameState: null
       });
       renderLobby();
     },
-    send(eventName, payload, ack) {
-      if (!socket || !socket.connected) {
-        if (typeof ack === 'function') ack({ ok: false, message: t('connErr') });
-        return false;
-      }
-      if (typeof ack === 'function') socket.emit(eventName, payload, ack);
-      else socket.emit(eventName, payload);
+
+    send(eventName, payload) {
+      if (!socket || !socket.connected) return false;
+      socket.emit(eventName, payload);
       return true;
     }
   };
@@ -243,25 +270,28 @@
     const s = activeTransport().connect(CONFIG.serverUrl);
     if (!s || typeof s.once !== 'function') { cb(Boolean(s)); return; }
     let done = false;
-    const finish = ok => { if (!done) { done = true; cb(ok); } };
+    const finish = ok => {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      if (typeof s.off === 'function') { s.off('connect', onConn); s.off('connect_error', onErr); }
+      cb(ok);
+    };
+    const onConn = () => finish(true);
+    const onErr = () => finish(false);
     const timer = setTimeout(() => finish(false), 8500);
-    s.once('connect', () => { clearTimeout(timer); finish(true); });
-    s.once('connect_error', () => { clearTimeout(timer); finish(false); });
+    s.once('connect', onConn);
+    s.once('connect_error', onErr);
   }
 
-  // Room & gameplay actions
-  function createRoom(name, rules) {
+  // Room & gameplay actions (all gameplay events relay via server.js GAME_ACTION)
+  function createRoom(name, deckMode = 'classic') {
     const playerName = cleanName(name) || t('namePh');
     saveLocal(NAME_KEY, playerName);
-    const roomRules = rules || readPrefs().rules || { stack: false, swap70: false, drawToMatch: false, challenge4: true };
+    netState.deckMode = deckMode;
     ensureConnected(ok => {
       if (!ok) { netState.lastError = netState.lastError || t('connErr'); renderLobby(); return; }
-      activeTransport().send(CONFIG.events.createRoom, { name: playerName, rules: roomRules }, res => {
-        if (!res) return;
-        if (res.error || res.ok === false) { netState.lastError = res.error || res.message || t('connErr'); renderLobby(); return; }
-        netState.isHost = true;
-        applyRoomPayload(res);
-      });
+      activeTransport().send(CONFIG.events.createRoom, { name: playerName, deckMode });
     });
   }
 
@@ -270,45 +300,58 @@
     const playerName = cleanName(name) || t('namePh');
     if (!roomCode) { netState.lastError = t('needCode'); renderLobby(); return; }
     saveLocal(NAME_KEY, playerName);
+    const saved = loadSession();
+    const sessionId = saved && saved.code === roomCode ? saved.sessionId : null;
     ensureConnected(ok => {
       if (!ok) { netState.lastError = netState.lastError || t('connErr'); renderLobby(); return; }
-      activeTransport().send(CONFIG.events.joinRoom, { roomCode, code: roomCode, name: playerName }, res => {
-        if (!res) return;
-        if (res.error || res.ok === false) { netState.lastError = res.error || res.message || t('connErr'); renderLobby(); return; }
-        applyRoomPayload(res);
-      });
+      activeTransport().send(CONFIG.events.joinRoom, { code: roomCode, name: playerName, sessionId });
     });
   }
 
   function leaveRoom() {
-    if (netState.roomCode && netState.connected) {
-      activeTransport().send(CONFIG.events.leaveRoom, { roomCode: netState.roomCode });
-    }
-    Object.assign(netState, { roomCode: null, isHost: false, players: [], gameState: null, lastError: '' });
-    renderLobby();
+    dropLocal(SESSION_KEY);
+    Object.assign(netState, {
+      roomCode: null, sessionId: null, seat: -1,
+      isHost: false, started: false, players: [], gameState: null, lastError: ''
+    });
+    // server.js has no LEAVE_ROOM event, so disconnect cleanly to free currentCode on the socket
+    activeTransport().disconnect();
   }
 
+  const sendAction = (type, data = {}) =>
+    netState.roomCode
+      ? activeTransport().send(CONFIG.events.gameAction, { type, seat: netState.seat, code: netState.roomCode, ...data })
+      : false;
+
   function startGame(options = {}) {
-    if (!netState.roomCode) return;
+    if (!netState.roomCode) return false;
     if (netState.players.length > 0 && netState.players.length < 2) {
       netState.lastError = t('need2');
       renderLobby();
-      return;
+      return false;
     }
-    activeTransport().send(CONFIG.events.startGame, { roomCode: netState.roomCode, ...options });
+    const payload = { type: 'START_GAME', seat: netState.seat, code: netState.roomCode, deckMode: netState.deckMode, ...options };
+    const sent = activeTransport().send(CONFIG.events.gameAction, payload);
+    if (sent) {
+      // server.js uses socket.to(...) so host doesn't receive its own GAME_ACTION echo
+      netState.started = true;
+      showFlash(t('matchLive', { c: netState.roomCode }));
+      emitLocal('gameStarted', payload);
+      renderLobby();
+    }
+    return sent;
   }
 
-  const sendRoom = (evKey, extra = {}) =>
-    netState.roomCode ? activeTransport().send(CONFIG.events[evKey], { roomCode: netState.roomCode, ...extra }) : false;
-
-  const playCard = (card, color = null, targetId = null) =>
-    sendRoom('playCard', { cardId: typeof card === 'object' && card ? card.id : card, color, targetId });
-  const drawCard = () => sendRoom('drawCard');
-  const passTurn = () => sendRoom('passTurn');
-  const callUno = () => sendRoom('callUno');
-  const catchUno = targetId => sendRoom('catchUno', { targetId });
-  const challenge = (accept = true) => sendRoom('challenge', { challenge: Boolean(accept) });
-  const sendEmoji = emoji => emoji ? sendRoom('sendEmoji', { emoji: String(emoji).slice(0, 8) }) : false;
+  const playCard = (card, color = null, targetSeat = null) =>
+    sendAction('PLAY_CARD', { cardId: typeof card === 'object' && card ? card.id : card, color, targetSeat });
+  const drawCard = () => sendAction('DRAW_CARD');
+  const passTurn = () => sendAction('PASS_TURN');
+  const callUno = () => sendAction('CALL_UNO');
+  const catchUno = targetSeat => sendAction('CATCH_UNO', { targetSeat });
+  const challenge = (accept = true) => sendAction('CHALLENGE', { challenge: Boolean(accept) });
+  const syncState = state => sendAction('STATE_SYNC', { state });
+  const sendEmoji = icon =>
+    (netState.roomCode && icon) ? activeTransport().send(CONFIG.events.sendEmoji, { icon: String(icon).slice(0, 12) }) : false;
 
   // Reuse index.html's #toastBanner for quick feedback
   let flashTimer = null;
@@ -344,15 +387,17 @@
     s.textContent =
       '.net-online-btn{width:100%;padding:10px 12px;font-size:.88rem;letter-spacing:.04em;border-color:rgba(92,194,255,.65)}' +
       '.net-status{display:flex;align-items:center;justify-content:center;gap:7px;font-size:.8rem;font-weight:800;color:#c7d2fe;margin-bottom:8px}' +
-      '.net-dot{width:9px;height:9px;border-radius:50%;background:#ff5e5b;box-shadow:0 0 8px rgba(255,94,91,.7)}' +
+      '.net-dot{width:9px;height:9px;border-radius:50%;background:#ff5e5b;box-shadow:0 0 8px rgba(255,94,91,.7);flex-shrink:0}' +
       '.net-dot.on{background:#3ee674;box-shadow:0 0 8px rgba(62,230,116,.8)}' +
       '.net-dot.wait{background:#ffe84d;box-shadow:0 0 8px rgba(255,232,77,.7)}' +
       '.net-input{width:100%;box-sizing:border-box;background:rgba(0,0,0,.36);color:#fff;border:2px solid rgba(255,255,255,.22);border-radius:13px;padding:10px 12px;font:inherit;font-weight:800;font-size:.92rem;outline:none}' +
       '.net-input:focus{border-color:#5cc2ff}' +
       '.net-code-box{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(0,0,0,.36);border:2.5px dashed rgba(255,232,77,.65);border-radius:16px;padding:10px 14px;margin:8px 0 12px}' +
       '.net-code-val{font-size:1.5rem;font-weight:900;letter-spacing:.14em;color:#ffe84d}' +
-      '.net-player-row{display:flex;align-items:center;justify-content:space-between;background:rgba(0,0,0,.26);border-radius:12px;padding:8px 11px;margin-bottom:6px;font-weight:800;font-size:.88rem;text-align:left}' +
-      '.net-tag{font-size:.68rem;padding:2px 7px;border-radius:99px;background:rgba(255,232,77,.2);color:#ffe84d;margin-left:6px}' +
+      '.net-player-row{display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(0,0,0,.26);border-radius:12px;padding:8px 11px;margin-bottom:6px;font-weight:800;font-size:.88rem;text-align:left}' +
+      '.net-player-left{display:flex;align-items:center;gap:7px;flex-wrap:wrap}' +
+      '.net-tag{font-size:.68rem;padding:2px 7px;border-radius:99px;background:rgba(255,232,77,.2);color:#ffe84d}' +
+      '.net-tag.off{background:rgba(255,94,91,.22);color:#ff9b9b}' +
       '.net-err{color:#ff8b8b;font-size:.8rem;font-weight:800;min-height:1.1em;margin:4px 0}' +
       '.net-emojis{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:6px}' +
       '.net-emoji-btn{padding:7px 0;font-size:1rem;border-radius:11px}';
@@ -398,7 +443,7 @@
       if (!nm) { netState.lastError = t('needName'); renderLobby(); return; }
       CONFIG.serverUrl = serverInput.value.trim();
       saveLocal(SERVER_KEY, CONFIG.serverUrl);
-      createRoom(nm);
+      createRoom(nm, netState.deckMode);
     });
     const roomLbl = el('div', { className: 'sec-hdr' }, t('roomLbl'));
     const joinRow = el('div', { style: 'display:flex;gap:8px;' });
@@ -487,14 +532,13 @@
     r.codeVal.textContent = netState.roomCode;
     r.playersList.innerHTML = '';
     netState.players.forEach(p => {
-      const pName = typeof p === 'string' ? p : (p && p.name) || t('namePh');
-      const pHost = typeof p === 'object' && p ? Boolean(p.isHost) : false;
-      const pMe = typeof p === 'object' && p && p.id && p.id === netState.socketId;
       const row = el('div', { className: 'net-player-row' });
-      const left = el('div');
-      left.appendChild(document.createTextNode(pName));
-      if (pHost) left.appendChild(el('span', { className: 'net-tag' }, t('hostTag')));
-      if (pMe) left.appendChild(el('span', { className: 'net-tag' }, t('youTag')));
+      const left = el('div', { className: 'net-player-left' });
+      const sDot = el('span', { className: p && p.connected === false ? 'net-dot' : 'net-dot on' });
+      left.append(sDot, document.createTextNode((p && p.name) || t('namePh')));
+      if (p && p.isHost) left.appendChild(el('span', { className: 'net-tag' }, t('hostTag')));
+      if (p && p.seat === netState.seat) left.appendChild(el('span', { className: 'net-tag' }, t('youTag')));
+      if (p && p.connected === false) left.appendChild(el('span', { className: 'net-tag off' }, t('offTag')));
       row.appendChild(left);
       r.playersList.appendChild(row);
     });
@@ -509,12 +553,14 @@
     CONFIG,
     getState: () => ({ ...netState }),
     getRoomCode: () => netState.roomCode,
+    getSeat: () => netState.seat,
+    isHost: () => netState.isHost,
     isConnected: () => netState.connected,
     setServerUrl(url) { CONFIG.serverUrl = String(url || '').trim(); saveLocal(SERVER_KEY, CONFIG.serverUrl); },
     connect: url => activeTransport().connect(url),
     disconnect: () => activeTransport().disconnect(),
     createRoom, joinRoom, leaveRoom, startGame,
-    playCard, drawCard, passTurn, callUno, catchUno, challenge, sendEmoji,
+    sendAction, playCard, drawCard, passTurn, callUno, catchUno, challenge, syncState, sendEmoji,
     openLobby: openModal, closeLobby: closeModal, on, off,
     registerTransport(name, adapter) { if (name && adapter) transports.set(name, adapter); },
     useTransport(name) { if (!transports.has(name)) return false; netState.transport = name; renderLobby(); return true; }
