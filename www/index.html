@@ -1306,7 +1306,6 @@
       border-color: #ffe84d;
     }
 
-    /* Theme Cards */
     .theme-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -1336,7 +1335,6 @@
       flex-shrink: 0;
     }
 
-    /* Awards Chips */
     .awards-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1473,7 +1471,6 @@
   <div id="toastBanner" class="hidden"></div>
 
   <div id="appShell">
-    <!-- ==================== MAIN MENU ==================== -->
     <section id="startScreen">
       <div class="menu-topbar">
         <div class="lang-seg" role="group" aria-label="Language">
@@ -1498,7 +1495,6 @@
       </div>
 
       <div class="menu-center">
-        <!-- 5-Card Fan Centerpiece + MR. UNO Emblem -->
         <div class="hero-wrap">
           <div class="hero-fan">
             <div class="uno-card c-red sz-hero hc1">
@@ -1534,7 +1530,6 @@
           <div class="logo-emblem" aria-label="MR. UNO">MR. UNO</div>
         </div>
 
-        <!-- Menu Controls Panel -->
         <div class="play-panel">
           <div class="stepper">
             <button id="cntMinus" type="button" class="btn btn-pill step-btn" aria-label="Decrease players">−</button>
@@ -1563,7 +1558,6 @@
       <div style="height:4px;"></div>
     </section>
 
-    <!-- ==================== ACTIVE GAME TABLE ==================== -->
     <main id="gameTable" class="hidden">
       <div class="gt-topbar">
         <div class="gt-left">
@@ -1656,56 +1650,27 @@
     </main>
   </div>
 
-  <!-- ==================== SETTINGS MODAL ==================== -->
+  <!-- Modals (unchanged) -->
   <div id="settingsModal" class="hidden modal-bg">
     <div class="modal-box">
       <h2 id="setTitle" style="margin:0 0 10px;font-size:1.45rem;font-weight:900;">Settings</h2>
-
       <div class="sec-hdr" id="rulesPresetHdr">Rules Preset</div>
       <div class="seg-3" style="margin-bottom:8px;">
         <button id="presetClassic" type="button" class="btn btn-pill" style="padding:8px 4px;font-size:0.78rem;">Classic</button>
         <button id="presetChaos" type="button" class="btn btn-pill" style="padding:8px 4px;font-size:0.78rem;">Chaos</button>
         <button id="presetCustom" type="button" class="btn btn-pill" style="padding:8px 4px;font-size:0.78rem;">Custom</button>
       </div>
-
-      <div class="setting-item">
-        <span id="ruleStackLbl">Stacking (+2 / +4)</span>
-        <button id="ruleStackBtn" type="button" class="btn btn-pill" style="padding:5px 12px;font-size:0.76rem;">OFF</button>
-      </div>
-      <div class="setting-item">
-        <span id="rule70Lbl">7–0 Hand Swaps</span>
-        <button id="rule70Btn" type="button" class="btn btn-pill" style="padding:5px 12px;font-size:0.76rem;">OFF</button>
-      </div>
-      <div class="setting-item">
-        <span id="ruleDtmLbl">Draw-to-Match</span>
-        <button id="ruleDtmBtn" type="button" class="btn btn-pill" style="padding:5px 12px;font-size:0.76rem;">OFF</button>
-      </div>
-      <div class="setting-item">
-        <span id="ruleChalLbl">+4 Bluff Challenge</span>
-        <button id="ruleChalBtn" type="button" class="btn btn-pill" style="padding:5px 12px;font-size:0.76rem;">ON</button>
-      </div>
-
+      <div class="setting-item"><span id="ruleStackLbl">Stacking (+2 / +4)</span><button id="ruleStackBtn" type="button" class="btn btn-pill" style="padding:5px 12px;font-size:0.76rem;">OFF</button></div>
+      <div class="setting-item"><span id="rule70Lbl">7–0 Hand Swaps</span><button id="rule70Btn" type="button" class="btn btn-pill" style="padding:5px 12px;font-size:0.76rem;">OFF</button></div>
+      <div class="setting-item"><span id="ruleDtmLbl">Draw-to-Match</span><button id="ruleDtmBtn" type="button" class="btn btn-pill" style="padding:5px 12px;font-size:0.76rem;">OFF</button></div>
+      <div class="setting-item"><span id="ruleChalLbl">+4 Bluff Challenge</span><button id="ruleChalBtn" type="button" class="btn btn-pill" style="padding:5px 12px;font-size:0.76rem;">ON</button></div>
       <div class="sec-hdr" id="generalHdr">General</div>
-      <div class="setting-item">
-        <span id="shotClockLbl">Shot-Clock Timer</span>
-        <button id="shotClockBtn" type="button" class="btn btn-pill" style="padding:5px 12px;font-size:0.76rem;">OFF</button>
-      </div>
-      <div class="setting-item">
-        <span id="deckSettingLabel">Deck Size</span>
-        <button id="modalDeckBtn" type="button" class="btn btn-pill" style="padding:5px 12px;font-size:0.76rem;">Auto</button>
-      </div>
-      <div class="setting-item">
-        <span id="sortSettingLabel">Auto-Sort</span>
-        <button id="modalSortBtn" type="button" class="btn btn-pill" style="padding:5px 12px;font-size:0.76rem;">Color</button>
-      </div>
-      <div class="setting-item">
-        <span id="cbLabel">Colorblind Symbols</span>
-        <button id="cbToggle" type="button" class="btn btn-pill" style="padding:5px 12px;font-size:0.76rem;">OFF</button>
-      </div>
-
+      <div class="setting-item"><span id="shotClockLbl">Shot-Clock Timer</span><button id="shotClockBtn" type="button" class="btn btn-pill" style="padding:5px 12px;font-size:0.76rem;">OFF</button></div>
+      <div class="setting-item"><span id="deckSettingLabel">Deck Size</span><button id="modalDeckBtn" type="button" class="btn btn-pill" style="padding:5px 12px;font-size:0.76rem;">Auto</button></div>
+      <div class="setting-item"><span id="sortSettingLabel">Auto-Sort</span><button id="modalSortBtn" type="button" class="btn btn-pill" style="padding:5px 12px;font-size:0.76rem;">Color</button></div>
+      <div class="setting-item"><span id="cbLabel">Colorblind Symbols</span><button id="cbToggle" type="button" class="btn btn-pill" style="padding:5px 12px;font-size:0.76rem;">OFF</button></div>
       <div id="namesHeader" class="sec-hdr">Player Names</div>
       <div id="namesGrid" class="names-grid"></div>
-
       <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
         <button id="closeSettingsBtn" type="button" class="btn btn-cta" style="padding:12px;font-size:1rem;">OK</button>
         <button id="quitBtn" type="button" class="btn btn-pill hidden" style="padding:10px;color:#ffb4b4;border-color:rgba(255,150,150,0.4);">Quit to Menu</button>
@@ -1713,22 +1678,17 @@
     </div>
   </div>
 
-  <!-- ==================== THEMES & STATS MODAL ==================== -->
   <div id="themesModal" class="hidden modal-bg">
     <div class="modal-box">
       <h2 id="themesTitle" style="margin:0 0 8px;font-size:1.45rem;font-weight:900;">Themes &amp; Stats</h2>
       <div class="star-pill" style="margin-bottom:12px;">★ <span id="shopStars">0</span></div>
-
       <div id="themesGrid" class="theme-grid"></div>
-
       <div id="statsHdr" class="sec-hdr">Wins Leaderboard</div>
       <div id="statsList" class="score-list" style="max-height:150px;"></div>
-
       <button id="closeThemesBtn" type="button" class="btn btn-cta" style="width:100%;padding:12px;font-size:1rem;">OK</button>
     </div>
   </div>
 
-  <!-- ==================== WILD COLOR PICKER ==================== -->
   <div id="colorModal" class="hidden modal-bg">
     <div class="modal-box" style="max-width:330px;">
       <div class="swap-header" style="margin-bottom:14px;">
@@ -1736,24 +1696,15 @@
         <button id="colorCloseBtn" type="button" class="btn btn-round swap-close-btn" aria-label="Cancel">×</button>
       </div>
       <div class="seg-2" style="gap:10px;">
-        <button data-pick="red" type="button" class="btn color-btn c-red" style="color:#fff;">
-          <span class="pick-sym">▲</span><span class="pick-lbl">Red</span>
-        </button>
-        <button data-pick="yellow" type="button" class="btn color-btn c-yellow" style="color:#241300;">
-          <span class="pick-sym">●</span><span class="pick-lbl">Yellow</span>
-        </button>
-        <button data-pick="green" type="button" class="btn color-btn c-green" style="color:#fff;">
-          <span class="pick-sym">■</span><span class="pick-lbl">Green</span>
-        </button>
-        <button data-pick="blue" type="button" class="btn color-btn c-blue" style="color:#fff;">
-          <span class="pick-sym">◆</span><span class="pick-lbl">Blue</span>
-        </button>
+        <button data-pick="red" type="button" class="btn color-btn c-red" style="color:#fff;"><span class="pick-sym">▲</span><span class="pick-lbl">Red</span></button>
+        <button data-pick="yellow" type="button" class="btn color-btn c-yellow" style="color:#241300;"><span class="pick-sym">●</span><span class="pick-lbl">Yellow</span></button>
+        <button data-pick="green" type="button" class="btn color-btn c-green" style="color:#fff;"><span class="pick-sym">■</span><span class="pick-lbl">Green</span></button>
+        <button data-pick="blue" type="button" class="btn color-btn c-blue" style="color:#fff;"><span class="pick-sym">◆</span><span class="pick-lbl">Blue</span></button>
       </div>
       <button id="colorCancelBtn" type="button" class="btn btn-pill" style="width:100%;margin-top:12px;padding:10px;font-size:0.9rem;">Cancel</button>
     </div>
   </div>
 
-  <!-- ==================== 7-SWAP PLAYER PICKER ==================== -->
   <div id="swapModal" class="hidden modal-bg" style="z-index:960;pointer-events:auto;">
     <div class="modal-box swap-modal-box" style="max-width:350px;">
       <div class="swap-header">
@@ -1762,18 +1713,15 @@
         <p id="swapSub" class="swap-sub">Optional — pick a player or decline</p>
       </div>
       <div id="swapList" class="swap-list"></div>
-      <div class="swap-footer">
-        <button id="swapSkipBtn" type="button" class="btn btn-cta">No, thanks</button>
-      </div>
+      <div class="swap-footer"><button id="swapSkipBtn" type="button" class="btn btn-cta">No, thanks</button></div>
     </div>
   </div>
 
-  <!-- ==================== +4 CHALLENGE PROMPT ==================== -->
   <div id="challengeModal" class="hidden modal-bg">
     <div class="modal-box" style="max-width:360px;">
       <div style="font-size:2.4rem;line-height:1;margin-bottom:6px;">🕵️</div>
-      <h3 id="chalTitle" style="margin:0 0 6px;font-size:1.3rem;font-weight:900;overflow-wrap:break-word;word-break:break-word;">Wild Draw Four!</h3>
-      <p id="chalSub" style="margin:0 0 16px;font-size:0.86rem;color:#c7d2fe;font-weight:700;overflow-wrap:break-word;word-break:break-word;"></p>
+      <h3 id="chalTitle" style="margin:0 0 6px;font-size:1.3rem;font-weight:900;">Wild Draw Four!</h3>
+      <p id="chalSub" style="margin:0 0 16px;font-size:0.86rem;color:#c7d2fe;font-weight:700;"></p>
       <div style="display:flex;flex-direction:column;gap:9px;">
         <button id="chalYesBtn" type="button" class="btn btn-danger" style="padding:13px;font-size:1rem;">CHALLENGE!</button>
         <button id="chalStackBtn" type="button" class="btn btn-cta hidden" style="padding:12px;font-size:0.95rem;">STACK +4</button>
@@ -1782,27 +1730,23 @@
     </div>
   </div>
 
-  <!-- ==================== PASS & PLAY PRIVACY SCREEN ==================== -->
   <div id="privacyModal" class="hidden modal-bg" style="background:rgba(11, 13, 36, 0.98);">
     <div class="modal-box" style="max-width:350px;">
       <div id="privOrbWrap" style="display:flex;justify-content:center;margin-bottom:14px;"></div>
-      <h2 id="privTitle" style="margin:0 0 6px;font-size:clamp(1.15rem, 4.8vw, 1.55rem);font-weight:900;overflow-wrap:break-word;word-break:break-word;line-height:1.25;">Pass device to Player 2</h2>
+      <h2 id="privTitle" style="margin:0 0 6px;font-size:clamp(1.15rem, 4.8vw, 1.55rem);font-weight:900;">Pass device to Player 2</h2>
       <div id="privSub" style="font-size:0.9rem;color:#ffe84d;font-weight:800;margin-bottom:16px;">Tap when ready</div>
       <button id="privReadyBtn" type="button" class="btn btn-cta" style="width:100%;padding:14px;font-size:1.08rem;">I'm Ready</button>
     </div>
   </div>
 
-  <!-- ==================== ROUND / GAME WINNER MODAL ==================== -->
   <div id="winModal" class="hidden modal-bg">
     <div class="modal-box" style="max-width:420px;">
       <div style="font-size:2.4rem;line-height:1;">🏆</div>
       <div id="winSub" style="font-size:0.74rem;text-transform:uppercase;letter-spacing:0.08em;color:#ffe84d;font-weight:900;margin-top:4px;"></div>
-      <h2 id="winTitle" style="margin:4px 0 4px;font-size:clamp(1.15rem, 4.8vw, 1.65rem);font-weight:900;overflow-wrap:break-word;word-break:break-word;"></h2>
+      <h2 id="winTitle" style="margin:4px 0 4px;font-size:clamp(1.15rem, 4.8vw, 1.65rem);font-weight:900;"></h2>
       <div id="winMeta" style="font-size:0.86rem;color:#c7d2fe;font-weight:800;"></div>
-
       <div id="awardsGrid" class="awards-grid"></div>
       <div id="scoreList" class="score-list"></div>
-
       <div style="display:flex;flex-direction:column;gap:8px;">
         <button id="nextRoundBtn" type="button" class="btn btn-cta" style="padding:13px;font-size:1.06rem;">Next Round</button>
         <div class="seg-2">
@@ -1820,208 +1764,60 @@
       /* ================= 1. I18N (EN | FR) ================= */
       const I18N = {
         en: {
-          playAi: 'PLAY VS AI',
-          passPlay: 'PASS & PLAY',
-          settings: 'SETTINGS',
-          themesStats: 'THEMES',
-          ranks: 'RANKS',
-          themesTitle: 'Themes & Card Backs',
-          ranksTitle: 'Head-to-Head Ranks',
-          winsHdr: 'Wins Leaderboard',
-          noWins: 'No wins recorded yet!',
-          equipped: 'EQUIPPED',
-          equip: 'EQUIP',
-          unlock: 'UNLOCK',
-          players: 'Players',
-          player: 'Player',
-          bot: 'Bot',
-          you: 'You',
-          menu: 'Menu',
-          draw: 'Draw',
-          pass: 'Pass',
-          newGame: 'New Game',
-          nextRound: 'Next Round',
-          ready: "I'm Ready",
-          quit: 'Quit to Menu',
-          rulesPreset: 'Rules Preset',
-          presetClassic: 'Classic',
-          presetChaos: 'Chaos',
-          presetCustom: 'Custom',
-          general: 'General',
-          ruleStack: 'Stacking (+2 / +4)',
-          rule70: '7–0 Hand Swaps',
-          ruleDtm: 'Draw-to-Match',
-          ruleChal: '+4 Bluff Challenge',
-          shotClock: 'Shot-Clock Timer',
-          off: 'OFF',
-          on: 'ON',
-          deckSize: 'Deck Size',
-          autoSort: 'Auto-Sort',
-          deckAuto: 'Auto',
-          deck1: '1× (108)',
-          deck2: '2× (216)',
-          sortPrefix: 'Sort',
-          sortColor: 'Color',
-          sortValue: 'Value',
-          sortOff: 'Off',
-          red: 'Red',
-          yellow: 'Yellow',
-          green: 'Green',
-          blue: 'Blue',
-          chooseColor: 'Choose a color',
-          swapTitle: 'Swap Hands With',
-          swapSub: 'Optional — pick a player or decline',
-          swapSkip: 'No, thanks',
-          burstNoSwap: 'NO SWAP!',
-          yourTurn: 'Your turn!',
-          passDevice: 'Pass device to {name}',
-          tapReady: 'Tap when ready',
-          catchBtn: 'CATCH!',
-          chalTitle: '{name} played +4!',
-          chalSub: 'Did they hold a {c} card?',
-          chalYes: 'CHALLENGE!',
-          chalStack: 'STACK +4 (+{n})',
-          chalNo: 'TAKE +{n}',
-          cancel: 'Cancel',
-          modeAi: 'AI',
-          modeLocal: 'Local',
-          burstSkip: 'SKIPPED!',
-          burstRev: 'REVERSE!',
-          burstBoom: 'BOOM +{n}!',
-          burstStack: 'STACK +{n}!',
-          burstCaught: 'CAUGHT!',
-          burstSwap: 'SWAP!',
-          burstRotate: 'ROTATE!',
-          burstBluff: 'BLUFF! +4',
-          burstSafe: 'SAFE! +6',
-          burstUno: 'UNO!',
-          noCardsLeft: 'No cards left!',
-          reshuffled: 'Deck reshuffled',
-          colorChanged: '{c}!',
-          winsRound: '{name} wins the round!',
-          winsGame: '{name} wins the game!',
-          points: 'pts',
-          starsEarned: '+{n} ★',
-          colorblind: 'Colorblind Symbols',
-          playerNames: 'Player Names',
-          cardsLeft: 'cards',
-          target: 'Target',
-          ok: 'OK',
-          round: 'R',
-          awEnemy: 'Public Enemy',
-          awMagnet: 'Card Magnet',
-          awPolice: 'UNO Police',
-          awMiracle: 'Miracle Win',
-          tCosmic: 'Cosmic Indigo',
-          tNeon: 'Neon Galaxy',
-          tSolar: 'Solar Flare',
-          tArcade: 'Arcade Void',
-          tMint: 'Midnight Mint',
-          pSniper: 'Sniper',
-          pGambler: 'Gambler',
-          pRusher: 'Rusher'
+          playAi: 'PLAY VS AI', passPlay: 'PASS & PLAY', settings: 'SETTINGS', themesStats: 'THEMES', ranks: 'RANKS',
+          themesTitle: 'Themes & Card Backs', ranksTitle: 'Head-to-Head Ranks', winsHdr: 'Wins Leaderboard',
+          noWins: 'No wins recorded yet!', equipped: 'EQUIPPED', equip: 'EQUIP', unlock: 'UNLOCK',
+          players: 'Players', player: 'Player', bot: 'Bot', you: 'You', menu: 'Menu', draw: 'Draw', pass: 'Pass',
+          newGame: 'New Game', nextRound: 'Next Round', ready: "I'm Ready", quit: 'Quit to Menu',
+          rulesPreset: 'Rules Preset', presetClassic: 'Classic', presetChaos: 'Chaos', presetCustom: 'Custom',
+          general: 'General', ruleStack: 'Stacking (+2 / +4)', rule70: '7–0 Hand Swaps',
+          ruleDtm: 'Draw-to-Match', ruleChal: '+4 Bluff Challenge', shotClock: 'Shot-Clock Timer',
+          off: 'OFF', on: 'ON', deckSize: 'Deck Size', autoSort: 'Auto-Sort',
+          deckAuto: 'Auto', deck1: '1× (108)', deck2: '2× (216)',
+          sortPrefix: 'Sort', sortColor: 'Color', sortValue: 'Value', sortOff: 'Off',
+          red: 'Red', yellow: 'Yellow', green: 'Green', blue: 'Blue',
+          chooseColor: 'Choose a color', swapTitle: 'Swap Hands With', swapSub: 'Optional — pick a player or decline',
+          swapSkip: 'No, thanks', burstNoSwap: 'NO SWAP!', yourTurn: 'Your turn!',
+          passDevice: 'Pass device to {name}', tapReady: 'Tap when ready', catchBtn: 'CATCH!',
+          chalTitle: '{name} played +4!', chalSub: 'Did they hold a {c} card?', chalYes: 'CHALLENGE!',
+          chalStack: 'STACK +4 (+{n})', chalNo: 'TAKE +{n}', cancel: 'Cancel', modeAi: 'AI', modeLocal: 'Local',
+          burstSkip: 'SKIPPED!', burstRev: 'REVERSE!', burstBoom: 'BOOM +{n}!', burstStack: 'STACK +{n}!',
+          burstCaught: 'CAUGHT!', burstSwap: 'SWAP!', burstRotate: 'ROTATE!', burstBluff: 'BLUFF! +4',
+          burstSafe: 'SAFE! +6', burstUno: 'UNO!', noCardsLeft: 'No cards left!', reshuffled: 'Deck reshuffled',
+          colorChanged: '{c}!', winsRound: '{name} wins the round!', winsGame: '{name} wins the game!',
+          points: 'pts', starsEarned: '+{n} ★', colorblind: 'Colorblind Symbols', playerNames: 'Player Names',
+          cardsLeft: 'cards', target: 'Target', ok: 'OK', round: 'R',
+          awEnemy: 'Public Enemy', awMagnet: 'Card Magnet', awPolice: 'UNO Police', awMiracle: 'Miracle Win',
+          tCosmic: 'Cosmic Indigo', tNeon: 'Neon Galaxy', tSolar: 'Solar Flare', tArcade: 'Arcade Void', tMint: 'Midnight Mint',
+          pSniper: 'Sniper', pGambler: 'Gambler', pRusher: 'Rusher'
         },
         fr: {
-          playAi: 'JOUER VS IA',
-          passPlay: 'PASSE & JOUE',
-          settings: 'RÉGLAGES',
-          themesStats: 'THÈMES',
-          ranks: 'RANGS',
-          themesTitle: 'Thèmes & Dos de Cartes',
-          ranksTitle: 'Classement',
-          winsHdr: 'Classement des Victoires',
-          noWins: 'Aucune victoire enregistrée !',
-          equipped: 'ÉQUIPÉ',
-          equip: 'ÉQUIPER',
-          unlock: 'DÉBLOQUER',
-          players: 'Joueurs',
-          player: 'Joueur',
-          bot: 'IA',
-          you: 'Toi',
-          menu: 'Menu',
-          draw: 'Piocher',
-          pass: 'Passer',
-          newGame: 'Nouvelle partie',
-          nextRound: 'Manche suivante',
-          ready: "C'est prêt !",
-          quit: 'Quitter au menu',
-          rulesPreset: 'Préréglage',
-          presetClassic: 'Classique',
-          presetChaos: 'Chaos',
-          presetCustom: 'Perso',
-          general: 'Général',
-          ruleStack: 'Cumul (+2 / +4)',
-          rule70: 'Échange 7–0',
-          ruleDtm: 'Piocher jusqu’à jouer',
-          ruleChal: 'Défi Bluff +4',
-          shotClock: 'Chrono par tour',
-          off: 'NON',
-          on: 'OUI',
-          deckSize: 'Paquet',
-          autoSort: 'Tri auto',
-          deckAuto: 'Auto',
-          deck1: '1× (108)',
-          deck2: '2× (216)',
-          sortPrefix: 'Tri',
-          sortColor: 'Couleur',
-          sortValue: 'Valeur',
-          sortOff: 'Libre',
-          red: 'Rouge',
-          yellow: 'Jaune',
-          green: 'Vert',
-          blue: 'Bleu',
-          chooseColor: 'Choisis une couleur',
-          swapTitle: 'Échanger avec',
-          swapSub: 'Optionnel — choisis un joueur ou refuse',
-          swapSkip: 'Non, merci',
-          burstNoSwap: "PAS D'ÉCHANGE !",
-          yourTurn: 'À toi !',
-          passDevice: "Passe l'appareil à {name}",
-          tapReady: 'Touche pour révéler ta main',
-          catchBtn: 'CONTRE-UNO !',
-          chalTitle: '{name} joue +4 !',
-          chalSub: 'Avait-il une carte {c} ?',
-          chalYes: 'DÉFIER !',
-          chalStack: 'CUMULER +4 (+{n})',
-          chalNo: 'PRENDRE +{n}',
-          cancel: 'Annuler',
-          modeAi: 'IA',
-          modeLocal: 'Local',
-          burstSkip: 'SAUTÉ !',
-          burstRev: 'INVERSION !',
-          burstBoom: 'BOUM +{n} !',
-          burstStack: 'CUMUL +{n} !',
-          burstCaught: 'GRILLÉ !',
-          burstSwap: 'ÉCHANGE !',
-          burstRotate: 'ROTATION !',
-          burstBluff: 'BLUFF ! +4',
-          burstSafe: 'LÉGAL ! +6',
-          burstUno: 'UNO !',
-          noCardsLeft: 'Plus de cartes !',
-          reshuffled: 'Pioche mélangée',
-          colorChanged: '{c} !',
-          winsRound: '{name} gagne la manche !',
-          winsGame: '{name} gagne la partie !',
-          points: 'pts',
-          starsEarned: '+{n} ★',
-          colorblind: 'Symboles daltoniens',
-          playerNames: 'Noms des joueurs',
-          cardsLeft: 'cartes',
-          target: 'Objectif',
-          ok: 'OK',
-          round: 'M',
-          awEnemy: 'Ennemi Public',
-          awMagnet: 'Aimant à Cartes',
-          awPolice: 'Police UNO',
-          awMiracle: 'Victoire Miracle',
-          tCosmic: 'Indigo Cosmique',
-          tNeon: 'Galaxie Néon',
-          tSolar: 'Éruption Solaire',
-          tArcade: 'Vide Arcade',
-          tMint: 'Menthe Minuit',
-          pSniper: 'Tireur',
-          pGambler: 'Bluffeur',
-          pRusher: 'Fonceur'
+          playAi: 'JOUER VS IA', passPlay: 'PASSE & JOUE', settings: 'RÉGLAGES', themesStats: 'THÈMES', ranks: 'RANGS',
+          themesTitle: 'Thèmes & Dos de Cartes', ranksTitle: 'Classement', winsHdr: 'Classement des Victoires',
+          noWins: 'Aucune victoire enregistrée !', equipped: 'ÉQUIPÉ', equip: 'ÉQUIPER', unlock: 'DÉBLOQUER',
+          players: 'Joueurs', player: 'Joueur', bot: 'IA', you: 'Toi', menu: 'Menu', draw: 'Piocher', pass: 'Passer',
+          newGame: 'Nouvelle partie', nextRound: 'Manche suivante', ready: "C'est prêt !", quit: 'Quitter au menu',
+          rulesPreset: 'Préréglage', presetClassic: 'Classique', presetChaos: 'Chaos', presetCustom: 'Perso',
+          general: 'Général', ruleStack: 'Cumul (+2 / +4)', rule70: 'Échange 7–0',
+          ruleDtm: 'Piocher jusqu’à jouer', ruleChal: 'Défi Bluff +4', shotClock: 'Chrono par tour',
+          off: 'NON', on: 'OUI', deckSize: 'Paquet', autoSort: 'Tri auto',
+          deckAuto: 'Auto', deck1: '1× (108)', deck2: '2× (216)',
+          sortPrefix: 'Tri', sortColor: 'Couleur', sortValue: 'Valeur', sortOff: 'Libre',
+          red: 'Rouge', yellow: 'Jaune', green: 'Vert', blue: 'Bleu',
+          chooseColor: 'Choisis une couleur', swapTitle: 'Échanger avec', swapSub: 'Optionnel — choisis un joueur ou refuse',
+          swapSkip: 'Non, merci', burstNoSwap: "PAS D'ÉCHANGE !", yourTurn: 'À toi !',
+          passDevice: "Passe l'appareil à {name}", tapReady: 'Touche pour révéler ta main', catchBtn: 'CONTRE-UNO !',
+          chalTitle: '{name} joue +4 !', chalSub: 'Avait-il une carte {c} ?', chalYes: 'DÉFIER !',
+          chalStack: 'CUMULER +4 (+{n})', chalNo: 'PRENDRE +{n}', cancel: 'Annuler', modeAi: 'IA', modeLocal: 'Local',
+          burstSkip: 'SAUTÉ !', burstRev: 'INVERSION !', burstBoom: 'BOUM +{n} !', burstStack: 'CUMUL +{n} !',
+          burstCaught: 'GRILLÉ !', burstSwap: 'ÉCHANGE !', burstRotate: 'ROTATION !', burstBluff: 'BLUFF ! +4',
+          burstSafe: 'LÉGAL ! +6', burstUno: 'UNO !', noCardsLeft: 'Plus de cartes !', reshuffled: 'Pioche mélangée',
+          colorChanged: '{c} !', winsRound: '{name} gagne la manche !', winsGame: '{name} gagne la partie !',
+          points: 'pts', starsEarned: '+{n} ★', colorblind: 'Symboles daltoniens', playerNames: 'Noms des joueurs',
+          cardsLeft: 'cartes', target: 'Objectif', ok: 'OK', round: 'M',
+          awEnemy: 'Ennemi Public', awMagnet: 'Aimant à Cartes', awPolice: 'Police UNO', awMiracle: 'Victoire Miracle',
+          tCosmic: 'Indigo Cosmique', tNeon: 'Galaxie Néon', tSolar: 'Éruption Solaire', tArcade: 'Vide Arcade', tMint: 'Menthe Minuit',
+          pSniper: 'Tireur', pGambler: 'Bluffeur', pRusher: 'Fonceur'
         }
       };
 
@@ -2034,10 +1830,7 @@
         skip: 10, reverse: 11, draw2: 12, wild: 13, wild4: 14
       };
       const CB_SYM = { red: '▲', yellow: '●', green: '■', blue: '◆', wild: '★' };
-      const AV_COLORS = [
-        '#ff3b4e', '#1e88ff', '#ffb703', '#10b981', '#8b5cf6',
-        '#ec4899', '#06b6d4', '#f97316', '#84cc16', '#6366f1'
-      ];
+      const AV_COLORS = ['#ff3b4e', '#1e88ff', '#ffb703', '#10b981', '#8b5cf6', '#ec4899', '#06b6d4', '#f97316', '#84cc16', '#6366f1'];
       const THEMES = [
         { id: 'cosmic', key: 'tCosmic', cost: 0, grad: 'linear-gradient(135deg,#2c256e,#0b0d24)' },
         { id: 'neon',   key: 'tNeon',   cost: 3, grad: 'linear-gradient(135deg,#ff2a85,#2a0a4e)' },
@@ -2047,37 +1840,22 @@
       ];
       const STORAGE_KEY = 'mr_uno_v5_data';
 
-      /* ================= 2. STORAGE (Strict Validation) ================= */
       const Storage = {
         load() {
           const def = {
-            lang: 'en',
-            mode: 'ai',
-            playerCount: 4,
-            deckPref: 'auto',
-            sortMode: 'color',
-            muted: false,
-            colorblind: false,
-            preset: 'classic',
+            lang: 'en', mode: 'ai', playerCount: 4, deckPref: 'auto', sortMode: 'color',
+            muted: false, colorblind: false, preset: 'classic',
             rules: { stack: false, swap70: false, drawToMatch: false, challenge4: true },
-            shotClock: 0,
-            stars: 0,
-            unlockedThemes: ['cosmic'],
-            activeTheme: 'cosmic',
-            wins: {},
-            names: {}
+            shotClock: 0, stars: 0, unlockedThemes: ['cosmic'], activeTheme: 'cosmic', wins: {}, names: {}
           };
           try {
             const raw = localStorage.getItem(STORAGE_KEY);
             if (!raw) return def;
             const p = JSON.parse(raw);
             if (!p || typeof p !== 'object') return def;
-
             if (p.lang === 'en' || p.lang === 'fr') def.lang = p.lang;
-            if (p.mode === 'ai' || p.mode === 'local') def.mode = p.mode;
-            if (typeof p.playerCount === 'number' && p.playerCount >= 2 && p.playerCount <= 10) {
-              def.playerCount = Math.floor(p.playerCount);
-            }
+            if (p.mode === 'ai' || p.mode === 'local' || p.mode === 'online') def.mode = p.mode;
+            if (typeof p.playerCount === 'number' && p.playerCount >= 2 && p.playerCount <= 10) def.playerCount = Math.floor(p.playerCount);
             if (p.deckPref === 'auto' || p.deckPref === '1' || p.deckPref === '2') def.deckPref = p.deckPref;
             if (p.sortMode === 'color' || p.sortMode === 'value' || p.sortMode === 'off') def.sortMode = p.sortMode;
             if (typeof p.muted === 'boolean') def.muted = p.muted;
@@ -2098,45 +1876,28 @@
             }
             if (def.unlockedThemes.includes(p.activeTheme)) def.activeTheme = p.activeTheme;
             if (p.wins && typeof p.wins === 'object' && !Array.isArray(p.wins)) {
-              for (const k of Object.keys(p.wins)) {
-                if (typeof p.wins[k] === 'number' && Math.floor(p.wins[k]) > 0) {
-                  def.wins[k] = Math.floor(p.wins[k]);
-                }
-              }
+              for (const k of Object.keys(p.wins)) if (typeof p.wins[k] === 'number' && p.wins[k] > 0) def.wins[k] = Math.floor(p.wins[k]);
             }
             if (p.names && typeof p.names === 'object' && !Array.isArray(p.names)) {
-              for (const k of Object.keys(p.names)) {
-                if (typeof p.names[k] === 'string') def.names[k] = p.names[k].slice(0, 40);
-              }
+              for (const k of Object.keys(p.names)) if (typeof p.names[k] === 'string') def.names[k] = p.names[k].slice(0, 40);
             }
           } catch (e) {}
           return def;
         },
-        save(data) {
-          try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-          } catch (e) {}
-        }
+        save(data) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {} }
       };
 
       const prefs = Storage.load();
       function t(key, vars = {}) {
         const dict = I18N[prefs.lang] || I18N.en;
         let s = dict[key] !== undefined ? dict[key] : (I18N.en[key] || key);
-        for (const k of Object.keys(vars)) {
-          s = s.replace(`{${k}}`, String(vars[k]));
-        }
+        for (const k of Object.keys(vars)) s = s.replace(`{${k}}`, String(vars[k]));
         return s;
       }
 
-      /* ================= 3. AUDIO ENGINE (Singleton Compressed) ================= */
       const AudioEngine = (() => {
-        let ctx = null;
-        let master = null;
-        let comp = null;
-        let noiseBuf = null;
+        let ctx = null, master = null, comp = null, noiseBuf = null;
         const cooldown = {};
-
         function ensure() {
           try {
             if (!ctx) {
@@ -2144,16 +1905,10 @@
               if (!AC) return null;
               ctx = new AC();
               comp = ctx.createDynamicsCompressor();
-              comp.threshold.value = -16;
-              comp.knee.value = 18;
-              comp.ratio.value = 6;
-              comp.attack.value = 0.003;
-              comp.release.value = 0.12;
+              comp.threshold.value = -16; comp.knee.value = 18; comp.ratio.value = 6; comp.attack.value = 0.003; comp.release.value = 0.12;
               master = ctx.createGain();
               master.gain.value = prefs.muted ? 0.0001 : 0.72;
-              comp.connect(master);
-              master.connect(ctx.destination);
-
+              comp.connect(master); master.connect(ctx.destination);
               const len = Math.floor(ctx.sampleRate * 0.14);
               noiseBuf = ctx.createBuffer(1, len, ctx.sampleRate);
               const d = noiseBuf.getChannelData(0);
@@ -2161,253 +1916,90 @@
             }
             if (ctx.state === 'suspended') ctx.resume().catch(() => {});
             return ctx;
-          } catch (e) {
-            return null;
-          }
+          } catch (e) { return null; }
         }
-
-        function allow(id, gap = 45) {
-          const now = performance.now();
-          if (cooldown[id] && now - cooldown[id] < gap) return false;
-          cooldown[id] = now;
-          return true;
-        }
-
+        function allow(id, gap = 45) { const now = performance.now(); if (cooldown[id] && now - cooldown[id] < gap) return false; cooldown[id] = now; return true; }
         function tone(type, f0, f1, dur, vol, delay = 0) {
           if (prefs.muted) return;
-          const c = ensure();
-          if (!c) return;
+          const c = ensure(); if (!c) return;
           try {
             const t0 = c.currentTime + delay;
-            const osc = c.createOscillator();
-            const g = c.createGain();
-            osc.type = type;
-            osc.frequency.setValueAtTime(Math.max(40, f0), t0);
+            const osc = c.createOscillator(), g = c.createGain();
+            osc.type = type; osc.frequency.setValueAtTime(Math.max(40, f0), t0);
             if (f1 !== f0) osc.frequency.exponentialRampToValueAtTime(Math.max(40, f1), t0 + dur);
-            g.gain.setValueAtTime(0.0001, t0);
-            g.gain.linearRampToValueAtTime(vol, t0 + 0.005);
-            g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-            osc.connect(g);
-            g.connect(comp);
+            g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(vol, t0 + 0.005); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+            osc.connect(g); g.connect(comp);
             osc.onended = () => { try { osc.disconnect(); g.disconnect(); } catch (e) {} };
-            osc.start(t0);
-            osc.stop(t0 + dur + 0.02);
+            osc.start(t0); osc.stop(t0 + dur + 0.02);
           } catch (e) {}
         }
-
         function noise(freq, q, dur, vol, delay = 0) {
           if (prefs.muted) return;
-          const c = ensure();
-          if (!c || !noiseBuf) return;
+          const c = ensure(); if (!c || !noiseBuf) return;
           try {
             const t0 = c.currentTime + delay;
-            const src = c.createBufferSource();
-            src.buffer = noiseBuf;
-            const flt = c.createBiquadFilter();
-            flt.type = 'bandpass';
-            flt.frequency.setValueAtTime(freq, t0);
-            flt.Q.setValueAtTime(q, t0);
-            const g = c.createGain();
-            g.gain.setValueAtTime(0.0001, t0);
-            g.gain.linearRampToValueAtTime(vol, t0 + 0.004);
-            g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-            src.connect(flt);
-            flt.connect(g);
-            g.connect(comp);
+            const src = c.createBufferSource(); src.buffer = noiseBuf;
+            const flt = c.createBiquadFilter(); flt.type = 'bandpass'; flt.frequency.setValueAtTime(freq, t0); flt.Q.setValueAtTime(q, t0);
+            const g = c.createGain(); g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(vol, t0 + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+            src.connect(flt); flt.connect(g); g.connect(comp);
             src.onended = () => { try { src.disconnect(); flt.disconnect(); g.disconnect(); } catch (e) {} };
-            src.start(t0);
-            src.stop(t0 + dur + 0.02);
+            src.start(t0); src.stop(t0 + dur + 0.02);
           } catch (e) {}
         }
-
         return {
           unlock: ensure,
-          setMuted(m) {
-            if (!ctx || !master) return;
-            try { master.gain.setTargetAtTime(m ? 0.0001 : 0.72, ctx.currentTime, 0.015); } catch (e) {}
-          },
+          setMuted(m) { if (ctx && master) try { master.gain.setTargetAtTime(m ? 0.0001 : 0.72, ctx.currentTime, 0.015); } catch (e) {} },
           tick() { if (allow('tick', 45)) tone('sine', 540, 720, 0.04, 0.12); },
-          play(isAct, stackCount = 0) {
-            if (!allow('play', 45)) return;
-            const boost = Math.min(stackCount * 28, 320);
-            tone('triangle', (isAct ? 330 : 250) + boost, (isAct ? 590 : 420) + boost, 0.075, 0.18);
-            noise(1400 + boost * 2, 1.2, 0.045, 0.09);
-          },
-          draw(stackCount = 0) {
-            if (!allow('draw', 45)) return;
-            noise(1900 + Math.min(stackCount * 140, 900), 1.4, 0.065, 0.16);
-          },
-          shuffle() {
-            if (!allow('shuf', 200)) return;
-            for (let i = 0; i < 4; i++) noise(1550 + i * 220, 1.5, 0.05, 0.12, i * 0.065);
-          },
-          skip() {
-            if (!allow('skip', 60)) return;
-            tone('triangle', 620, 420, 0.08, 0.16, 0);
-            tone('triangle', 420, 260, 0.11, 0.16, 0.08);
-          },
-          reverse() {
-            if (!allow('rev', 60)) return;
-            tone('sine', 280, 640, 0.1, 0.16, 0);
-            tone('sine', 640, 320, 0.11, 0.15, 0.09);
-          },
-          swap() {
-            if (!allow('swap', 70)) return;
-            tone('sine', 420, 880, 0.09, 0.16, 0);
-            tone('sine', 880, 520, 0.1, 0.15, 0.08);
-          },
-          penalty(stackCount = 0) {
-            if (!allow('pen', 65)) return;
-            const b = Math.min(stackCount * 20, 180);
-            tone('sine', 165 + b, 78, 0.12, 0.22);
-            tone('triangle', 500 + b, 660 + b, 0.05, 0.09, 0.03);
-          },
-          wild() {
-            if (!allow('wild', 75)) return;
-            tone('sine', 523.25, 523.25, 0.09, 0.15, 0);
-            tone('sine', 659.25, 659.25, 0.09, 0.15, 0.06);
-            tone('sine', 783.99, 1046.5, 0.17, 0.16, 0.12);
-          },
-          uno() {
-            if (!allow('uno', 90)) return;
-            tone('triangle', 587.33, 587.33, 0.08, 0.2, 0);
-            tone('triangle', 880, 987.77, 0.2, 0.22, 0.08);
-          },
-          buzzer() {
-            if (!allow('buzz', 90)) return;
-            tone('sawtooth', 260, 120, 0.16, 0.15, 0);
-            tone('sawtooth', 190, 90, 0.22, 0.15, 0.12);
-          },
-          invalid() {
-            if (!allow('inv', 70)) return;
-            tone('triangle', 150, 110, 0.07, 0.15, 0);
-            tone('triangle', 130, 95, 0.08, 0.15, 0.07);
-          },
-          win() {
-            if (!allow('win', 220)) return;
-            [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone('triangle', f, f, 0.24, 0.18, i * 0.1));
-          }
+          play(isAct, stackCount = 0) { if (!allow('play', 45)) return; const b = Math.min(stackCount * 28, 320); tone('triangle', (isAct ? 330 : 250) + b, (isAct ? 590 : 420) + b, 0.075, 0.18); noise(1400 + b * 2, 1.2, 0.045, 0.09); },
+          draw(stackCount = 0) { if (!allow('draw', 45)) return; noise(1900 + Math.min(stackCount * 140, 900), 1.4, 0.065, 0.16); },
+          shuffle() { if (!allow('shuf', 200)) return; for (let i = 0; i < 4; i++) noise(1550 + i * 220, 1.5, 0.05, 0.12, i * 0.065); },
+          skip() { if (!allow('skip', 60)) return; tone('triangle', 620, 420, 0.08, 0.16, 0); tone('triangle', 420, 260, 0.11, 0.16, 0.08); },
+          reverse() { if (!allow('rev', 60)) return; tone('sine', 280, 640, 0.1, 0.16, 0); tone('sine', 640, 320, 0.11, 0.15, 0.09); },
+          swap() { if (!allow('swap', 70)) return; tone('sine', 420, 880, 0.09, 0.16, 0); tone('sine', 880, 520, 0.1, 0.15, 0.08); },
+          penalty(stackCount = 0) { if (!allow('pen', 65)) return; const b = Math.min(stackCount * 20, 180); tone('sine', 165 + b, 78, 0.12, 0.22); tone('triangle', 500 + b, 660 + b, 0.05, 0.09, 0.03); },
+          wild() { if (!allow('wild', 75)) return; tone('sine', 523.25, 523.25, 0.09, 0.15, 0); tone('sine', 659.25, 659.25, 0.09, 0.15, 0.06); tone('sine', 783.99, 1046.5, 0.17, 0.16, 0.12); },
+          uno() { if (!allow('uno', 90)) return; tone('triangle', 587.33, 587.33, 0.08, 0.2, 0); tone('triangle', 880, 987.77, 0.2, 0.22, 0.08); },
+          buzzer() { if (!allow('buzz', 90)) return; tone('sawtooth', 260, 120, 0.16, 0.15, 0); tone('sawtooth', 190, 90, 0.22, 0.15, 0.12); },
+          invalid() { if (!allow('inv', 70)) return; tone('triangle', 150, 110, 0.07, 0.15, 0); tone('triangle', 130, 95, 0.08, 0.15, 0.07); },
+          win() { if (!allow('win', 220)) return; [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone('triangle', f, f, 0.24, 0.18, i * 0.1)); }
         };
       })();
 
-      /* ================= 4. DOM REFS ================= */
       const $ = id => document.getElementById(id);
       const DOM = {
-        appShell: $('appShell'),
-        startScreen: $('startScreen'),
-        gameTable: $('gameTable'),
-        fxLayer: $('fxLayer'),
-        confettiCanvas: $('confettiCanvas'),
-        toastBanner: $('toastBanner'),
-
-        menuStars: $('menuStars'),
-        menuMuteBtn: $('menuMuteBtn'),
-        cntMinus: $('cntMinus'),
-        cntPlus: $('cntPlus'),
-        cntLabel: $('cntLabel'),
-        avatarDots: $('avatarDots'),
-        playAiBtn: $('playAiBtn'),
-        playLocalBtn: $('playLocalBtn'),
-        settingsBtn: $('settingsBtn'),
-        themesBtn: $('themesBtn'),
-        ranksBtn: $('ranksBtn'),
-        gameMenuBtn: $('gameMenuBtn'),
-        roundBadge: $('roundBadge'),
-        gameSortBtn: $('gameSortBtn'),
-        gameMuteBtn: $('gameMuteBtn'),
-        opponentsArea: $('opponentsArea'),
-        dirRing: $('dirRing'),
-        drawBtn: $('drawBtn'),
-        drawBadge: $('drawBadge'),
-        drawHint: $('drawHint'),
-        discardSlot: $('discardSlot'),
-        stackBadge: $('stackBadge'),
-        colorChip: $('colorChip'),
-        colorDot: $('colorDot'),
-        colorText: $('colorText'),
-        turnChip: $('turnChip'),
-        turnName: $('turnName'),
-        turnCount: $('turnCount'),
-        timerBar: $('timerBar'),
-        passBtn: $('passBtn'),
-        catchBtn: $('catchBtn'),
-        unoBtn: $('unoBtn'),
-        handViewport: $('handViewport'),
-        handRow: $('handRow'),
-
-        settingsModal: $('settingsModal'),
-        setTitle: $('setTitle'),
-        rulesPresetHdr: $('rulesPresetHdr'),
-        presetClassic: $('presetClassic'),
-        presetChaos: $('presetChaos'),
-        presetCustom: $('presetCustom'),
-        ruleStackLbl: $('ruleStackLbl'),
-        ruleStackBtn: $('ruleStackBtn'),
-        rule70Lbl: $('rule70Lbl'),
-        rule70Btn: $('rule70Btn'),
-        ruleDtmLbl: $('ruleDtmLbl'),
-        ruleDtmBtn: $('ruleDtmBtn'),
-        ruleChalLbl: $('ruleChalLbl'),
-        ruleChalBtn: $('ruleChalBtn'),
-        generalHdr: $('generalHdr'),
-        shotClockLbl: $('shotClockLbl'),
-        shotClockBtn: $('shotClockBtn'),
-        deckSettingLabel: $('deckSettingLabel'),
-        modalDeckBtn: $('modalDeckBtn'),
-        sortSettingLabel: $('sortSettingLabel'),
-        modalSortBtn: $('modalSortBtn'),
-        cbLabel: $('cbLabel'),
-        cbToggle: $('cbToggle'),
-        namesHeader: $('namesHeader'),
-        namesGrid: $('namesGrid'),
-        closeSettingsBtn: $('closeSettingsBtn'),
-        quitBtn: $('quitBtn'),
-
-        themesModal: $('themesModal'),
-        themesTitle: $('themesTitle'),
-        shopStars: $('shopStars'),
-        themesGrid: $('themesGrid'),
-        statsHdr: $('statsHdr'),
-        statsList: $('statsList'),
-        closeThemesBtn: $('closeThemesBtn'),
-
-        colorModal: $('colorModal'),
-        chooseColorTitle: $('chooseColorTitle'),
-        colorCloseBtn: $('colorCloseBtn'),
-        colorCancelBtn: $('colorCancelBtn'),
-
-        swapModal: $('swapModal'),
-        swapTitle: $('swapTitle'),
-        swapSub: $('swapSub'),
-        swapCloseBtn: $('swapCloseBtn'),
-        swapList: $('swapList'),
-        swapSkipBtn: $('swapSkipBtn'),
-
-        challengeModal: $('challengeModal'),
-        chalTitle: $('chalTitle'),
-        chalSub: $('chalSub'),
-        chalYesBtn: $('chalYesBtn'),
-        chalStackBtn: $('chalStackBtn'),
-        chalNoBtn: $('chalNoBtn'),
-
-        privacyModal: $('privacyModal'),
-        privOrbWrap: $('privOrbWrap'),
-        privTitle: $('privTitle'),
-        privSub: $('privSub'),
-        privReadyBtn: $('privReadyBtn'),
-
-        winModal: $('winModal'),
-        winSub: $('winSub'),
-        winTitle: $('winTitle'),
-        winMeta: $('winMeta'),
-        awardsGrid: $('awardsGrid'),
-        scoreList: $('scoreList'),
-        nextRoundBtn: $('nextRoundBtn'),
-        newGameBtn: $('newGameBtn'),
-        winMenuBtn: $('winMenuBtn')
+        appShell: $('appShell'), startScreen: $('startScreen'), gameTable: $('gameTable'), fxLayer: $('fxLayer'),
+        confettiCanvas: $('confettiCanvas'), toastBanner: $('toastBanner'), menuStars: $('menuStars'),
+        menuMuteBtn: $('menuMuteBtn'), cntMinus: $('cntMinus'), cntPlus: $('cntPlus'), cntLabel: $('cntLabel'),
+        avatarDots: $('avatarDots'), playAiBtn: $('playAiBtn'), playLocalBtn: $('playLocalBtn'),
+        settingsBtn: $('settingsBtn'), themesBtn: $('themesBtn'), ranksBtn: $('ranksBtn'),
+        gameMenuBtn: $('gameMenuBtn'), roundBadge: $('roundBadge'), gameSortBtn: $('gameSortBtn'),
+        gameMuteBtn: $('gameMuteBtn'), opponentsArea: $('opponentsArea'), dirRing: $('dirRing'),
+        drawBtn: $('drawBtn'), drawBadge: $('drawBadge'), drawHint: $('drawHint'), discardSlot: $('discardSlot'),
+        stackBadge: $('stackBadge'), colorChip: $('colorChip'), colorDot: $('colorDot'), colorText: $('colorText'),
+        turnChip: $('turnChip'), turnName: $('turnName'), turnCount: $('turnCount'), timerBar: $('timerBar'),
+        passBtn: $('passBtn'), catchBtn: $('catchBtn'), unoBtn: $('unoBtn'), handViewport: $('handViewport'),
+        handRow: $('handRow'), settingsModal: $('settingsModal'), setTitle: $('setTitle'),
+        rulesPresetHdr: $('rulesPresetHdr'), presetClassic: $('presetClassic'), presetChaos: $('presetChaos'),
+        presetCustom: $('presetCustom'), ruleStackLbl: $('ruleStackLbl'), ruleStackBtn: $('ruleStackBtn'),
+        rule70Lbl: $('rule70Lbl'), rule70Btn: $('rule70Btn'), ruleDtmLbl: $('ruleDtmLbl'), ruleDtmBtn: $('ruleDtmBtn'),
+        ruleChalLbl: $('ruleChalLbl'), ruleChalBtn: $('ruleChalBtn'), generalHdr: $('generalHdr'),
+        shotClockLbl: $('shotClockLbl'), shotClockBtn: $('shotClockBtn'), deckSettingLabel: $('deckSettingLabel'),
+        modalDeckBtn: $('modalDeckBtn'), sortSettingLabel: $('sortSettingLabel'), modalSortBtn: $('modalSortBtn'),
+        cbLabel: $('cbLabel'), cbToggle: $('cbToggle'), namesHeader: $('namesHeader'), namesGrid: $('namesGrid'),
+        closeSettingsBtn: $('closeSettingsBtn'), quitBtn: $('quitBtn'), themesModal: $('themesModal'),
+        themesTitle: $('themesTitle'), shopStars: $('shopStars'), themesGrid: $('themesGrid'),
+        statsHdr: $('statsHdr'), statsList: $('statsList'), closeThemesBtn: $('closeThemesBtn'),
+        colorModal: $('colorModal'), chooseColorTitle: $('chooseColorTitle'), colorCloseBtn: $('colorCloseBtn'),
+        colorCancelBtn: $('colorCancelBtn'), swapModal: $('swapModal'), swapTitle: $('swapTitle'),
+        swapSub: $('swapSub'), swapCloseBtn: $('swapCloseBtn'), swapList: $('swapList'), swapSkipBtn: $('swapSkipBtn'),
+        challengeModal: $('challengeModal'), chalTitle: $('chalTitle'), chalSub: $('chalSub'),
+        chalYesBtn: $('chalYesBtn'), chalStackBtn: $('chalStackBtn'), chalNoBtn: $('chalNoBtn'),
+        privacyModal: $('privacyModal'), privOrbWrap: $('privOrbWrap'), privTitle: $('privTitle'),
+        privSub: $('privSub'), privReadyBtn: $('privReadyBtn'), winModal: $('winModal'), winSub: $('winSub'),
+        winTitle: $('winTitle'), winMeta: $('winMeta'), awardsGrid: $('awardsGrid'), scoreList: $('scoreList'),
+        nextRoundBtn: $('nextRoundBtn'), newGameBtn: $('newGameBtn'), winMenuBtn: $('winMenuBtn')
       };
 
-      /* ================= 5. HELPERS: ORBS, SAFE INITIALS, FX ================= */
       function getSafeInitial(name, id) {
         const chars = Array.from((name || '').trim());
         const ch = chars[0] || String(id + 1);
@@ -2445,7 +2037,6 @@
         setTimeout(() => { try { b.remove(); } catch (e) {} }, 1300);
       }
 
-      /* ================= 6. CENTRAL STATE & TIMER MANAGER ================= */
       const BOT_PERSONAS = [
         { id: 'sniper',  icon: '🎯', key: 'pSniper' },
         { id: 'gambler', icon: '🎲', key: 'pGambler' },
@@ -2453,55 +2044,27 @@
       ];
 
       const state = {
-        gameToken: 0,
-        active: false,
-        busy: false,
-        players: [],
-        scores: {},
+        gameToken: 0, active: false, busy: false, players: [], scores: {},
         stats: { drawsGiven: {}, cardsDrawn: {}, catches: {}, maxHand: {} },
-        drawPile: [],
-        discard: [],
-        currentIdx: 0,
-        direction: 1,
-        activeColor: 'red',
-        prevColor: 'red',
-        pendingStack: 0,
-        pendingStackType: null, // 'draw2' | 'wild4' | null
-        pendingChallenge: null, // { attackerIdx, victimIdx, prevColor, stackAmt }
-        pendingSwap: null,      // { playerIdx }
-        drawnCard: null,
-        pendingWild: null,
-        vulnerableIdx: -1,
-        vulnerableFresh: false,
-        roundNum: 1,
-        uid: 1
+        drawPile: [], discard: [], currentIdx: 0, direction: 1,
+        activeColor: 'red', prevColor: 'red', pendingStack: 0, pendingStackType: null,
+        pendingChallenge: null, pendingSwap: null, drawnCard: null, pendingWild: null,
+        vulnerableIdx: -1, vulnerableFresh: false, roundNum: 1, uid: 1
       };
 
       let timers = [];
 
-      /* === ONLINE MULTIPLAYER BRIDGE === */
-      const online = {
-        active: false,
-        role: null, // 'host' | 'guest'
-        mySeat: 0,
-        playersMeta: [],
-        lastFx: null
-      };
-
+      const online = { active: false, role: null, mySeat: 0, playersMeta: [], lastFx: null };
       function netRef() { return window.UnoNet || null; }
       function isOnline() { return online.active; }
       function isOnlineHost() { return online.active && online.role === 'host'; }
       function isOnlineGuest() { return online.active && online.role === 'guest'; }
 
       function resetOnlineFlag(leaveNet = false) {
-        online.active = false;
-        online.role = null;
-        online.mySeat = 0;
-        online.playersMeta = [];
-        online.lastFx = null;
+        online.active = false; online.role = null; online.mySeat = 0; online.playersMeta = []; online.lastFx = null;
         if (leaveNet) {
           const net = netRef();
-          if (net && typeof net.leave === 'function') net.leave();
+          if (net && typeof net.leaveRoom === 'function') net.leaveRoom();
         }
       }
 
@@ -2509,10 +2072,7 @@
         const p = state.players[pIdx];
         if (!p || p.hand.length > 2 || p.unoCalled) return;
         p.unoCalled = true;
-        if (state.vulnerableIdx === pIdx) {
-          state.vulnerableIdx = -1;
-          state.vulnerableFresh = false;
-        }
+        if (state.vulnerableIdx === pIdx) { state.vulnerableIdx = -1; state.vulnerableFresh = false; }
         AudioEngine.uno();
         showToast(t('burstUno'));
         showEmojiBubble(pIdx, '🔥');
@@ -2522,190 +2082,162 @@
 
       function emitOnlineSync(fx = null) {
         const net = netRef();
-        if (!net || !isOnlineHost()) return;
+        if (!net || !isOnlineHost() || typeof net.syncState !== 'function') return;
         net.syncState({
-          active: state.active,
-          roundNum: state.roundNum,
-          currentIdx: state.currentIdx,
-          direction: state.direction,
-          activeColor: state.activeColor,
-          prevColor: state.prevColor,
-          pendingStack: state.pendingStack,
-          pendingStackType: state.pendingStackType,
-          pendingChallenge: state.pendingChallenge,
-          vulnerableIdx: state.vulnerableIdx,
-          drawPileCount: state.drawPile.length,
-          discard: state.discard.slice(-4),
-          scores: state.scores,
+          active: state.active, roundNum: state.roundNum, currentIdx: state.currentIdx,
+          direction: state.direction, activeColor: state.activeColor, prevColor: state.prevColor,
+          pendingStack: state.pendingStack, pendingStackType: state.pendingStackType,
+          pendingChallenge: state.pendingChallenge, vulnerableIdx: state.vulnerableIdx,
+          drawPileCount: state.drawPile.length, discard: state.discard.slice(-4), scores: state.scores,
           players: state.players.map(p => ({
-            id: p.id,
-            name: p.name,
-            isBot: p.isBot,
-            color: p.color,
-            unoCalled: p.unoCalled,
-            hand: p.hand
+            id: p.id, name: p.name, isBot: p.isBot, color: p.color, unoCalled: p.unoCalled, hand: p.hand
           })),
           fx
         });
       }
 
+      function applySnapshot(snap) {
+        if (!snap) return;
+        const net = netRef();
+        const ns = net && typeof net.getState === 'function' ? net.getState() : null;
+        online.active = true;
+        online.role = ns && ns.isHost ? 'host' : (online.role || 'guest');
+        online.mySeat = ns && typeof ns.seat === 'number' ? ns.seat : online.mySeat;
+        online.playersMeta = (ns && Array.isArray(ns.players)) ? ns.players : online.playersMeta;
+        prefs.mode = 'online';
+
+        state.active = Boolean(snap.active);
+        state.roundNum = snap.roundNum || 1;
+        state.currentIdx = snap.currentIdx || 0;
+        state.direction = snap.direction || 1;
+        state.activeColor = snap.activeColor || 'red';
+        state.prevColor = snap.prevColor || state.activeColor;
+        state.pendingStack = snap.pendingStack || 0;
+        state.pendingStackType = snap.pendingStackType || null;
+        state.pendingChallenge = snap.pendingChallenge || null;
+        state.vulnerableIdx = snap.vulnerableIdx !== undefined ? snap.vulnerableIdx : -1;
+        state.drawPile = new Array(snap.drawPileCount || 0).fill(null);
+        state.discard = Array.isArray(snap.discard) ? snap.discard : [];
+        state.scores = snap.scores || {};
+        if (Array.isArray(snap.players)) {
+          state.players = snap.players.map(p => ({ ...p, persona: BOT_PERSONAS[p.id % BOT_PERSONAS.length] }));
+        }
+        DOM.startScreen.classList.add('hidden');
+        DOM.gameTable.classList.remove('hidden');
+        renderGame(false);
+        if (snap.fx && snap.fx.kind === 'win') {
+          const w = state.players[snap.fx.winnerSeat];
+          if (w) handleWin(w);
+        } else if (state.pendingChallenge && state.pendingChallenge.victimIdx === online.mySeat) {
+          openChallengeModal();
+        } else if (snap.fx && snap.fx.kind === 'swap_wait' && snap.fx.seat === online.mySeat) {
+          openSwapModal(online.mySeat);
+        } else if (state.currentIdx === online.mySeat && state.active) {
+          startShotClock();
+        }
+      }
+
       function bindOnlineNet() {
         const net = netRef();
-        if (!net || typeof net.init !== 'function') return;
-        net.init({
-          onMatchStart(meta) {
-            online.active = true;
-            online.role = meta.role;
-            online.mySeat = meta.mySeat;
-            online.playersMeta = meta.players || [];
-            prefs.mode = 'online';
-            if (meta.role === 'host') startRound(true, 'online');
-          },
-          onSync(snap) {
-            if (!isOnlineGuest() || !snap) return;
-            state.active = Boolean(snap.active);
-            state.roundNum = snap.roundNum || 1;
-            state.currentIdx = snap.currentIdx || 0;
-            state.direction = snap.direction || 1;
-            state.activeColor = snap.activeColor || 'red';
-            state.prevColor = snap.prevColor || state.activeColor;
-            state.pendingStack = snap.pendingStack || 0;
-            state.pendingStackType = snap.pendingStackType || null;
-            state.pendingChallenge = snap.pendingChallenge || null;
-            state.vulnerableIdx = snap.vulnerableIdx !== undefined ? snap.vulnerableIdx : -1;
-            state.drawPile = new Array(snap.drawPileCount || 0).fill(null);
-            state.discard = Array.isArray(snap.discard) ? snap.discard : [];
-            state.scores = snap.scores || {};
-            if (Array.isArray(snap.players)) {
-              state.players = snap.players.map(p => ({ ...p, persona: BOT_PERSONAS[p.id % BOT_PERSONAS.length] }));
-            }
-            DOM.startScreen.classList.add('hidden');
-            DOM.gameTable.classList.remove('hidden');
-            renderGame(false);
-            if (snap.fx && snap.fx.kind === 'win') {
-              const w = state.players[snap.fx.winnerSeat];
-              if (w) handleWin(w);
-            } else if (state.pendingChallenge && state.pendingChallenge.victimIdx === online.mySeat) {
-              openChallengeModal();
-            } else if (snap.fx && snap.fx.kind === 'swap_wait' && snap.fx.seat === online.mySeat) {
-              openSwapModal(online.mySeat);
-            } else if (state.currentIdx === online.mySeat && state.active) {
-              startShotClock();
-            }
-          },
-          onAction(msg) {
-            if (!isOnlineHost() || !msg) return;
-            const { seat, action, payload } = msg;
-            if (action === 'uno') { callUnoFor(seat); return; }
-            if (action === 'catch') { applyCatch(payload.targetSeat, seat); return; }
-            if (seat !== state.currentIdx) return;
-            if (action === 'play') playCard(seat, payload.card, payload.color || null);
-            else if (action === 'draw') handleDraw();
-            else if (action === 'pass') endSimpleTurn();
-            else if (action === 'challenge') resolveChallenge(Boolean(payload.doChallenge));
-            else if (action === 'swap') executeSwap(seat, payload.targetSeat);
-            else if (action === 'skipSwap') skipSwap();
-          },
-          onPlayersUpdate(players) {
-            online.playersMeta = players || [];
+        if (!net || typeof net.on !== 'function') return;
+
+        net.on('roomUpdate', (ns) => {
+          if (ns && Array.isArray(ns.players)) {
+            online.playersMeta = ns.players;
             if (state.active) renderGame();
           }
         });
-      }
-      let toastTimer = null;
-      let shotClockRaf = null;
-      let shotClockEnd = 0;
-      let prevHandRects = new Map();
 
+        net.on('gameStarted', (payload = {}) => {
+          const ns = typeof net.getState === 'function' ? net.getState() : {};
+          online.active = true;
+          online.role = ns.isHost ? 'host' : 'guest';
+          online.mySeat = typeof ns.seat === 'number' ? ns.seat : 0;
+          online.playersMeta = Array.isArray(ns.players) ? ns.players : [];
+          prefs.mode = 'online';
+          Storage.save(prefs);
+          if (online.role === 'host') {
+            startRound(true, 'online');
+          } else {
+            DOM.startScreen.classList.add('hidden');
+            DOM.gameTable.classList.remove('hidden');
+            if (payload.state) applySnapshot(payload.state);
+          }
+        });
+
+        net.on('stateUpdate', (snap) => {
+          if (isOnlineGuest()) applySnapshot(snap);
+        });
+
+        net.on('gameAction', (payload) => {
+          if (!payload || typeof payload !== 'object') return;
+          if (payload.type === 'STATE_SYNC' && payload.state && isOnlineGuest()) {
+            applySnapshot(payload.state);
+            return;
+          }
+          if (!isOnlineHost()) return;
+          const seat = typeof payload.seat === 'number' ? payload.seat : state.currentIdx;
+          if (payload.type === 'CALL_UNO') { callUnoFor(seat); return; }
+          if (payload.type === 'CATCH_UNO') { applyCatch(payload.targetSeat, seat); return; }
+          if (seat !== state.currentIdx) return;
+          if (payload.type === 'PLAY_CARD') {
+            const p = state.players[seat];
+            const card = p && p.hand ? p.hand.find(c => c.id === payload.cardId) : null;
+            if (card) playCard(seat, card, payload.color || null);
+          } else if (payload.type === 'DRAW_CARD') {
+            handleDraw();
+          } else if (payload.type === 'PASS_TURN') {
+            endSimpleTurn();
+          } else if (payload.type === 'CHALLENGE') {
+            resolveChallenge(Boolean(payload.challenge));
+          } else if (payload.type === 'SWAP_TARGET') {
+            executeSwap(seat, payload.targetSeat);
+          } else if (payload.type === 'REQUEST_SYNC') {
+            emitOnlineSync(null);
+          }
+        });
+      }
+
+      let toastTimer = null, shotClockRaf = null, shotClockEnd = 0, prevHandRects = new Map();
       function schedule(fn, ms) {
         const token = state.gameToken;
-        const id = setTimeout(() => {
-          timers = timers.filter(x => x !== id);
-          if (token !== state.gameToken) return;
-          fn(token);
-        }, ms);
+        const id = setTimeout(() => { timers = timers.filter(x => x !== id); if (token === state.gameToken) fn(token); }, ms);
         timers.push(id);
         return id;
       }
-
       function clearAllTimers() {
         for (const id of timers) clearTimeout(id);
         timers = [];
-        if (toastTimer) {
-          clearTimeout(toastTimer);
-          toastTimer = null;
-        }
+        if (toastTimer) { clearTimeout(toastTimer); toastTimer = null; }
         stopShotClock();
       }
 
-      /* ================= SHARED MATCH CLEANUP HELPER ================= */
       function cleanupMatchArtifacts(resetMatchData = false) {
         state.gameToken++;
         clearAllTimers();
         Confetti.stop();
-
-        // Cancel running animations on temporary flying-card clones and clear FX layer
-        DOM.fxLayer.querySelectorAll('*').forEach(el => {
-          try {
-            if (typeof el.getAnimations === 'function') {
-              el.getAnimations().forEach(a => a.cancel());
-            }
-          } catch (e) {}
-        });
+        DOM.fxLayer.querySelectorAll('*').forEach(el => { try { if (typeof el.getAnimations === 'function') el.getAnimations().forEach(a => a.cancel()); } catch (e) {} });
         DOM.fxLayer.innerHTML = '';
-
-        // Remove lingering emoji reaction bubbles, shake class, toast, and danger auras
-        document.querySelectorAll('.emoji-bubble').forEach(el => {
-          try { el.remove(); } catch (e) {}
-        });
+        document.querySelectorAll('.emoji-bubble').forEach(el => { try { el.remove(); } catch (e) {} });
         DOM.appShell.classList.remove('do-shake');
         DOM.turnChip.classList.remove('danger');
         DOM.toastBanner.classList.add('hidden');
         DOM.toastBanner.classList.remove('toast-anim');
         document.documentElement.style.setProperty('--tint-rgb', '124, 92, 255');
-
-        // Hide all modals/overlays cleanly
         hideAllModals();
-
-        // Reset active turn/flow flags and pending prompts
-        state.active = false;
-        state.busy = false;
-        state.pendingStack = 0;
-        state.pendingStackType = null;
-        state.pendingChallenge = null;
-        state.pendingSwap = null;
-        state.drawnCard = null;
-        state.pendingWild = null;
-        state.vulnerableIdx = -1;
-        state.vulnerableFresh = false;
-        state.currentIdx = 0;
-        state.direction = 1;
-
+        state.active = false; state.busy = false; state.pendingStack = 0; state.pendingStackType = null;
+        state.pendingChallenge = null; state.pendingSwap = null; state.drawnCard = null; state.pendingWild = null;
+        state.vulnerableIdx = -1; state.vulnerableFresh = false; state.currentIdx = 0; state.direction = 1;
         if (resetMatchData) {
-          state.roundNum = 1;
-          state.players = [];
-          state.scores = {};
+          state.roundNum = 1; state.players = []; state.scores = {};
           state.stats = { drawsGiven: {}, cardsDrawn: {}, catches: {}, maxHand: {} };
-          state.drawPile = [];
-          state.discard = [];
-          state.activeColor = 'red';
-          state.prevColor = 'red';
-          DOM.opponentsArea.innerHTML = '';
-          DOM.discardSlot.innerHTML = '';
-          DOM.handRow.innerHTML = '';
+          state.drawPile = []; state.discard = []; state.activeColor = 'red'; state.prevColor = 'red';
+          DOM.opponentsArea.innerHTML = ''; DOM.discardSlot.innerHTML = ''; DOM.handRow.innerHTML = '';
           DOM.roundBadge.textContent = `${t('round')}1`;
         }
       }
 
-      /* ================= 7. SHOT-CLOCK TIMER ================= */
-      function stopShotClock() {
-        if (shotClockRaf) {
-          cancelAnimationFrame(shotClockRaf);
-          shotClockRaf = null;
-        }
-        DOM.timerBar.classList.add('hidden');
-      }
-
+      function stopShotClock() { if (shotClockRaf) { cancelAnimationFrame(shotClockRaf); shotClockRaf = null; } DOM.timerBar.classList.add('hidden'); }
       function startShotClock() {
         stopShotClock();
         if (!prefs.shotClock || !state.active) return;
@@ -2713,25 +2245,14 @@
         if (!cp || cp.isBot) return;
         if (isOnline() && state.currentIdx !== online.mySeat) return;
         if (!DOM.privacyModal.classList.contains('hidden')) return;
-
-        const dur = prefs.shotClock * 1000;
-        const token = state.gameToken;
+        const dur = prefs.shotClock * 1000, token = state.gameToken;
         shotClockEnd = performance.now() + dur;
         DOM.timerBar.classList.remove('hidden');
-
         const tick = now => {
-          if (token !== state.gameToken || !state.active) {
-            stopShotClock();
-            return;
-          }
+          if (token !== state.gameToken || !state.active) { stopShotClock(); return; }
           const left = Math.max(0, shotClockEnd - now);
-          const ratio = left / dur;
-          DOM.timerBar.style.transform = `scaleX(${ratio})`;
-          if (left <= 0) {
-            stopShotClock();
-            handleShotClockExpire();
-            return;
-          }
+          DOM.timerBar.style.transform = `scaleX(${left / dur})`;
+          if (left <= 0) { stopShotClock(); handleShotClockExpire(); return; }
           shotClockRaf = requestAnimationFrame(tick);
         };
         shotClockRaf = requestAnimationFrame(tick);
@@ -2740,93 +2261,59 @@
       function handleShotClockExpire() {
         if (!state.active || state.busy) return;
         if (isOnline() && state.currentIdx !== online.mySeat) return;
-        if (!DOM.challengeModal.classList.contains('hidden') && state.pendingChallenge) {
-          resolveChallenge(false);
-          return;
-        }
+        if (!DOM.challengeModal.classList.contains('hidden') && state.pendingChallenge) { resolveChallenge(false); return; }
         if (!DOM.colorModal.classList.contains('hidden') && state.pendingWild) {
           DOM.colorModal.classList.add('hidden');
-          const { card, el } = state.pendingWild;
-          state.pendingWild = null;
-          if (isOnlineGuest()) {
-            const net = netRef(); if (net) net.playCard(card, COLORS[Math.floor(Math.random() * 4)]);
-          } else {
-            playCard(state.currentIdx, card, COLORS[Math.floor(Math.random() * 4)], el);
-          }
+          const { card, el } = state.pendingWild; state.pendingWild = null;
+          const col = COLORS[Math.floor(Math.random() * 4)];
+          if (isOnlineGuest()) { const net = netRef(); if (net) net.playCard(card, col); }
+          else playCard(state.currentIdx, card, col, el);
           return;
         }
-        if (!DOM.swapModal.classList.contains('hidden') && state.pendingSwap) {
-          skipSwap();
-          return;
-        }
+        if (!DOM.swapModal.classList.contains('hidden') && state.pendingSwap) { skipSwap(); return; }
         if (state.drawnCard) {
-          if (isOnlineGuest()) {
-            const net = netRef(); if (net) net.passTurn();
-          } else {
-            endSimpleTurn();
-          }
-        } else {
-          handleDraw();
-        }
+          if (isOnlineGuest()) { const net = netRef(); if (net) net.passTurn(); }
+          else endSimpleTurn();
+        } else handleDraw();
       }
 
-      /* ================= 8. CARDS & DECK ================= */
       function defaultName(idx) {
         const key = `${prefs.mode}_${idx}`;
         if (prefs.names[key]) return prefs.names[key];
         if (prefs.mode === 'ai') return idx === 0 ? t('you') : `${t('bot')} ${idx}`;
         return `${t('player')} ${idx + 1}`;
       }
-
       function getDeckCount() {
         if (prefs.deckPref === '1') return 1;
         if (prefs.deckPref === '2') return 2;
-        return prefs.playerCount >= 7 ? 2 : 1;
+        const n = isOnlineHost() ? Math.max(2, online.playersMeta.length) : prefs.playerCount;
+        return n >= 7 ? 2 : 1;
       }
-
       function shuffle(arr) {
         const a = arr.slice();
-        for (let i = a.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
-        }
+        for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
         return a;
       }
-
       function buildDeck(deckCount) {
         const deck = [];
         for (let n = 0; n < deckCount; n++) {
           for (const color of COLORS) {
             deck.push({ id: state.uid++, color, value: '0' });
-            for (let v = 1; v <= 9; v++) {
-              deck.push({ id: state.uid++, color, value: String(v) });
-              deck.push({ id: state.uid++, color, value: String(v) });
-            }
-            for (const act of ['skip', 'reverse', 'draw2']) {
-              deck.push({ id: state.uid++, color, value: act });
-              deck.push({ id: state.uid++, color, value: act });
-            }
+            for (let v = 1; v <= 9; v++) { deck.push({ id: state.uid++, color, value: String(v) }); deck.push({ id: state.uid++, color, value: String(v) }); }
+            for (const act of ['skip', 'reverse', 'draw2']) { deck.push({ id: state.uid++, color, value: act }); deck.push({ id: state.uid++, color, value: act }); }
           }
-          for (let w = 0; w < 4; w++) {
-            deck.push({ id: state.uid++, color: 'wild', value: 'wild' });
-            deck.push({ id: state.uid++, color: 'wild', value: 'wild4' });
-          }
+          for (let w = 0; w < 4; w++) { deck.push({ id: state.uid++, color: 'wild', value: 'wild' }); deck.push({ id: state.uid++, color: 'wild', value: 'wild4' }); }
         }
         return shuffle(deck);
       }
-
       function drawOne() {
         if (state.drawPile.length === 0) {
           if (state.discard.length <= 1) return null;
-          const top = state.discard.pop();
-          state.drawPile = shuffle(state.discard);
-          state.discard = [top];
-          AudioEngine.shuffle();
-          showToast(t('reshuffled'), false);
+          const top = state.discard.pop(); state.drawPile = shuffle(state.discard); state.discard = [top];
+          AudioEngine.shuffle(); showToast(t('reshuffled'), false);
         }
         return state.drawPile.pop() || null;
       }
-
       function canPlay(card) {
         if (!card) return false;
         if (state.pendingStack > 0 && prefs.rules.stack) {
@@ -2839,66 +2326,35 @@
         if (!top) return true;
         return card.color === state.activeColor || card.value === top.value;
       }
-
       function cardPoints(card) {
         if (card.color === 'wild') return 50;
         if (card.value === 'skip' || card.value === 'reverse' || card.value === 'draw2') return 20;
         return parseInt(card.value, 10) || 0;
       }
-
       function sortHand(hand) {
         if (prefs.sortMode === 'off') return;
-        hand.sort((a, b) => {
-          if (prefs.sortMode === 'color') {
-            return (COLOR_ORDER[a.color] - COLOR_ORDER[b.color]) || (VALUE_ORDER[a.value] - VALUE_ORDER[b.value]);
-          }
-          return (VALUE_ORDER[a.value] - VALUE_ORDER[b.value]) || (COLOR_ORDER[a.color] - COLOR_ORDER[b.color]);
-        });
+        hand.sort((a, b) => prefs.sortMode === 'color'
+          ? (COLOR_ORDER[a.color] - COLOR_ORDER[b.color]) || (VALUE_ORDER[a.value] - VALUE_ORDER[b.value])
+          : (VALUE_ORDER[a.value] - VALUE_ORDER[b.value]) || (COLOR_ORDER[a.color] - COLOR_ORDER[b.color]));
       }
-
-      function recordMaxHand(pIdx) {
-        const p = state.players[pIdx];
-        if (!p) return;
-        state.stats.maxHand[pIdx] = Math.max(state.stats.maxHand[pIdx] || 0, p.hand.length);
-      }
-
+      function recordMaxHand(pIdx) { const p = state.players[pIdx]; if (p) state.stats.maxHand[pIdx] = Math.max(state.stats.maxHand[pIdx] || 0, p.hand.length); }
       function symSvg(val, sz) {
-        if (val === 'skip') {
-          return `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
-        }
-        if (val === 'reverse') {
-          return `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 2 21 6 17 10"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><polyline points="7 22 3 18 7 14"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg>`;
-        }
+        if (val === 'skip') return `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
+        if (val === 'reverse') return `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 2 21 6 17 10"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><polyline points="7 22 3 18 7 14"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg>`;
         if (val === 'draw2') return '<span class="cnum" style="letter-spacing:-0.06em;">+2</span>';
         if (val === 'wild4') return '<span class="cnum" style="letter-spacing:-0.06em;">+4</span>';
-        if (val === 'wild') {
-          return `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>`;
-        }
+        if (val === 'wild') return `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>`;
         return `<span class="cnum">${val}</span>`;
       }
-
-      function cornerTxt(val) {
-        if (val === 'skip') return '⊘';
-        if (val === 'reverse') return '⇄';
-        if (val === 'draw2') return '+2';
-        if (val === 'wild4') return '+4';
-        if (val === 'wild') return '★';
-        return val;
-      }
-
+      function cornerTxt(val) { return val === 'skip' ? '⊘' : val === 'reverse' ? '⇄' : val === 'draw2' ? '+2' : val === 'wild4' ? '+4' : val === 'wild' ? '★' : val; }
       function createCardEl(card, sizeCls = 'sz-hand', extra = '') {
         const el = document.createElement('div');
         el.className = `uno-card c-${card.color} ${sizeCls} ${extra}`;
         const cTxt = cornerTxt(card.value);
         const cb = prefs.colorblind ? `<span class="cb-sym">${CB_SYM[card.color]}</span>` : '';
-        el.innerHTML =
-          `<div class="card-oval"></div>` +
-          `<div class="card-corner tl"><span>${cTxt}</span>${cb}</div>` +
-          `<div class="card-center">${symSvg(card.value, sizeCls === 'sz-pile' ? 40 : 28)}</div>` +
-          `<div class="card-corner br"><span>${cTxt}</span>${cb}</div>`;
+        el.innerHTML = `<div class="card-oval"></div><div class="card-corner tl"><span>${cTxt}</span>${cb}</div><div class="card-center">${symSvg(card.value, sizeCls === 'sz-pile' ? 40 : 28)}</div><div class="card-corner br"><span>${cTxt}</span>${cb}</div>`;
         return el;
       }
-
       function createBackEl(sizeCls = 'sz-hand') {
         const el = document.createElement('div');
         el.className = `uno-card c-back ${sizeCls}`;
@@ -2906,148 +2362,69 @@
         return el;
       }
 
-      /* ================= 9. ANIMATOR (WAAPI + FLIP) ================= */
       const Animator = {
-        centerOf(el) {
-          if (!el) return { x: window.innerWidth / 2, y: window.innerHeight / 2 };
-          const r = el.getBoundingClientRect();
-          if (r.width === 0 && r.height === 0) return { x: window.innerWidth / 2, y: window.innerHeight / 2 };
-          return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
-        },
-        anchorFor(idx) {
-          if (idx === state.currentIdx && state.players[idx] && !state.players[idx].isBot) return DOM.handViewport;
-          return document.querySelector(`.seat[data-idx="${idx}"]`) || DOM.opponentsArea;
-        },
+        centerOf(el) { if (!el) return { x: window.innerWidth / 2, y: window.innerHeight / 2 }; const r = el.getBoundingClientRect(); return (r.width === 0 && r.height === 0) ? { x: window.innerWidth / 2, y: window.innerHeight / 2 } : { x: r.left + r.width / 2, y: r.top + r.height / 2 }; },
+        anchorFor(idx) { if (idx === state.currentIdx && state.players[idx] && !state.players[idx].isBot) return DOM.handViewport; return document.querySelector(`.seat[data-idx="${idx}"]`) || DOM.opponentsArea; },
         fly(fromRect, toRect, card, opts = {}) {
           const { faceDown = false, duration = 250, endRot = 0 } = opts;
           return new Promise(resolve => {
             let cleaned = false;
             const clone = (faceDown || !card) ? createBackEl('sz-hand') : createCardEl(card, 'sz-hand');
             clone.classList.add('fly-card');
-
-            const cleanup = () => {
-              if (cleaned) return;
-              cleaned = true;
-              try { clone.remove(); } catch (e) {}
-              resolve();
-            };
-
+            const cleanup = () => { if (cleaned) return; cleaned = true; try { clone.remove(); } catch (e) {} resolve(); };
             DOM.fxLayer.appendChild(clone);
-            const hw = (clone.offsetWidth || 66) / 2;
-            const hh = (clone.offsetHeight || 98) / 2;
-            const sx = fromRect.x - hw;
-            const sy = fromRect.y - hh;
-            const dx = toRect.x - fromRect.x;
-            const dy = toRect.y - fromRect.y;
-
+            const hw = (clone.offsetWidth || 66) / 2, hh = (clone.offsetHeight || 98) / 2;
+            const sx = fromRect.x - hw, sy = fromRect.y - hh, dx = toRect.x - fromRect.x, dy = toRect.y - fromRect.y;
             clone.style.transform = `translate3d(${sx}px, ${sy}px, 0) scale(0.92)`;
-
             try {
               const anim = clone.animate([
                 { transform: `translate3d(${sx}px, ${sy}px, 0) scale(0.92) rotate(0deg)`, opacity: 1 },
                 { transform: `translate3d(${sx + dx * 0.5}px, ${sy + dy * 0.5 - 26}px, 0) scale(1.08) rotate(${endRot * 0.6}deg)`, opacity: 1, offset: 0.55 },
                 { transform: `translate3d(${sx + dx}px, ${sy + dy}px, 0) scale(1) rotate(${endRot}deg)`, opacity: 0.96 }
               ], { duration, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' });
-              anim.onfinish = cleanup;
-              anim.oncancel = cleanup;
-            } catch (e) {
-              cleanup();
-              return;
-            }
+              anim.onfinish = cleanup; anim.oncancel = cleanup;
+            } catch (e) { cleanup(); return; }
             setTimeout(cleanup, duration + 80);
           });
         },
-        captureHand() {
-          prevHandRects.clear();
-          try {
-            if (DOM.handRow.offsetParent === null) return;
-            DOM.handRow.querySelectorAll('[data-cid]').forEach(el => {
-              const r = el.getBoundingClientRect();
-              if (r.width > 0) prevHandRects.set(el.dataset.cid, r);
-            });
-          } catch (e) {}
-        },
+        captureHand() { prevHandRects.clear(); try { if (DOM.handRow.offsetParent === null) return; DOM.handRow.querySelectorAll('[data-cid]').forEach(el => { const r = el.getBoundingClientRect(); if (r.width > 0) prevHandRects.set(el.dataset.cid, r); }); } catch (e) {} },
         playFlip() {
           try {
             if (prevHandRects.size === 0 || DOM.handRow.offsetParent === null) return;
             DOM.handRow.querySelectorAll('[data-cid]').forEach(el => {
-              const oldR = prevHandRects.get(el.dataset.cid);
-              if (!oldR) return;
-              const newR = el.getBoundingClientRect();
-              const dx = oldR.left - newR.left;
-              const dy = oldR.top - newR.top;
+              const oldR = prevHandRects.get(el.dataset.cid); if (!oldR) return;
+              const newR = el.getBoundingClientRect(), dx = oldR.left - newR.left, dy = oldR.top - newR.top;
               if (Math.abs(dx) < 2 && Math.abs(dy) < 2) return;
-              const rest = el.classList.contains('playable')
-                ? 'translate3d(0, -12px, 0)'
-                : 'translate3d(0, 0, 0)';
-              el.animate([
-                { transform: `translate3d(${dx}px, ${dy}px, 0)` },
-                { transform: rest }
-              ], { duration: 210, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+              const rest = el.classList.contains('playable') ? 'translate3d(0, -12px, 0)' : 'translate3d(0, 0, 0)';
+              el.animate([{ transform: `translate3d(${dx}px, ${dy}px, 0)` }, { transform: rest }], { duration: 210, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
             });
           } catch (e) {}
         }
       };
 
-      /* ================= 10. CONFETTI ================= */
       const Confetti = (() => {
         const cCtx = DOM.confettiCanvas.getContext('2d');
-        let raf = null;
-        let parts = [];
-        let lastT = 0;
-
-        function stop() {
-          if (raf) { cancelAnimationFrame(raf); raf = null; }
-          if (cCtx) cCtx.clearRect(0, 0, DOM.confettiCanvas.width, DOM.confettiCanvas.height);
-        }
-
+        let raf = null, parts = [], lastT = 0;
+        function stop() { if (raf) { cancelAnimationFrame(raf); raf = null; } if (cCtx) cCtx.clearRect(0, 0, DOM.confettiCanvas.width, DOM.confettiCanvas.height); }
         function start() {
-          stop();
-          if (!cCtx) return;
-          DOM.confettiCanvas.width = window.innerWidth;
-          DOM.confettiCanvas.height = window.innerHeight;
+          stop(); if (!cCtx) return;
+          DOM.confettiCanvas.width = window.innerWidth; DOM.confettiCanvas.height = window.innerHeight;
           const cols = ['#ff4757', '#ffe44d', '#2ed573', '#3b82f6', '#ffffff', '#ff7b00'];
           parts = [];
-          for (let i = 0; i < 100; i++) {
-            parts.push({
-              x: Math.random() * DOM.confettiCanvas.width,
-              y: -20 - Math.random() * 180,
-              w: 7 + Math.random() * 6,
-              h: 4 + Math.random() * 5,
-              vx: (Math.random() - 0.5) * 160,
-              vy: 150 + Math.random() * 230,
-              rot: Math.random() * Math.PI * 2,
-              vr: (Math.random() - 0.5) * 8,
-              c: cols[i % cols.length]
-            });
-          }
+          for (let i = 0; i < 100; i++) parts.push({ x: Math.random() * DOM.confettiCanvas.width, y: -20 - Math.random() * 180, w: 7 + Math.random() * 6, h: 4 + Math.random() * 5, vx: (Math.random() - 0.5) * 160, vy: 150 + Math.random() * 230, rot: Math.random() * Math.PI * 2, vr: (Math.random() - 0.5) * 8, c: cols[i % cols.length] });
           lastT = performance.now();
           const step = now => {
-            const dt = Math.min(0.05, (now - lastT) / 1000);
-            lastT = now;
+            const dt = Math.min(0.05, (now - lastT) / 1000); lastT = now;
             cCtx.clearRect(0, 0, DOM.confettiCanvas.width, DOM.confettiCanvas.height);
             let alive = false;
-            for (const p of parts) {
-              p.x += p.vx * dt;
-              p.y += p.vy * dt;
-              p.rot += p.vr * dt;
-              if (p.y < DOM.confettiCanvas.height + 30) alive = true;
-              cCtx.save();
-              cCtx.translate(p.x, p.y);
-              cCtx.rotate(p.rot);
-              cCtx.fillStyle = p.c;
-              cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-              cCtx.restore();
-            }
-            if (alive && !DOM.winModal.classList.contains('hidden')) raf = requestAnimationFrame(step);
-            else stop();
+            for (const p of parts) { p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt; if (p.y < DOM.confettiCanvas.height + 30) alive = true; cCtx.save(); cCtx.translate(p.x, p.y); cCtx.rotate(p.rot); cCtx.fillStyle = p.c; cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); cCtx.restore(); }
+            if (alive && !DOM.winModal.classList.contains('hidden')) raf = requestAnimationFrame(step); else stop();
           };
           raf = requestAnimationFrame(step);
         }
         return { start, stop };
       })();
 
-      /* ================= 11. COMIC TOAST & UI SYNC ================= */
       function showToast(msg, isComic = true) {
         if (toastTimer) clearTimeout(toastTimer);
         DOM.toastBanner.textContent = msg;
@@ -3055,114 +2432,45 @@
         DOM.toastBanner.classList.remove('hidden', 'toast-anim');
         void DOM.toastBanner.offsetWidth;
         DOM.toastBanner.classList.add('toast-anim');
-        toastTimer = setTimeout(() => {
-          DOM.toastBanner.classList.add('hidden');
-          toastTimer = null;
-        }, 1150);
+        toastTimer = setTimeout(() => { DOM.toastBanner.classList.add('hidden'); toastTimer = null; }, 1150);
       }
 
-      function applyTheme() {
-        document.body.dataset.theme = prefs.activeTheme || 'cosmic';
-      }
-
+      function applyTheme() { document.body.dataset.theme = prefs.activeTheme || 'cosmic'; }
       function applyLanguage() {
         document.documentElement.lang = prefs.lang;
-        document.querySelectorAll('.lang-seg button').forEach(b => {
-          b.classList.toggle('active', b.dataset.lang === prefs.lang);
-        });
-
-        DOM.menuStars.textContent = String(prefs.stars);
-        DOM.shopStars.textContent = String(prefs.stars);
+        document.querySelectorAll('.lang-seg button').forEach(b => b.classList.toggle('active', b.dataset.lang === prefs.lang));
+        DOM.menuStars.textContent = String(prefs.stars); DOM.shopStars.textContent = String(prefs.stars);
         DOM.cntLabel.textContent = `${prefs.playerCount} ${t('players')}`;
-        DOM.playAiBtn.textContent = t('playAi');
-        DOM.playLocalBtn.textContent = t('passPlay');
-        DOM.settingsBtn.textContent = t('settings');
-        DOM.themesBtn.textContent = t('themesStats');
+        DOM.playAiBtn.textContent = t('playAi'); DOM.playLocalBtn.textContent = t('passPlay');
+        DOM.settingsBtn.textContent = t('settings'); DOM.themesBtn.textContent = t('themesStats');
         if (DOM.ranksBtn) DOM.ranksBtn.textContent = t('ranks');
-        DOM.setTitle.textContent = t('settings');
-        DOM.rulesPresetHdr.textContent = t('rulesPreset');
-        DOM.presetClassic.textContent = t('presetClassic');
-        DOM.presetChaos.textContent = t('presetChaos');
-        DOM.presetCustom.textContent = t('presetCustom');
-        DOM.presetClassic.classList.toggle('active', prefs.preset === 'classic');
-        DOM.presetChaos.classList.toggle('active', prefs.preset === 'chaos');
-        DOM.presetCustom.classList.toggle('active', prefs.preset === 'custom');
-
-        DOM.ruleStackLbl.textContent = t('ruleStack');
-        DOM.ruleStackBtn.textContent = prefs.rules.stack ? t('on') : t('off');
-        DOM.ruleStackBtn.classList.toggle('active', prefs.rules.stack);
-
-        DOM.rule70Lbl.textContent = t('rule70');
-        DOM.rule70Btn.textContent = prefs.rules.swap70 ? t('on') : t('off');
-        DOM.rule70Btn.classList.toggle('active', prefs.rules.swap70);
-
-        DOM.ruleDtmLbl.textContent = t('ruleDtm');
-        DOM.ruleDtmBtn.textContent = prefs.rules.drawToMatch ? t('on') : t('off');
-        DOM.ruleDtmBtn.classList.toggle('active', prefs.rules.drawToMatch);
-
-        DOM.ruleChalLbl.textContent = t('ruleChal');
-        DOM.ruleChalBtn.textContent = prefs.rules.challenge4 ? t('on') : t('off');
-        DOM.ruleChalBtn.classList.toggle('active', prefs.rules.challenge4);
-
-        DOM.generalHdr.textContent = t('general');
-        DOM.shotClockLbl.textContent = t('shotClock');
-        DOM.shotClockBtn.textContent = prefs.shotClock > 0 ? `${prefs.shotClock}s` : t('off');
-        DOM.shotClockBtn.classList.toggle('active', prefs.shotClock > 0);
-
-        const deckLabel = prefs.deckPref === '1' ? t('deck1') : prefs.deckPref === '2' ? t('deck2') : t('deckAuto');
-        DOM.modalDeckBtn.textContent = deckLabel;
-
+        DOM.setTitle.textContent = t('settings'); DOM.rulesPresetHdr.textContent = t('rulesPreset');
+        DOM.presetClassic.textContent = t('presetClassic'); DOM.presetChaos.textContent = t('presetChaos'); DOM.presetCustom.textContent = t('presetCustom');
+        DOM.presetClassic.classList.toggle('active', prefs.preset === 'classic'); DOM.presetChaos.classList.toggle('active', prefs.preset === 'chaos'); DOM.presetCustom.classList.toggle('active', prefs.preset === 'custom');
+        DOM.ruleStackLbl.textContent = t('ruleStack'); DOM.ruleStackBtn.textContent = prefs.rules.stack ? t('on') : t('off'); DOM.ruleStackBtn.classList.toggle('active', prefs.rules.stack);
+        DOM.rule70Lbl.textContent = t('rule70'); DOM.rule70Btn.textContent = prefs.rules.swap70 ? t('on') : t('off'); DOM.rule70Btn.classList.toggle('active', prefs.rules.swap70);
+        DOM.ruleDtmLbl.textContent = t('ruleDtm'); DOM.ruleDtmBtn.textContent = prefs.rules.drawToMatch ? t('on') : t('off'); DOM.ruleDtmBtn.classList.toggle('active', prefs.rules.drawToMatch);
+        DOM.ruleChalLbl.textContent = t('ruleChal'); DOM.ruleChalBtn.textContent = prefs.rules.challenge4 ? t('on') : t('off'); DOM.ruleChalBtn.classList.toggle('active', prefs.rules.challenge4);
+        DOM.generalHdr.textContent = t('general'); DOM.shotClockLbl.textContent = t('shotClock'); DOM.shotClockBtn.textContent = prefs.shotClock > 0 ? `${prefs.shotClock}s` : t('off'); DOM.shotClockBtn.classList.toggle('active', prefs.shotClock > 0);
+        DOM.modalDeckBtn.textContent = prefs.deckPref === '1' ? t('deck1') : prefs.deckPref === '2' ? t('deck2') : t('deckAuto');
         const sortVal = prefs.sortMode === 'color' ? t('sortColor') : prefs.sortMode === 'value' ? t('sortValue') : t('sortOff');
-        DOM.gameSortBtn.textContent = `${t('sortPrefix')}: ${sortVal}`;
-        DOM.modalSortBtn.textContent = sortVal;
-
-        DOM.cbLabel.textContent = t('colorblind');
-        DOM.cbToggle.textContent = prefs.colorblind ? t('on') : t('off');
-        DOM.cbToggle.classList.toggle('active', prefs.colorblind);
-        DOM.deckSettingLabel.textContent = t('deckSize');
-        DOM.sortSettingLabel.textContent = t('autoSort');
-        DOM.namesHeader.textContent = t('playerNames');
-        DOM.closeSettingsBtn.textContent = t('ok');
-        DOM.quitBtn.textContent = t('quit');
-
-        DOM.themesTitle.textContent = t('themesTitle');
-        DOM.statsHdr.textContent = t('winsHdr');
-        DOM.closeThemesBtn.textContent = t('ok');
-
-        DOM.chooseColorTitle.textContent = t('chooseColor');
+        DOM.gameSortBtn.textContent = `${t('sortPrefix')}: ${sortVal}`; DOM.modalSortBtn.textContent = sortVal;
+        DOM.cbLabel.textContent = t('colorblind'); DOM.cbToggle.textContent = prefs.colorblind ? t('on') : t('off'); DOM.cbToggle.classList.toggle('active', prefs.colorblind);
+        DOM.deckSettingLabel.textContent = t('deckSize'); DOM.sortSettingLabel.textContent = t('autoSort'); DOM.namesHeader.textContent = t('playerNames');
+        DOM.closeSettingsBtn.textContent = t('ok'); DOM.quitBtn.textContent = t('quit'); DOM.themesTitle.textContent = t('themesTitle');
+        DOM.statsHdr.textContent = t('winsHdr'); DOM.closeThemesBtn.textContent = t('ok'); DOM.chooseColorTitle.textContent = t('chooseColor');
         if (DOM.colorCloseBtn) DOM.colorCloseBtn.setAttribute('aria-label', t('cancel'));
         if (DOM.colorCancelBtn) DOM.colorCancelBtn.textContent = t('cancel');
-        document.querySelectorAll('[data-pick]').forEach(btn => {
-          const lbl = btn.querySelector('.pick-lbl');
-          if (lbl) lbl.textContent = t(btn.dataset.pick);
-        });
-        DOM.swapTitle.textContent = t('swapTitle');
-        if (DOM.swapSub) DOM.swapSub.textContent = t('swapSub');
-        if (DOM.swapSkipBtn) DOM.swapSkipBtn.textContent = t('swapSkip');
-        if (DOM.swapCloseBtn) DOM.swapCloseBtn.setAttribute('aria-label', t('swapSkip'));
-        DOM.chalYesBtn.textContent = t('chalYes');
-        DOM.privReadyBtn.textContent = t('ready');
-        DOM.nextRoundBtn.textContent = t('nextRound');
-        DOM.newGameBtn.textContent = t('newGame');
-        DOM.winMenuBtn.textContent = t('menu');
-        DOM.passBtn.textContent = t('pass');
-        DOM.catchBtn.textContent = t('catchBtn');
-
+        document.querySelectorAll('[data-pick]').forEach(btn => { const lbl = btn.querySelector('.pick-lbl'); if (lbl) lbl.textContent = t(btn.dataset.pick); });
+        DOM.swapTitle.textContent = t('swapTitle'); if (DOM.swapSub) DOM.swapSub.textContent = t('swapSub'); if (DOM.swapSkipBtn) DOM.swapSkipBtn.textContent = t('swapSkip'); if (DOM.swapCloseBtn) DOM.swapCloseBtn.setAttribute('aria-label', t('swapSkip'));
+        DOM.chalYesBtn.textContent = t('chalYes'); DOM.privReadyBtn.textContent = t('ready'); DOM.nextRoundBtn.textContent = t('nextRound');
+        DOM.newGameBtn.textContent = t('newGame'); DOM.winMenuBtn.textContent = t('menu'); DOM.passBtn.textContent = t('pass'); DOM.catchBtn.textContent = t('catchBtn');
         DOM.avatarDots.innerHTML = '';
-        for (let i = 0; i < prefs.playerCount; i++) {
-          const d = document.createElement('span');
-          d.className = 'avatar-dot';
-          d.style.backgroundColor = AV_COLORS[i % AV_COLORS.length];
-          DOM.avatarDots.appendChild(d);
-        }
-
+        for (let i = 0; i < prefs.playerCount; i++) { const d = document.createElement('span'); d.className = 'avatar-dot'; d.style.backgroundColor = AV_COLORS[i % AV_COLORS.length]; DOM.avatarDots.appendChild(d); }
         document.querySelectorAll('.ico-on').forEach(el => el.classList.toggle('hidden', prefs.muted));
         document.querySelectorAll('.ico-off').forEach(el => el.classList.toggle('hidden', !prefs.muted));
-
         if (state.players.length > 0) {
-          state.players.forEach((p, idx) => {
-            if (!isOnline() && !prefs.names[`${prefs.mode}_${idx}`]) p.name = defaultName(idx);
-          });
+          state.players.forEach((p, idx) => { if (!isOnline() && !prefs.names[`${prefs.mode}_${idx}`]) p.name = defaultName(idx); });
           if (state.active) renderGame();
         }
         if (!DOM.themesModal.classList.contains('hidden')) renderThemesModal();
@@ -3171,280 +2479,98 @@
       function renderNamesEditor() {
         DOM.namesGrid.innerHTML = '';
         for (let i = 0; i < prefs.playerCount; i++) {
-          const row = document.createElement('div');
-          row.className = 'name-row';
+          const row = document.createElement('div'); row.className = 'name-row';
           const num = i + 1;
-          const orb = createCosmicOrb(String(num), AV_COLORS[i % AV_COLORS.length], 'cosmic-num', num % 2 === 0, false);
-
-          const inp = document.createElement('input');
-          inp.type = 'text';
-          inp.maxLength = 40;
-          inp.className = 'name-inp';
-          inp.value = defaultName(i);
+          row.appendChild(createCosmicOrb(String(num), AV_COLORS[i % AV_COLORS.length], 'cosmic-num', num % 2 === 0, false));
+          const inp = document.createElement('input'); inp.type = 'text'; inp.maxLength = 40; inp.className = 'name-inp'; inp.value = defaultName(i);
           inp.addEventListener('input', () => {
-            const key = `${prefs.mode}_${i}`;
-            const val = inp.value.trim();
-            if (val) prefs.names[key] = val;
-            else delete prefs.names[key];
+            const key = `${prefs.mode}_${i}`, val = inp.value.trim();
+            if (val) prefs.names[key] = val; else delete prefs.names[key];
             Storage.save(prefs);
-            if (state.players[i]) {
-              state.players[i].name = defaultName(i);
-              if (state.active) renderGame();
-            }
+            if (state.players[i]) { state.players[i].name = defaultName(i); if (state.active) renderGame(); }
           });
-          row.appendChild(orb);
-          row.appendChild(inp);
-          DOM.namesGrid.appendChild(row);
+          row.appendChild(inp); DOM.namesGrid.appendChild(row);
         }
       }
 
       function renderThemesModal() {
-        DOM.shopStars.textContent = String(prefs.stars);
-        DOM.themesGrid.innerHTML = '';
+        DOM.shopStars.textContent = String(prefs.stars); DOM.themesGrid.innerHTML = '';
         THEMES.forEach(th => {
-          const unlocked = prefs.unlockedThemes.includes(th.id);
-          const equipped = prefs.activeTheme === th.id;
-          const card = document.createElement('div');
-          card.className = `theme-card ${equipped ? 'equipped' : ''}`;
-
-          const left = document.createElement('div');
-          left.style.cssText = 'display:flex;align-items:center;gap:10px;min-width:0;';
-          const sw = document.createElement('div');
-          sw.className = 'theme-swatch';
-          sw.style.background = th.grad;
-          const nm = document.createElement('div');
-          nm.style.cssText = 'font-weight:900;font-size:0.88rem;';
-          nm.textContent = t(th.key);
-          left.appendChild(sw);
-          left.appendChild(nm);
-
-          const btn = document.createElement('button');
-          btn.type = 'button';
+          const unlocked = prefs.unlockedThemes.includes(th.id), equipped = prefs.activeTheme === th.id;
+          const card = document.createElement('div'); card.className = `theme-card ${equipped ? 'equipped' : ''}`;
+          const left = document.createElement('div'); left.style.cssText = 'display:flex;align-items:center;gap:10px;min-width:0;';
+          const sw = document.createElement('div'); sw.className = 'theme-swatch'; sw.style.background = th.grad;
+          const nm = document.createElement('div'); nm.style.cssText = 'font-weight:900;font-size:0.88rem;'; nm.textContent = t(th.key);
+          left.append(sw, nm);
+          const btn = document.createElement('button'); btn.type = 'button';
           btn.className = `btn ${equipped ? 'btn-pill active' : unlocked ? 'btn-blue' : 'btn-cta'}`;
           btn.style.cssText = 'padding:6px 12px;font-size:0.74rem;flex-shrink:0;';
-          if (equipped) {
-            btn.textContent = t('equipped');
-            btn.disabled = true;
-          } else if (unlocked) {
-            btn.textContent = t('equip');
-            btn.addEventListener('click', () => {
-              AudioEngine.tick();
-              prefs.activeTheme = th.id;
-              Storage.save(prefs);
-              applyTheme();
-              renderThemesModal();
-            });
-          } else {
-            btn.textContent = `${t('unlock')} ${th.cost}★`;
-            btn.disabled = prefs.stars < th.cost;
-            btn.addEventListener('click', () => {
-              if (prefs.stars < th.cost) return;
-              AudioEngine.win();
-              prefs.stars -= th.cost;
-              prefs.unlockedThemes.push(th.id);
-              prefs.activeTheme = th.id;
-              Storage.save(prefs);
-              applyTheme();
-              applyLanguage();
-              renderThemesModal();
-            });
-          }
-
-          card.appendChild(left);
-          card.appendChild(btn);
-          DOM.themesGrid.appendChild(card);
+          if (equipped) { btn.textContent = t('equipped'); btn.disabled = true; }
+          else if (unlocked) { btn.textContent = t('equip'); btn.addEventListener('click', () => { AudioEngine.tick(); prefs.activeTheme = th.id; Storage.save(prefs); applyTheme(); renderThemesModal(); }); }
+          else { btn.textContent = `${t('unlock')} ${th.cost}★`; btn.disabled = prefs.stars < th.cost; btn.addEventListener('click', () => { if (prefs.stars < th.cost) return; AudioEngine.win(); prefs.stars -= th.cost; prefs.unlockedThemes.push(th.id); prefs.activeTheme = th.id; Storage.save(prefs); applyTheme(); applyLanguage(); renderThemesModal(); }); }
+          card.append(left, btn); DOM.themesGrid.appendChild(card);
         });
-
-        // Wins Leaderboard (stable slot keys + legacy name entries, strictly > 0 wins)
         DOM.statsList.innerHTML = '';
         const formatWinLabel = key => {
-          const m = /^(ai|local)_(\d+)$/.exec(key);
-          if (!m) return key;
-          const mode = m[1];
-          const idx = Number(m[2]);
-          const custom = prefs.names[key];
+          const m = /^(ai|local)_(\d+)$/.exec(key); if (!m) return key;
+          const mode = m[1], idx = Number(m[2]), custom = prefs.names[key];
           const base = custom || (mode === 'ai' ? (idx === 0 ? t('you') : `${t('bot')} ${idx}`) : `${t('player')} ${idx + 1}`);
-          const tag = mode === 'ai' ? t('modeAi') : t('modeLocal');
-          return `${base} (${tag})`;
+          return `${base} (${mode === 'ai' ? t('modeAi') : t('modeLocal')})`;
         };
-        const entries = Object.entries(prefs.wins)
-          .filter(([, count]) => count > 0)
-          .sort((a, b) => b[1] - a[1])
-          .slice(0, 12);
-        if (entries.length === 0) {
-          const empty = document.createElement('div');
-          empty.style.cssText = 'opacity:0.7;font-size:0.82rem;padding:8px;';
-          empty.textContent = t('noWins');
-          DOM.statsList.appendChild(empty);
-        } else {
-          entries.forEach(([key, count], idx) => {
-            const row = document.createElement('div');
-            row.className = 'score-row';
-            const n = document.createElement('div');
-            n.className = 'score-name';
-            n.textContent = `#${idx + 1} ${formatWinLabel(key)}`;
-            const pts = document.createElement('span');
-            pts.className = 'score-pts';
-            pts.textContent = `${count} 🏆`;
-            row.appendChild(n);
-            row.appendChild(pts);
-            DOM.statsList.appendChild(row);
-          });
-        }
+        const entries = Object.entries(prefs.wins).filter(([, c]) => c > 0).sort((a, b) => b[1] - a[1]).slice(0, 12);
+        if (entries.length === 0) { const empty = document.createElement('div'); empty.style.cssText = 'opacity:0.7;font-size:0.82rem;padding:8px;'; empty.textContent = t('noWins'); DOM.statsList.appendChild(empty); }
+        else entries.forEach(([key, count], idx) => { const row = document.createElement('div'); row.className = 'score-row'; const n = document.createElement('div'); n.className = 'score-name'; n.textContent = `#${idx + 1} ${formatWinLabel(key)}`; const pts = document.createElement('span'); pts.className = 'score-pts'; pts.textContent = `${count} 🏆`; row.append(n, pts); DOM.statsList.appendChild(row); });
       }
 
-      /* ================= 12. GAME ENGINE ================= */
-      function nextIdx(steps = 1) {
-        const len = state.players.length;
-        return (state.currentIdx + state.direction * steps + len * 4) % len;
-      }
-
-      function hideAllModals() {
-        DOM.settingsModal.classList.add('hidden');
-        DOM.themesModal.classList.add('hidden');
-        DOM.colorModal.classList.add('hidden');
-        DOM.swapModal.classList.add('hidden');
-        DOM.challengeModal.classList.add('hidden');
-        DOM.privacyModal.classList.add('hidden');
-        DOM.winModal.classList.add('hidden');
-      }
-
-      function goHome() {
-        AudioEngine.tick();
-        resetOnlineFlag(isOnline());
-        cleanupMatchArtifacts(true);
-        DOM.gameTable.classList.add('hidden');
-        DOM.startScreen.classList.remove('hidden');
-        applyLanguage();
-      }
+      function nextIdx(steps = 1) { const len = state.players.length; return (state.currentIdx + state.direction * steps + len * 4) % len; }
+      function hideAllModals() { [DOM.settingsModal, DOM.themesModal, DOM.colorModal, DOM.swapModal, DOM.challengeModal, DOM.privacyModal, DOM.winModal].forEach(m => m.classList.add('hidden')); }
+      function goHome() { AudioEngine.tick(); resetOnlineFlag(isOnline()); cleanupMatchArtifacts(true); DOM.gameTable.classList.add('hidden'); DOM.startScreen.classList.remove('hidden'); applyLanguage(); }
 
       async function startRound(resetScores = false, modeOverride = null) {
-        AudioEngine.unlock();
-        AudioEngine.shuffle();
-        if (modeOverride) {
-          prefs.mode = modeOverride;
-          Storage.save(prefs);
-        }
-
+        AudioEngine.unlock(); AudioEngine.shuffle();
+        if (modeOverride) { prefs.mode = modeOverride; Storage.save(prefs); }
         cleanupMatchArtifacts(resetScores);
         const token = state.gameToken;
-
-        DOM.startScreen.classList.add('hidden');
-        DOM.gameTable.classList.remove('hidden');
-
-        if (resetScores) {
-          state.scores = {};
-          state.roundNum = 1;
-          state.stats = { drawsGiven: {}, cardsDrawn: {}, catches: {}, maxHand: {} };
-        }
-
+        DOM.startScreen.classList.add('hidden'); DOM.gameTable.classList.remove('hidden');
+        if (resetScores) { state.scores = {}; state.roundNum = 1; state.stats = { drawsGiven: {}, cardsDrawn: {}, catches: {}, maxHand: {} }; }
         state.players = [];
         if (isOnlineHost()) {
-          online.playersMeta.forEach((m, i) => {
+          const list = online.playersMeta.length > 0 ? online.playersMeta : [{ name: defaultName(0), isBot: false }, { name: defaultName(1), isBot: true }];
+          list.forEach((m, i) => {
             if (state.scores[i] === undefined) state.scores[i] = 0;
-            state.players.push({
-              id: i,
-              name: m.name || defaultName(i),
-              isBot: Boolean(m.isBot),
-              persona: BOT_PERSONAS[i % BOT_PERSONAS.length],
-              color: AV_COLORS[i % AV_COLORS.length],
-              hand: [],
-              unoCalled: false
-            });
+            state.players.push({ id: i, name: m.name || defaultName(i), isBot: Boolean(m.isBot), persona: BOT_PERSONAS[i % BOT_PERSONAS.length], color: AV_COLORS[i % AV_COLORS.length], hand: [], unoCalled: false });
             if (!state.stats.maxHand[i]) state.stats.maxHand[i] = 7;
           });
         } else {
           for (let i = 0; i < prefs.playerCount; i++) {
             if (state.scores[i] === undefined) state.scores[i] = 0;
-            state.players.push({
-              id: i,
-              name: defaultName(i),
-              isBot: prefs.mode === 'ai' && i > 0,
-              persona: BOT_PERSONAS[i % BOT_PERSONAS.length],
-              color: AV_COLORS[i % AV_COLORS.length],
-              hand: [],
-              unoCalled: false
-            });
+            state.players.push({ id: i, name: defaultName(i), isBot: prefs.mode === 'ai' && i > 0, persona: BOT_PERSONAS[i % BOT_PERSONAS.length], color: AV_COLORS[i % AV_COLORS.length], hand: [], unoCalled: false });
             if (!state.stats.maxHand[i]) state.stats.maxHand[i] = 7;
           }
         }
-
-        state.drawPile = buildDeck(getDeckCount());
-        state.discard = [];
-        state.direction = 1;
-        state.currentIdx = 0;
-
-        for (let c = 0; c < 7; c++) {
-          for (const p of state.players) {
-            const card = drawOne();
-            if (card) p.hand.push(card);
-          }
-        }
-        state.players.forEach(p => {
-          sortHand(p.hand);
-          recordMaxHand(p.id);
-        });
-
-        let first = drawOne();
-        let guard = 0;
-        while (first && first.value === 'wild4' && guard < 20) {
-          state.drawPile.unshift(first);
-          state.drawPile = shuffle(state.drawPile);
-          first = drawOne();
-          guard++;
-        }
-        if (first) {
-          state.discard.push(first);
-          state.activeColor = first.color === 'wild' ? COLORS[Math.floor(Math.random() * 4)] : first.color;
-          state.prevColor = state.activeColor;
-        }
-
-        applyLanguage();
-        renderGame(prefs.mode === 'local');
-
+        state.drawPile = buildDeck(getDeckCount()); state.discard = []; state.direction = 1; state.currentIdx = 0;
+        for (let c = 0; c < 7; c++) for (const p of state.players) { const card = drawOne(); if (card) p.hand.push(card); }
+        state.players.forEach(p => { sortHand(p.hand); recordMaxHand(p.id); });
+        let first = drawOne(), guard = 0;
+        while (first && first.value === 'wild4' && guard < 20) { state.drawPile.unshift(first); state.drawPile = shuffle(state.drawPile); first = drawOne(); guard++; }
+        if (first) { state.discard.push(first); state.activeColor = first.color === 'wild' ? COLORS[Math.floor(Math.random() * 4)] : first.color; state.prevColor = state.activeColor; }
+        applyLanguage(); renderGame(prefs.mode === 'local');
         try {
-          const from = Animator.centerOf(DOM.drawBtn);
-          const count = Math.min(state.players.length * 2, 10);
-          const flights = [];
+          const from = Animator.centerOf(DOM.drawBtn), count = Math.min(state.players.length * 2, 10), flights = [];
           for (let i = 0; i < count; i++) {
-            const pIdx = i % state.players.length;
-            const to = Animator.centerOf(Animator.anchorFor(pIdx));
-            flights.push(new Promise(res => {
-              schedule(() => {
-                AudioEngine.draw(0);
-                Animator.fly(from, to, null, { faceDown: true, duration: 210, endRot: (Math.random() - 0.5) * 16 }).then(res);
-              }, i * 38);
-            }));
+            const to = Animator.centerOf(Animator.anchorFor(i % state.players.length));
+            flights.push(new Promise(res => schedule(() => { AudioEngine.draw(0); Animator.fly(from, to, null, { faceDown: true, duration: 210, endRot: (Math.random() - 0.5) * 16 }).then(res); }, i * 38)));
           }
           await Promise.all(flights);
-        } finally {
-          if (token === state.gameToken) state.busy = false;
-        }
+        } finally { if (token === state.gameToken) state.busy = false; }
         if (token !== state.gameToken) return;
-
         if (first) {
-          if (first.value === 'skip') {
-            AudioEngine.skip();
-            showToast(t('burstSkip'));
-            state.currentIdx = nextIdx(1);
-          } else if (first.value === 'reverse') {
-            state.direction = -1;
-            AudioEngine.reverse();
-            showToast(t('burstRev'));
-            if (state.players.length === 2) state.currentIdx = nextIdx(1);
-          } else if (first.value === 'draw2') {
-            await giveCards(0, 2, -1);
-            if (token !== state.gameToken) return;
-            state.currentIdx = nextIdx(1);
-          }
+          if (first.value === 'skip') { AudioEngine.skip(); showToast(t('burstSkip')); state.currentIdx = nextIdx(1); }
+          else if (first.value === 'reverse') { state.direction = -1; AudioEngine.reverse(); showToast(t('burstRev')); if (state.players.length === 2) state.currentIdx = nextIdx(1); }
+          else if (first.value === 'draw2') { await giveCards(0, 2, -1); if (token !== state.gameToken) return; state.currentIdx = nextIdx(1); }
         }
-
-        state.active = true;
-        state.busy = false;
-        renderGame(prefs.mode === 'local');
-        if (isOnlineHost()) {
-          emitOnlineSync({ kind: 'start' });
-        }
+        state.active = true; state.busy = false; renderGame(prefs.mode === 'local');
+        if (isOnlineHost()) emitOnlineSync({ kind: 'start' });
         if (prefs.mode === 'local') showPrivacy();
         else if (state.players[state.currentIdx].isBot) scheduleBot();
         else startShotClock();
@@ -3453,362 +2579,133 @@
       function scheduleBot() {
         let delay = prefs.playerCount >= 8 ? 500 : prefs.playerCount >= 6 ? 600 : 720;
         const vt = state.vulnerableIdx !== -1 ? state.players[state.vulnerableIdx] : null;
-        if (vt && !vt.isBot && vt.id !== state.currentIdx && vt.hand.length === 1 && !vt.unoCalled) {
-          delay = Math.max(delay, 1750);
-        }
-        schedule(() => {
-          if (state.active && !state.busy && state.players[state.currentIdx].isBot) runBotTurn();
-        }, delay);
+        if (vt && !vt.isBot && vt.id !== state.currentIdx && vt.hand.length === 1 && !vt.unoCalled) delay = Math.max(delay, 1750);
+        schedule(() => { if (state.active && !state.busy && state.players[state.currentIdx].isBot) runBotTurn(); }, delay);
       }
 
       async function giveCards(victimIdx, count, attackerIdx = -1) {
-        const victim = state.players[victimIdx];
-        if (!victim || count <= 0) return 0;
-        const dFrom = Animator.centerOf(DOM.drawBtn);
-        const dTo = Animator.centerOf(Animator.anchorFor(victimIdx));
-        let drawn = 0;
-        const flights = [];
+        const victim = state.players[victimIdx]; if (!victim || count <= 0) return 0;
+        const dFrom = Animator.centerOf(DOM.drawBtn), dTo = Animator.centerOf(Animator.anchorFor(victimIdx));
+        let drawn = 0; const flights = [];
         for (let k = 0; k < count; k++) {
           const c = drawOne();
-          if (c) {
-            victim.hand.push(c);
-            drawn++;
-            flights.push(new Promise(res => {
-              schedule(() => {
-                AudioEngine.penalty(count);
-                Animator.fly(dFrom, dTo, null, { faceDown: true, duration: 200, endRot: (Math.random() - 0.5) * 18 }).then(res);
-              }, Math.min(k * 75, 450));
-            }));
-          }
+          if (c) { victim.hand.push(c); drawn++; flights.push(new Promise(res => schedule(() => { AudioEngine.penalty(count); Animator.fly(dFrom, dTo, null, { faceDown: true, duration: 200, endRot: (Math.random() - 0.5) * 18 }).then(res); }, Math.min(k * 75, 450)))); }
         }
         state.stats.cardsDrawn[victimIdx] = (state.stats.cardsDrawn[victimIdx] || 0) + drawn;
-        if (attackerIdx >= 0 && drawn > 0) {
-          state.stats.drawsGiven[attackerIdx] = (state.stats.drawsGiven[attackerIdx] || 0) + drawn;
-        }
-        if (drawn > 0) {
-          showToast(t('burstBoom', { n: drawn }));
-          if (drawn >= 4) triggerShake();
-          showEmojiBubble(victimIdx, drawn >= 4 ? '😱' : '😤');
-          await Promise.all(flights);
-        } else {
-          showToast(t('noCardsLeft'), false);
-        }
-        sortHand(victim.hand);
-        recordMaxHand(victimIdx);
-        victim.unoCalled = false;
+        if (attackerIdx >= 0 && drawn > 0) state.stats.drawsGiven[attackerIdx] = (state.stats.drawsGiven[attackerIdx] || 0) + drawn;
+        if (drawn > 0) { showToast(t('burstBoom', { n: drawn })); if (drawn >= 4) triggerShake(); showEmojiBubble(victimIdx, drawn >= 4 ? '😱' : '😤'); await Promise.all(flights); }
+        else showToast(t('noCardsLeft'), false);
+        sortHand(victim.hand); recordMaxHand(victimIdx); victim.unoCalled = false;
         if (isOnlineHost() && drawn > 0) online.lastFx = { kind: 'boom', n: drawn, seat: victimIdx };
         return drawn;
       }
 
       function advanceTurn(steps = 1) {
         state.drawnCard = null;
-        if (state.vulnerableIdx !== -1) {
-          if (state.vulnerableFresh) {
-            state.vulnerableFresh = false;
-          } else if (state.vulnerableIdx !== state.currentIdx) {
-            state.vulnerableIdx = -1;
-          }
-        }
+        if (state.vulnerableIdx !== -1) { if (state.vulnerableFresh) state.vulnerableFresh = false; else if (state.vulnerableIdx !== state.currentIdx) state.vulnerableIdx = -1; }
         state.currentIdx = nextIdx(steps);
         renderGame(prefs.mode === 'local');
-        if (isOnlineHost()) {
-          emitOnlineSync(online.lastFx);
-          online.lastFx = null;
-        }
-        if (prefs.mode === 'local') {
-          showPrivacy();
-          return;
-        }
+        if (isOnlineHost()) { emitOnlineSync(online.lastFx); online.lastFx = null; }
+        if (prefs.mode === 'local') { showPrivacy(); return; }
         if (state.pendingChallenge && state.pendingChallenge.victimIdx === state.currentIdx) {
-          if (state.players[state.currentIdx].isBot) {
-            schedule(() => botDecideChallenge(), 600);
-          } else if (!isOnline() || state.currentIdx === online.mySeat) {
-            openChallengeModal();
-          }
+          if (state.players[state.currentIdx].isBot) schedule(() => botDecideChallenge(), 600);
+          else if (!isOnline() || state.currentIdx === online.mySeat) openChallengeModal();
           return;
         }
-        if (state.players[state.currentIdx].isBot) scheduleBot();
-        else startShotClock();
+        if (state.players[state.currentIdx].isBot) scheduleBot(); else startShotClock();
       }
 
       async function playCard(pIdx, card, chosenColor = null, srcEl = null) {
         if (!state.active || state.busy || pIdx !== state.currentIdx) return;
-        const p = state.players[pIdx];
-        if (!p) return;
-        const idx = p.hand.findIndex(c => c.id === card.id);
-        if (idx === -1) return;
-
-        stopShotClock();
-        const token = state.gameToken;
-        state.busy = true;
+        const p = state.players[pIdx]; if (!p) return;
+        const idx = p.hand.findIndex(c => c.id === card.id); if (idx === -1) return;
+        stopShotClock(); const token = state.gameToken; state.busy = true;
         try {
           const from = srcEl ? Animator.centerOf(srcEl) : Animator.centerOf(Animator.anchorFor(pIdx));
-          const to = Animator.centerOf(DOM.discardSlot);
-          const tilt = ((card.id * 17) % 15) - 7;
-
-          Animator.captureHand();
-          p.hand.splice(idx, 1);
-          state.drawnCard = null;
-          renderGame(false, true);
-
+          const to = Animator.centerOf(DOM.discardSlot), tilt = ((card.id * 17) % 15) - 7;
+          Animator.captureHand(); p.hand.splice(idx, 1); state.drawnCard = null; renderGame(false, true);
           AudioEngine.play(card.value !== String(parseInt(card.value, 10)), state.pendingStack);
           await Animator.fly(from, to, card, { duration: 240, endRot: tilt });
           if (token !== state.gameToken) return;
-
-          state.prevColor = state.activeColor;
-          state.discard.push(card);
-
-          if (card.color === 'wild') {
-            state.activeColor = COLORS.includes(chosenColor) ? chosenColor : 'red';
-            AudioEngine.wild();
-            if (card.value === 'wild') showToast(t('colorChanged', { c: t(state.activeColor) }), false);
-          } else {
-            state.activeColor = card.color;
-          }
-          if (isOnlineHost()) {
-            online.lastFx = { kind: card.color === 'wild' ? 'wild' : 'play', color: state.activeColor, seat: pIdx };
-          }
-
-          // Check win BEFORE extra effects (except last-card +2/+4 draw before scoring!)
+          state.prevColor = state.activeColor; state.discard.push(card);
+          if (card.color === 'wild') { state.activeColor = COLORS.includes(chosenColor) ? chosenColor : 'red'; AudioEngine.wild(); if (card.value === 'wild') showToast(t('colorChanged', { c: t(state.activeColor) }), false); }
+          else state.activeColor = card.color;
+          if (isOnlineHost()) online.lastFx = { kind: card.color === 'wild' ? 'wild' : 'play', color: state.activeColor, seat: pIdx };
           if (p.hand.length === 0) {
-            if (card.value === 'draw2' || card.value === 'wild4') {
-              const n = card.value === 'draw2' ? 2 : 4;
-              await giveCards(nextIdx(1), state.pendingStack > 0 ? state.pendingStack + n : n, pIdx);
-              if (token !== state.gameToken) return;
-            }
-            state.active = false;
-            renderGame();
-            handleWin(p);
-            return;
+            if (card.value === 'draw2' || card.value === 'wild4') { const n = card.value === 'draw2' ? 2 : 4; await giveCards(nextIdx(1), state.pendingStack > 0 ? state.pendingStack + n : n, pIdx); if (token !== state.gameToken) return; }
+            state.active = false; renderGame(); handleWin(p); return;
           }
-
-          // UNO! / Vulnerable check
           if (p.hand.length === 1) {
-            if (p.isBot) {
-              if (Math.random() > 0.22) {
-                p.unoCalled = true;
-                AudioEngine.uno();
-                showToast(t('burstUno'));
-                showEmojiBubble(pIdx, '🔥');
-              } else {
-                p.unoCalled = false;
-                state.vulnerableIdx = pIdx;
-                state.vulnerableFresh = true;
-              }
-            } else if (!p.unoCalled) {
-              state.vulnerableIdx = pIdx;
-              state.vulnerableFresh = true;
-            }
-          } else {
-            p.unoCalled = false;
-            if (state.vulnerableIdx === pIdx) {
-              state.vulnerableIdx = -1;
-              state.vulnerableFresh = false;
-            }
-          }
-
-          // Special Card Effects
-          if (card.value === 'skip') {
-            AudioEngine.skip();
-            showToast(t('burstSkip'));
-            showEmojiBubble(nextIdx(1), '😵');
-            if (isOnlineHost()) online.lastFx = { kind: 'skip', seat: nextIdx(1) };
-            state.busy = false;
-            advanceTurn(2);
-            return;
-          }
-
-          if (card.value === 'reverse') {
-            state.direction *= -1;
-            AudioEngine.reverse();
-            showToast(t('burstRev'));
-            showEmojiBubble(pIdx, '🔄');
-            if (isOnlineHost()) online.lastFx = { kind: 'reverse', seat: pIdx };
-            state.busy = false;
-            advanceTurn(state.players.length === 2 ? 2 : 1);
-            return;
-          }
-
+            if (p.isBot) { if (Math.random() > 0.22) { p.unoCalled = true; AudioEngine.uno(); showToast(t('burstUno')); showEmojiBubble(pIdx, '🔥'); } else { p.unoCalled = false; state.vulnerableIdx = pIdx; state.vulnerableFresh = true; } }
+            else if (!p.unoCalled) { state.vulnerableIdx = pIdx; state.vulnerableFresh = true; }
+          } else { p.unoCalled = false; if (state.vulnerableIdx === pIdx) { state.vulnerableIdx = -1; state.vulnerableFresh = false; } }
+          if (card.value === 'skip') { AudioEngine.skip(); showToast(t('burstSkip')); showEmojiBubble(nextIdx(1), '😵'); if (isOnlineHost()) online.lastFx = { kind: 'skip', seat: nextIdx(1) }; state.busy = false; advanceTurn(2); return; }
+          if (card.value === 'reverse') { state.direction *= -1; AudioEngine.reverse(); showToast(t('burstRev')); showEmojiBubble(pIdx, '🔄'); if (isOnlineHost()) online.lastFx = { kind: 'reverse', seat: pIdx }; state.busy = false; advanceTurn(state.players.length === 2 ? 2 : 1); return; }
           if (card.value === 'draw2' || card.value === 'wild4') {
-            const addAmt = card.value === 'draw2' ? 2 : 4;
-            const vIdx = nextIdx(1);
-
+            const addAmt = card.value === 'draw2' ? 2 : 4, vIdx = nextIdx(1);
             if (prefs.rules.stack) {
-              state.pendingStack += addAmt;
-              state.pendingStackType = card.value;
+              state.pendingStack += addAmt; state.pendingStackType = card.value;
               if (state.pendingStack >= 4) triggerShake();
-              showToast(t('burstStack', { n: state.pendingStack }));
-              showEmojiBubble(pIdx, '😈');
+              showToast(t('burstStack', { n: state.pendingStack })); showEmojiBubble(pIdx, '😈');
               if (isOnlineHost()) online.lastFx = { kind: 'stack', n: state.pendingStack, seat: pIdx };
-
-              // Allow +4 challenge prompt if stack is freshly +4 (victim can Challenge, Stack +4, or Take +4)
-              if (card.value === 'wild4' && prefs.rules.challenge4 && state.pendingStack === 4) {
-                state.pendingChallenge = { attackerIdx: pIdx, victimIdx: vIdx, prevColor: state.prevColor, stackAmt: state.pendingStack };
-              }
-              state.busy = false;
-              advanceTurn(1);
-              return;
+              if (card.value === 'wild4' && prefs.rules.challenge4 && state.pendingStack === 4) state.pendingChallenge = { attackerIdx: pIdx, victimIdx: vIdx, prevColor: state.prevColor, stackAmt: state.pendingStack };
+              state.busy = false; advanceTurn(1); return;
             }
-
-            // No stacking: classic immediate draw or +4 challenge
-            if (card.value === 'wild4' && prefs.rules.challenge4) {
-              triggerShake();
-              state.pendingChallenge = { attackerIdx: pIdx, victimIdx: vIdx, prevColor: state.prevColor, stackAmt: 4 };
-              state.busy = false;
-              advanceTurn(1);
-              return;
-            }
-
-            await giveCards(vIdx, addAmt, pIdx);
-            if (token !== state.gameToken) return;
-            state.busy = false;
-            advanceTurn(2);
-            return;
+            if (card.value === 'wild4' && prefs.rules.challenge4) { triggerShake(); state.pendingChallenge = { attackerIdx: pIdx, victimIdx: vIdx, prevColor: state.prevColor, stackAmt: 4 }; state.busy = false; advanceTurn(1); return; }
+            await giveCards(vIdx, addAmt, pIdx); if (token !== state.gameToken) return; state.busy = false; advanceTurn(2); return;
           }
-
-          // 7-0 Hand Swaps
           if (prefs.rules.swap70 && card.value === '0') {
-            const hands = state.players.map(pl => pl.hand);
-            const len = state.players.length;
-            state.players.forEach((pl, i) => {
-              const fromIdx = (i - state.direction + len) % len;
-              pl.hand = hands[fromIdx];
-              sortHand(pl.hand);
-              recordMaxHand(pl.id);
-              pl.unoCalled = false;
-            });
-            state.vulnerableIdx = -1;
-            state.vulnerableFresh = false;
-            AudioEngine.swap();
-            triggerShake();
-            showToast(t('burstRotate'));
-            if (isOnlineHost()) online.lastFx = { kind: 'rotate' };
-            state.busy = false;
-            advanceTurn(1);
-            return;
+            const hands = state.players.map(pl => pl.hand), len = state.players.length;
+            state.players.forEach((pl, i) => { pl.hand = hands[(i - state.direction + len) % len]; sortHand(pl.hand); recordMaxHand(pl.id); pl.unoCalled = false; });
+            state.vulnerableIdx = -1; state.vulnerableFresh = false; AudioEngine.swap(); triggerShake(); showToast(t('burstRotate'));
+            if (isOnlineHost()) online.lastFx = { kind: 'rotate' }; state.busy = false; advanceTurn(1); return;
           }
-
           if (prefs.rules.swap70 && card.value === '7') {
             state.busy = false;
-            if (p.isBot) {
-              // Bot only swaps if an opponent has strictly fewer cards
-              const others = state.players
-                .filter(pl => pl.id !== pIdx && pl.hand.length < p.hand.length)
-                .sort((a, b) => a.hand.length - b.hand.length);
-              if (others.length > 0) {
-                executeSwap(pIdx, others[0].id);
-                return;
-              }
-              advanceTurn(1);
-              return;
-            } else if (isOnlineHost() && pIdx !== online.mySeat) {
-              state.pendingSwap = { playerIdx: pIdx, token: state.gameToken };
-              emitOnlineSync({ kind: 'swap_wait', seat: pIdx });
-              return;
-            } else {
-              openSwapModal(pIdx);
-              return;
-            }
+            if (p.isBot) { const others = state.players.filter(pl => pl.id !== pIdx && pl.hand.length < p.hand.length).sort((a, b) => a.hand.length - b.hand.length); if (others.length > 0) { executeSwap(pIdx, others[0].id); return; } advanceTurn(1); return; }
+            else if (isOnlineHost() && pIdx !== online.mySeat) { state.pendingSwap = { playerIdx: pIdx, token: state.gameToken }; emitOnlineSync({ kind: 'swap_wait', seat: pIdx }); return; }
+            else { openSwapModal(pIdx); return; }
           }
-
-          state.busy = false;
-          advanceTurn(1);
-        } finally {
-          if (token === state.gameToken) state.busy = false;
-        }
+          state.busy = false; advanceTurn(1);
+        } finally { if (token === state.gameToken) state.busy = false; }
       }
 
       function openSwapModal(pIdx) {
-        state.pendingSwap = { playerIdx: pIdx, token: state.gameToken };
-        DOM.swapList.innerHTML = '';
+        state.pendingSwap = { playerIdx: pIdx, token: state.gameToken }; DOM.swapList.innerHTML = '';
         state.players.forEach(pl => {
           if (pl.id === pIdx) return;
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'btn btn-pill swap-btn';
-          const left = document.createElement('div');
-          left.style.cssText = 'display:flex;align-items:center;gap:8px;min-width:0;';
+          const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn btn-pill swap-btn';
+          const left = document.createElement('div'); left.style.cssText = 'display:flex;align-items:center;gap:8px;min-width:0;';
           const { ch, isEmoji } = getSafeInitial(pl.name, pl.id);
           left.appendChild(createCosmicOrb(ch, pl.color, 'cosmic-sm', pl.id % 2 === 1, isEmoji));
-          const nm = document.createElement('span');
-          nm.style.cssText = 'overflow:hidden;text-overflow:ellipsis;white-space:nowrap;';
-          nm.textContent = pl.name;
-          left.appendChild(nm);
-          const cnt = document.createElement('span');
-          cnt.style.cssText = 'color:#ffe84d;flex-shrink:0;';
-          cnt.textContent = `${pl.hand.length} ${t('cardsLeft')}`;
-          btn.appendChild(left);
-          btn.appendChild(cnt);
-          btn.addEventListener('click', () => executeSwap(pIdx, pl.id));
-          DOM.swapList.appendChild(btn);
+          const nm = document.createElement('span'); nm.style.cssText = 'overflow:hidden;text-overflow:ellipsis;white-space:nowrap;'; nm.textContent = pl.name; left.appendChild(nm);
+          const cnt = document.createElement('span'); cnt.style.cssText = 'color:#ffe84d;flex-shrink:0;'; cnt.textContent = `${pl.hand.length} ${t('cardsLeft')}`;
+          btn.append(left, cnt); btn.addEventListener('click', () => executeSwap(pIdx, pl.id)); DOM.swapList.appendChild(btn);
         });
-        if (DOM.swapSkipBtn) {
-          DOM.swapSkipBtn.disabled = false;
-          DOM.swapSkipBtn.classList.remove('hidden');
-        }
-        DOM.swapModal.classList.remove('hidden');
-        startShotClock();
+        if (DOM.swapSkipBtn) { DOM.swapSkipBtn.disabled = false; DOM.swapSkipBtn.classList.remove('hidden'); }
+        DOM.swapModal.classList.remove('hidden'); startShotClock();
       }
 
       function skipSwap() {
-        if (isOnlineGuest()) {
-          stopShotClock();
-          DOM.swapModal.classList.add('hidden');
-          const net = netRef();
-          if (net) net.skipSwap();
-          return;
-        }
-        const pending = state.pendingSwap;
-        if (!pending || pending.token !== state.gameToken) return;
-        state.pendingSwap = null;
-        stopShotClock();
-        DOM.swapModal.classList.add('hidden');
-        state.busy = false;
-        AudioEngine.tick();
-        showToast(t('burstNoSwap'), false);
+        if (isOnlineGuest()) { stopShotClock(); DOM.swapModal.classList.add('hidden'); const net = netRef(); if (net && typeof net.sendAction === 'function') net.sendAction('SKIP_SWAP'); return; }
+        const pending = state.pendingSwap; if (!pending || pending.token !== state.gameToken) return;
+        state.pendingSwap = null; stopShotClock(); DOM.swapModal.classList.add('hidden'); state.busy = false;
+        AudioEngine.tick(); showToast(t('burstNoSwap'), false);
         const p = state.players[pending.playerIdx];
-        if (p && p.hand.length === 0) {
-          state.active = false;
-          renderGame();
-          handleWin(p);
-          return;
-        }
+        if (p && p.hand.length === 0) { state.active = false; renderGame(); handleWin(p); return; }
         advanceTurn(1);
       }
 
       function executeSwap(pIdx, targetIdx) {
-        if (isOnlineGuest()) {
-          stopShotClock();
-          DOM.swapModal.classList.add('hidden');
-          const net = netRef();
-          if (net) net.pickSwap(targetIdx);
-          return;
-        }
-        const pending = state.pendingSwap;
-        if (pending && pending.token !== state.gameToken) return;
-        state.pendingSwap = null;
-        stopShotClock();
-        DOM.swapModal.classList.add('hidden');
-        state.busy = false;
-        const a = state.players[pIdx];
-        const b = state.players[targetIdx];
+        if (isOnlineGuest()) { stopShotClock(); DOM.swapModal.classList.add('hidden'); const net = netRef(); if (net && typeof net.swapTarget === 'function') net.swapTarget(targetIdx); return; }
+        const pending = state.pendingSwap; if (pending && pending.token !== state.gameToken) return;
+        state.pendingSwap = null; stopShotClock(); DOM.swapModal.classList.add('hidden'); state.busy = false;
+        const a = state.players[pIdx], b = state.players[targetIdx];
         if (a && b) {
-          const tmp = a.hand;
-          a.hand = b.hand;
-          b.hand = tmp;
-          sortHand(a.hand);
-          sortHand(b.hand);
-          recordMaxHand(a.id);
-          recordMaxHand(b.id);
-          a.unoCalled = false;
-          b.unoCalled = false;
-          if (state.vulnerableIdx === a.id || state.vulnerableIdx === b.id) {
-            state.vulnerableIdx = -1;
-            state.vulnerableFresh = false;
-          }
-          AudioEngine.swap();
-          showToast(t('burstSwap'));
-          showEmojiBubble(targetIdx, '😱');
+          [a.hand, b.hand] = [b.hand, a.hand]; sortHand(a.hand); sortHand(b.hand); recordMaxHand(a.id); recordMaxHand(b.id);
+          a.unoCalled = false; b.unoCalled = false;
+          if (state.vulnerableIdx === a.id || state.vulnerableIdx === b.id) { state.vulnerableIdx = -1; state.vulnerableFresh = false; }
+          AudioEngine.swap(); showToast(t('burstSwap')); showEmojiBubble(targetIdx, '😱');
           if (isOnlineHost()) online.lastFx = { kind: 'swap', seat: targetIdx };
         }
         advanceTurn(1);
@@ -3816,940 +2713,347 @@
 
       function pickBestColor(player) {
         const cnt = { red: 0, yellow: 0, green: 0, blue: 0 };
-        if (player) {
-          player.hand.forEach(c => {
-            if (cnt[c.color] !== undefined) cnt[c.color]++;
-          });
-        }
+        if (player) player.hand.forEach(c => { if (cnt[c.color] !== undefined) cnt[c.color]++; });
         return COLORS.reduce((a, b) => (cnt[b] > cnt[a] ? b : a), 'red');
       }
 
       function openChallengeModal() {
-        const ch = state.pendingChallenge;
-        if (!ch) return;
-        const att = state.players[ch.attackerIdx];
-        const victim = state.players[ch.victimIdx];
+        const ch = state.pendingChallenge; if (!ch) return;
+        const att = state.players[ch.attackerIdx], victim = state.players[ch.victimIdx];
         const canStack = prefs.rules.stack && victim && victim.hand.some(c => c.value === 'wild4');
         DOM.chalTitle.textContent = t('chalTitle', { name: att.name });
         DOM.chalSub.textContent = t('chalSub', { c: t(ch.prevColor) });
         DOM.chalStackBtn.classList.toggle('hidden', !canStack);
         if (canStack) DOM.chalStackBtn.textContent = t('chalStack', { n: ch.stackAmt + 4 });
         DOM.chalNoBtn.textContent = t('chalNo', { n: ch.stackAmt });
-        DOM.challengeModal.classList.remove('hidden');
-        startShotClock();
+        DOM.challengeModal.classList.remove('hidden'); startShotClock();
       }
 
       function stackFromChallenge() {
-        const ch = state.pendingChallenge;
-        if (!ch || !state.active) return;
-        const victim = state.players[ch.victimIdx];
-        const w4 = victim ? victim.hand.find(c => c.value === 'wild4') : null;
+        const ch = state.pendingChallenge; if (!ch || !state.active) return;
+        const victim = state.players[ch.victimIdx], w4 = victim ? victim.hand.find(c => c.value === 'wild4') : null;
         if (!prefs.rules.stack || !w4) return;
-        stopShotClock();
-        DOM.challengeModal.classList.add('hidden');
-        state.pendingChallenge = null;
-        state.pendingWild = { card: w4, el: null, fromChallenge: ch };
-        DOM.colorModal.classList.remove('hidden');
-        AudioEngine.tick();
-        startShotClock();
+        stopShotClock(); DOM.challengeModal.classList.add('hidden'); state.pendingChallenge = null;
+        state.pendingWild = { card: w4, el: null, fromChallenge: ch }; DOM.colorModal.classList.remove('hidden');
+        AudioEngine.tick(); startShotClock();
       }
 
       function botDecideChallenge() {
-        const ch = state.pendingChallenge;
-        if (!ch || !state.active) return;
-        const victim = state.players[ch.victimIdx];
-        const w4 = (prefs.rules.stack && victim) ? victim.hand.find(c => c.value === 'wild4') : null;
-        if (w4 && !(victim.persona && victim.persona.id === 'gambler' && Math.random() < 0.35)) {
-          state.pendingChallenge = null;
-          playCard(victim.id, w4, pickBestColor(victim));
-          return;
-        }
-        const chance = victim.persona && victim.persona.id === 'gambler' ? 0.55 : 0.3;
-        resolveChallenge(Math.random() < chance);
+        const ch = state.pendingChallenge; if (!ch || !state.active) return;
+        const victim = state.players[ch.victimIdx], w4 = (prefs.rules.stack && victim) ? victim.hand.find(c => c.value === 'wild4') : null;
+        if (w4 && !(victim.persona && victim.persona.id === 'gambler' && Math.random() < 0.35)) { state.pendingChallenge = null; playCard(victim.id, w4, pickBestColor(victim)); return; }
+        resolveChallenge(Math.random() < (victim.persona && victim.persona.id === 'gambler' ? 0.55 : 0.3));
       }
 
       async function resolveChallenge(doChallenge) {
-        if (isOnlineGuest()) {
-          stopShotClock();
-          DOM.challengeModal.classList.add('hidden');
-          const net = netRef();
-          if (net) net.respondChallenge(doChallenge);
-          return;
-        }
-        stopShotClock();
-        DOM.challengeModal.classList.add('hidden');
-        const ch = state.pendingChallenge;
-        state.pendingChallenge = null;
-        if (!ch || !state.active) return;
-
-        const token = state.gameToken;
-        state.busy = true;
+        if (isOnlineGuest()) { stopShotClock(); DOM.challengeModal.classList.add('hidden'); const net = netRef(); if (net && typeof net.challenge === 'function') net.challenge(doChallenge); return; }
+        stopShotClock(); DOM.challengeModal.classList.add('hidden');
+        const ch = state.pendingChallenge; state.pendingChallenge = null; if (!ch || !state.active) return;
+        const token = state.gameToken; state.busy = true;
         try {
           const att = state.players[ch.attackerIdx];
-          if (!doChallenge) {
-            state.pendingStack = 0;
-            state.pendingStackType = null;
-            await giveCards(ch.victimIdx, ch.stackAmt, ch.attackerIdx);
-            if (token !== state.gameToken) return;
-            state.busy = false;
-            advanceTurn(1); // Skip victim (currentIdx is already victim)
-            return;
-          }
-
-          // Check if attacker actually held a card matching prevColor
+          if (!doChallenge) { state.pendingStack = 0; state.pendingStackType = null; await giveCards(ch.victimIdx, ch.stackAmt, ch.attackerIdx); if (token !== state.gameToken) return; state.busy = false; advanceTurn(1); return; }
           const bluffed = att.hand.some(c => c.color === ch.prevColor);
-          state.pendingStack = 0;
-          state.pendingStackType = null;
-          triggerShake();
-
+          state.pendingStack = 0; state.pendingStackType = null; triggerShake(); AudioEngine.buzzer();
           if (bluffed) {
-            AudioEngine.buzzer();
-            showToast(t('burstBluff'));
-            showEmojiBubble(ch.attackerIdx, '😱');
-            await giveCards(ch.attackerIdx, 4, ch.victimIdx);
-            if (token !== state.gameToken) return;
-            state.busy = false;
-            // Victim keeps their turn!
-            if (isOnlineHost()) {
-              online.lastFx = { kind: 'bluff', seat: ch.attackerIdx };
-              emitOnlineSync(online.lastFx);
-            }
-            renderGame(false);
-            if (state.players[state.currentIdx].isBot) scheduleBot();
-            else startShotClock();
+            showToast(t('burstBluff')); showEmojiBubble(ch.attackerIdx, '😱');
+            await giveCards(ch.attackerIdx, 4, ch.victimIdx); if (token !== state.gameToken) return; state.busy = false;
+            if (isOnlineHost()) { online.lastFx = { kind: 'bluff', seat: ch.attackerIdx }; emitOnlineSync(online.lastFx); }
+            renderGame(false); if (state.players[state.currentIdx].isBot) scheduleBot(); else startShotClock();
           } else {
-            AudioEngine.buzzer();
-            showToast(t('burstSafe'));
-            showEmojiBubble(ch.attackerIdx, '😎');
+            showToast(t('burstSafe')); showEmojiBubble(ch.attackerIdx, '😎');
             if (isOnlineHost()) online.lastFx = { kind: 'safe', seat: ch.attackerIdx };
-            await giveCards(ch.victimIdx, 6, ch.attackerIdx);
-            if (token !== state.gameToken) return;
-            state.busy = false;
-            advanceTurn(1); // Skip victim
+            await giveCards(ch.victimIdx, 6, ch.attackerIdx); if (token !== state.gameToken) return; state.busy = false; advanceTurn(1);
           }
-        } finally {
-          if (token === state.gameToken) state.busy = false;
-        }
+        } finally { if (token === state.gameToken) state.busy = false; }
       }
 
       async function handleDraw() {
-        if (isOnlineGuest()) {
-          if (!state.active || state.busy || state.drawnCard || state.currentIdx !== online.mySeat) return;
-          AudioEngine.unlock();
-          stopShotClock();
-          const net = netRef();
-          if (net) net.drawCard();
-          return;
-        }
+        if (isOnlineGuest()) { if (!state.active || state.busy || state.drawnCard || state.currentIdx !== online.mySeat) return; AudioEngine.unlock(); stopShotClock(); const net = netRef(); if (net && typeof net.drawCard === 'function') net.drawCard(); return; }
         if (!state.active || state.busy || state.drawnCard) return;
-        const p = state.players[state.currentIdx];
-        if (!p || p.isBot) return;
-
-        AudioEngine.unlock();
-        stopShotClock();
-        const token = state.gameToken;
-        state.busy = true;
+        const p = state.players[state.currentIdx]; if (!p || p.isBot) return;
+        AudioEngine.unlock(); stopShotClock(); const token = state.gameToken; state.busy = true;
         try {
-          // Must accept active stack if player chooses to draw
-          if (state.pendingStack > 0) {
-            const amt = state.pendingStack;
-            state.pendingStack = 0;
-            state.pendingStackType = null;
-            await giveCards(state.currentIdx, amt, -1);
-            if (token !== state.gameToken) return;
-            state.busy = false;
-            advanceTurn(1);
-            return;
-          }
-
+          if (state.pendingStack > 0) { const amt = state.pendingStack; state.pendingStack = 0; state.pendingStackType = null; await giveCards(state.currentIdx, amt, -1); if (token !== state.gameToken) return; state.busy = false; advanceTurn(1); return; }
           if (prefs.rules.drawToMatch) {
-            let safety = 0;
-            let pulled = null;
-            while (safety < 30) {
-              const c = drawOne();
-              if (!c) { showToast(t('noCardsLeft'), false); break; }
-              AudioEngine.draw(safety);
-              await Animator.fly(Animator.centerOf(DOM.drawBtn), Animator.centerOf(DOM.handViewport), c, { duration: 150 });
-              if (token !== state.gameToken) return;
-              p.hand.push(c);
-              state.stats.cardsDrawn[p.id] = (state.stats.cardsDrawn[p.id] || 0) + 1;
-              safety++;
-              if (canPlay(c)) { pulled = c; break; }
-            }
-            p.unoCalled = false;
-            sortHand(p.hand);
-            recordMaxHand(p.id);
-            if (pulled) {
-              state.drawnCard = pulled;
-              renderGame(false, true);
-              if (isOnlineHost()) emitOnlineSync({ kind: 'draw' });
-              startShotClock();
-            } else {
-              state.busy = false;
-              advanceTurn(1);
-            }
+            let safety = 0, pulled = null;
+            while (safety < 30) { const c = drawOne(); if (!c) { showToast(t('noCardsLeft'), false); break; } AudioEngine.draw(safety); await Animator.fly(Animator.centerOf(DOM.drawBtn), Animator.centerOf(DOM.handViewport), c, { duration: 150 }); if (token !== state.gameToken) return; p.hand.push(c); state.stats.cardsDrawn[p.id] = (state.stats.cardsDrawn[p.id] || 0) + 1; safety++; if (canPlay(c)) { pulled = c; break; } }
+            p.unoCalled = false; sortHand(p.hand); recordMaxHand(p.id);
+            if (pulled) { state.drawnCard = pulled; renderGame(false, true); if (isOnlineHost()) emitOnlineSync({ kind: 'draw' }); startShotClock(); }
+            else { state.busy = false; advanceTurn(1); }
             return;
           }
-
-          const c = drawOne();
-          if (!c) {
-            showToast(t('noCardsLeft'), false);
-            state.busy = false;
-            advanceTurn(1);
-            return;
-          }
-          AudioEngine.draw(0);
-          await Animator.fly(Animator.centerOf(DOM.drawBtn), Animator.centerOf(DOM.handViewport), c, { duration: 220 });
-          if (token !== state.gameToken) return;
-
-          Animator.captureHand();
-          p.hand.push(c);
-          state.stats.cardsDrawn[p.id] = (state.stats.cardsDrawn[p.id] || 0) + 1;
-          p.unoCalled = false;
-          if (state.vulnerableIdx === state.currentIdx) {
-            state.vulnerableIdx = -1;
-            state.vulnerableFresh = false;
-          }
-          sortHand(p.hand);
-          recordMaxHand(p.id);
-
-          if (canPlay(c)) {
-            state.drawnCard = c;
-            renderGame(false, true);
-            if (isOnlineHost()) emitOnlineSync({ kind: 'draw' });
-            startShotClock();
-          } else {
-            state.busy = false;
-            advanceTurn(1);
-            return;
-          }
-        } finally {
-          if (token === state.gameToken) state.busy = false;
-        }
+          const c = drawOne(); if (!c) { showToast(t('noCardsLeft'), false); state.busy = false; advanceTurn(1); return; }
+          AudioEngine.draw(0); await Animator.fly(Animator.centerOf(DOM.drawBtn), Animator.centerOf(DOM.handViewport), c, { duration: 220 }); if (token !== state.gameToken) return;
+          Animator.captureHand(); p.hand.push(c); state.stats.cardsDrawn[p.id] = (state.stats.cardsDrawn[p.id] || 0) + 1; p.unoCalled = false;
+          if (state.vulnerableIdx === state.currentIdx) { state.vulnerableIdx = -1; state.vulnerableFresh = false; }
+          sortHand(p.hand); recordMaxHand(p.id);
+          if (canPlay(c)) { state.drawnCard = c; renderGame(false, true); if (isOnlineHost()) emitOnlineSync({ kind: 'draw' }); startShotClock(); }
+          else { state.busy = false; advanceTurn(1); }
+        } finally { if (token === state.gameToken) state.busy = false; }
       }
 
-      function endSimpleTurn() {
-        advanceTurn(1);
-      }
+      function endSimpleTurn() { advanceTurn(1); }
 
       async function applyCatch(targetIdx, catcherIdx = state.currentIdx) {
         if (!state.active || state.busy) return;
-        const target = state.players[targetIdx];
-        if (!target || target.hand.length !== 1 || target.unoCalled) return;
-        const token = state.gameToken;
-        state.busy = true;
+        const target = state.players[targetIdx]; if (!target || target.hand.length !== 1 || target.unoCalled) return;
+        const token = state.gameToken; state.busy = true;
         try {
-          state.vulnerableIdx = -1;
-          state.vulnerableFresh = false;
+          state.vulnerableIdx = -1; state.vulnerableFresh = false;
           state.stats.catches[catcherIdx] = (state.stats.catches[catcherIdx] || 0) + 1;
-          AudioEngine.buzzer();
-          showToast(t('burstCaught'));
+          AudioEngine.buzzer(); showToast(t('burstCaught'));
           if (isOnlineHost()) online.lastFx = { kind: 'catch', seat: targetIdx };
-          await giveCards(targetIdx, 2, catcherIdx);
-          if (token !== state.gameToken) return;
-          renderGame();
-          if (isOnlineHost()) emitOnlineSync(online.lastFx || { kind: 'catch', seat: targetIdx });
-        } finally {
-          if (token === state.gameToken) state.busy = false;
-        }
+          await giveCards(targetIdx, 2, catcherIdx); if (token !== state.gameToken) return;
+          renderGame(); if (isOnlineHost()) emitOnlineSync(online.lastFx || { kind: 'catch', seat: targetIdx });
+        } finally { if (token === state.gameToken) state.busy = false; }
       }
 
       async function runBotTurn() {
         if (!state.active || state.busy) return;
-        const bot = state.players[state.currentIdx];
-        if (!bot || !bot.isBot) return;
+        const bot = state.players[state.currentIdx]; if (!bot || !bot.isBot) return;
         const token = state.gameToken;
-
-        // Bot catches a player who went down to 1 card without pressing UNO!
         if (state.vulnerableIdx !== -1 && state.vulnerableIdx !== bot.id) {
           const vt = state.players[state.vulnerableIdx];
-          if (vt && vt.hand.length === 1 && !vt.unoCalled) {
-            const catchChance = (bot.persona && bot.persona.id === 'sniper') ? 0.9 : 0.75;
-            if (Math.random() < catchChance) {
-              await applyCatch(vt.id);
-              if (token !== state.gameToken || !state.active) return;
-            }
+          if (vt && vt.hand.length === 1 && !vt.unoCalled && Math.random() < ((bot.persona && bot.persona.id === 'sniper') ? 0.9 : 0.75)) {
+            await applyCatch(vt.id); if (token !== state.gameToken || !state.active) return;
           }
         }
-
         const legal = bot.hand.filter(canPlay);
         if (legal.length > 0) {
-          const nextLow = state.players[nextIdx(1)].hand.length <= 2;
-          const pType = bot.persona ? bot.persona.id : 'rusher';
+          const nextLow = state.players[nextIdx(1)].hand.length <= 2, pType = bot.persona ? bot.persona.id : 'rusher';
           legal.sort((a, b) => {
-            const rank = c => {
-              if (c.value === 'wild4') return (nextLow || pType === 'gambler') ? 7 : (pType === 'sniper' ? 3 : 2);
-              if (c.value === 'draw2' || c.value === 'skip' || c.value === 'reverse') return nextLow ? 6 : 4;
-              if (c.value === '7' && prefs.rules.swap70 && nextLow) return 6;
-              if (c.color === 'wild') return 3;
-              if (pType === 'rusher') return (parseInt(c.value, 10) || 0) * 0.25 + 3;
-              return 3;
-            };
+            const rank = c => c.value === 'wild4' ? ((nextLow || pType === 'gambler') ? 7 : (pType === 'sniper' ? 3 : 2)) : (c.value === 'draw2' || c.value === 'skip' || c.value === 'reverse') ? (nextLow ? 6 : 4) : (c.value === '7' && prefs.rules.swap70 && nextLow) ? 6 : c.color === 'wild' ? 3 : pType === 'rusher' ? (parseInt(c.value, 10) || 0) * 0.25 + 3 : 3;
             return rank(b) - rank(a);
           });
           const pick = legal[0];
-          const col = pick.color === 'wild' ? pickBestColor(bot) : null;
-          playCard(state.currentIdx, pick, col);
+          playCard(state.currentIdx, pick, pick.color === 'wild' ? pickBestColor(bot) : null);
         } else {
-          if (state.pendingStack > 0) {
-            const amt = state.pendingStack;
-            state.pendingStack = 0;
-            state.pendingStackType = null;
-            state.busy = true;
-            try {
-              await giveCards(state.currentIdx, amt, -1);
-              if (token !== state.gameToken) return;
-            } finally {
-              if (token === state.gameToken) state.busy = false;
-            }
-            if (token !== state.gameToken || !state.active) return;
-            advanceTurn(1);
-            return;
-          }
-
-          state.busy = true;
-          let drawn = null;
+          if (state.pendingStack > 0) { const amt = state.pendingStack; state.pendingStack = 0; state.pendingStackType = null; state.busy = true; try { await giveCards(state.currentIdx, amt, -1); if (token !== state.gameToken) return; } finally { if (token === state.gameToken) state.busy = false; } if (token !== state.gameToken || !state.active) return; advanceTurn(1); return; }
+          state.busy = true; let drawn = null;
           try {
             if (prefs.rules.drawToMatch) {
               let safety = 0;
-              while (safety < 30) {
-                const c = drawOne();
-                if (!c) { showToast(t('noCardsLeft'), false); break; }
-                AudioEngine.draw(safety);
-                await Animator.fly(Animator.centerOf(DOM.drawBtn), Animator.centerOf(Animator.anchorFor(state.currentIdx)), null, { faceDown: true, duration: 150 });
-                if (token !== state.gameToken) return;
-                bot.hand.push(c);
-                state.stats.cardsDrawn[bot.id] = (state.stats.cardsDrawn[bot.id] || 0) + 1;
-                bot.unoCalled = false;
-                safety++;
-                recordMaxHand(bot.id);
-                renderGame(false, false);
-                if (canPlay(c)) { drawn = c; break; }
-              }
+              while (safety < 30) { const c = drawOne(); if (!c) { showToast(t('noCardsLeft'), false); break; } AudioEngine.draw(safety); await Animator.fly(Animator.centerOf(DOM.drawBtn), Animator.centerOf(Animator.anchorFor(state.currentIdx)), null, { faceDown: true, duration: 150 }); if (token !== state.gameToken) return; bot.hand.push(c); state.stats.cardsDrawn[bot.id] = (state.stats.cardsDrawn[bot.id] || 0) + 1; bot.unoCalled = false; safety++; recordMaxHand(bot.id); renderGame(false, false); if (canPlay(c)) { drawn = c; break; } }
               sortHand(bot.hand);
             } else {
-              drawn = drawOne();
-              if (!drawn) {
-                state.busy = false;
-                advanceTurn(1);
-                return;
-              }
-              AudioEngine.draw(0);
-              await Animator.fly(Animator.centerOf(DOM.drawBtn), Animator.centerOf(Animator.anchorFor(state.currentIdx)), null, { faceDown: true, duration: 200 });
-              if (token !== state.gameToken) return;
-              bot.hand.push(drawn);
-              state.stats.cardsDrawn[bot.id] = (state.stats.cardsDrawn[bot.id] || 0) + 1;
-              bot.unoCalled = false;
-              sortHand(bot.hand);
-              recordMaxHand(bot.id);
+              drawn = drawOne(); if (!drawn) { state.busy = false; advanceTurn(1); return; }
+              AudioEngine.draw(0); await Animator.fly(Animator.centerOf(DOM.drawBtn), Animator.centerOf(Animator.anchorFor(state.currentIdx)), null, { faceDown: true, duration: 200 }); if (token !== state.gameToken) return;
+              bot.hand.push(drawn); state.stats.cardsDrawn[bot.id] = (state.stats.cardsDrawn[bot.id] || 0) + 1; bot.unoCalled = false; sortHand(bot.hand); recordMaxHand(bot.id);
             }
-          } finally {
-            if (token === state.gameToken) state.busy = false;
-          }
+          } finally { if (token === state.gameToken) state.busy = false; }
           if (token !== state.gameToken || !state.active) return;
-
-          if (drawn && canPlay(drawn)) {
-            const col = drawn.color === 'wild' ? pickBestColor(bot) : null;
-            schedule(() => playCard(state.currentIdx, drawn, col), 220);
-          } else {
-            advanceTurn(1);
-          }
+          if (drawn && canPlay(drawn)) schedule(() => playCard(state.currentIdx, drawn, drawn.color === 'wild' ? pickBestColor(bot) : null), 220);
+          else advanceTurn(1);
         }
       }
 
       function showPrivacy() {
-        stopShotClock();
-        const p = state.players[state.currentIdx];
-        if (!p) return;
+        stopShotClock(); const p = state.players[state.currentIdx]; if (!p) return;
         const { ch, isEmoji } = getSafeInitial(p.name, p.id);
-        DOM.privOrbWrap.innerHTML = '';
-        DOM.privOrbWrap.appendChild(createCosmicOrb(ch, p.color, 'cosmic-lg', p.id % 2 === 1, isEmoji));
-        DOM.privTitle.textContent = t('passDevice', { name: p.name });
-        DOM.privSub.textContent = `${p.hand.length} ${t('cardsLeft')} · ${t('tapReady')}`;
-        renderGame(true);
-        DOM.privacyModal.classList.remove('hidden');
+        DOM.privOrbWrap.innerHTML = ''; DOM.privOrbWrap.appendChild(createCosmicOrb(ch, p.color, 'cosmic-lg', p.id % 2 === 1, isEmoji));
+        DOM.privTitle.textContent = t('passDevice', { name: p.name }); DOM.privSub.textContent = `${p.hand.length} ${t('cardsLeft')} · ${t('tapReady')}`;
+        renderGame(true); DOM.privacyModal.classList.remove('hidden');
       }
 
       function handleWin(winner) {
-        clearAllTimers();
-        AudioEngine.win();
-        Confetti.start();
-
-        let earned = 0;
-        state.players.forEach(p => {
-          if (p.id !== winner.id) p.hand.forEach(c => { earned += cardPoints(c); });
-        });
+        clearAllTimers(); AudioEngine.win(); Confetti.start();
+        let earned = 0; state.players.forEach(p => { if (p.id !== winner.id) p.hand.forEach(c => { earned += cardPoints(c); }); });
         state.scores[winner.id] = (state.scores[winner.id] || 0) + earned;
-        const matchDone = state.scores[winner.id] >= 500;
-
-        // Reward Cosmic Stars (+1 per finished round, +3 bonus for match win) & Save Head-to-Head Win
-        const starsWon = matchDone ? 4 : 1;
+        const matchDone = state.scores[winner.id] >= 500, starsWon = matchDone ? 4 : 1;
         prefs.stars += starsWon;
-        if (matchDone) {
-          const wk = `${prefs.mode}_${winner.id}`;
-          prefs.wins[wk] = (prefs.wins[wk] || 0) + 1;
-        }
-        Storage.save(prefs);
-        DOM.menuStars.textContent = String(prefs.stars);
-
+        if (matchDone && !isOnline()) { const wk = `${prefs.mode}_${winner.id}`; prefs.wins[wk] = (prefs.wins[wk] || 0) + 1; }
+        Storage.save(prefs); DOM.menuStars.textContent = String(prefs.stars);
         DOM.winSub.textContent = `${t('target')}: 500 ${t('points')} · ${t('starsEarned', { n: starsWon })}`;
         DOM.winTitle.textContent = matchDone ? t('winsGame', { name: winner.name }) : t('winsRound', { name: winner.name });
         DOM.winMeta.textContent = `+${earned} ${t('points')}`;
-
-        // Awards Grid
         DOM.awardsGrid.innerHTML = '';
-        const pickTop = obj => {
-          let bestId = -1, bestV = 0;
-          for (const k of Object.keys(obj)) {
-            if (obj[k] > bestV) { bestV = obj[k]; bestId = Number(k); }
-          }
-          return bestId >= 0 ? { p: state.players[bestId], v: bestV } : null;
-        };
-        const awards = [
+        const pickTop = obj => { let bestId = -1, bestV = 0; for (const k of Object.keys(obj)) if (obj[k] > bestV) { bestV = obj[k]; bestId = Number(k); } return bestId >= 0 ? { p: state.players[bestId], v: bestV } : null; };
+        [
           { icon: '💣', title: t('awEnemy'), data: pickTop(state.stats.drawsGiven) },
           { icon: '🧲', title: t('awMagnet'), data: pickTop(state.stats.cardsDrawn) },
           { icon: '🚨', title: t('awPolice'), data: pickTop(state.stats.catches) },
           { icon: '✨', title: t('awMiracle'), data: (state.stats.maxHand[winner.id] || 0) >= 10 ? { p: winner, v: state.stats.maxHand[winner.id] } : null }
-        ];
-        awards.forEach(aw => {
+        ].forEach(aw => {
           if (!aw.data || !aw.data.p) return;
-          const card = document.createElement('div');
-          card.className = 'award-card';
-          const ttl = document.createElement('span');
-          ttl.className = 'award-title';
-          ttl.textContent = `${aw.icon} ${aw.title}`;
-          const nm = document.createElement('span');
-          nm.textContent = `${aw.data.p.name} (${aw.data.v})`;
-          card.appendChild(ttl);
-          card.appendChild(nm);
-          DOM.awardsGrid.appendChild(card);
+          const card = document.createElement('div'); card.className = 'award-card';
+          const ttl = document.createElement('span'); ttl.className = 'award-title'; ttl.textContent = `${aw.icon} ${aw.title}`;
+          const nm = document.createElement('span'); nm.textContent = `${aw.data.p.name} (${aw.data.v})`;
+          card.append(ttl, nm); DOM.awardsGrid.appendChild(card);
         });
-
         const sorted = state.players.slice().sort((a, b) => (state.scores[b.id] || 0) - (state.scores[a.id] || 0));
         DOM.scoreList.innerHTML = '';
         sorted.forEach((p, idx) => {
-          const row = document.createElement('div');
-          row.className = `score-row ${p.id === winner.id ? 'win' : ''}`;
+          const row = document.createElement('div'); row.className = `score-row ${p.id === winner.id ? 'win' : ''}`;
           const { ch, isEmoji } = getSafeInitial(p.name, p.id);
           row.appendChild(createCosmicOrb(ch, p.color, 'cosmic-sm', p.id % 2 === 1, isEmoji));
-
-          const nameBox = document.createElement('div');
-          nameBox.className = 'score-name';
-          nameBox.textContent = `#${idx + 1} ${p.name}`;
-          const sub = document.createElement('span');
-          sub.className = 'score-sub';
-          sub.textContent = `${p.hand.length} ${t('cardsLeft')}`;
-          nameBox.appendChild(sub);
-
-          const pts = document.createElement('span');
-          pts.className = 'score-pts';
-          pts.textContent = String(state.scores[p.id] || 0);
-
-          row.appendChild(nameBox);
-          row.appendChild(pts);
-          DOM.scoreList.appendChild(row);
+          const nameBox = document.createElement('div'); nameBox.className = 'score-name'; nameBox.textContent = `#${idx + 1} ${p.name}`;
+          const sub = document.createElement('span'); sub.className = 'score-sub'; sub.textContent = `${p.hand.length} ${t('cardsLeft')}`; nameBox.appendChild(sub);
+          const pts = document.createElement('span'); pts.className = 'score-pts'; pts.textContent = String(state.scores[p.id] || 0);
+          row.append(nameBox, pts); DOM.scoreList.appendChild(row);
         });
-
-        if (isOnlineHost()) {
-          emitOnlineSync({
-            kind: 'win',
-            winnerSeat: winner.id,
-            winnerName: winner.name,
-            earned,
-            matchDone,
-            starsWon,
-            scores: { ...state.scores }
-          });
-        }
-
+        if (isOnlineHost()) emitOnlineSync({ kind: 'win', winnerSeat: winner.id, winnerName: winner.name, earned, matchDone, starsWon, scores: { ...state.scores } });
         DOM.winModal.classList.remove('hidden');
       }
 
-      /* ================= 13. UI RENDERER ================= */
       function renderGame(hideHand = false, runFlip = false) {
         if (state.players.length === 0) return;
-
-        // Dynamic Cosmic Background Color Tint
         document.documentElement.style.setProperty('--tint-rgb', COLOR_RGB[state.activeColor] || '124, 92, 255');
-
-        DOM.roundBadge.textContent = `${t('round')}${state.roundNum}`;
-        DOM.drawBadge.textContent = String(state.drawPile.length);
-
-        DOM.dirRing.style.color = COLOR_HEX[state.activeColor];
-        DOM.dirRing.classList.toggle('dir-cw', state.direction === 1);
-        DOM.dirRing.classList.toggle('dir-ccw', state.direction === -1);
-
-        DOM.colorDot.style.backgroundColor = COLOR_HEX[state.activeColor];
-        DOM.colorText.textContent = `${prefs.colorblind ? CB_SYM[state.activeColor] + ' ' : ''}${t(state.activeColor)}`;
-        DOM.colorChip.style.borderColor = COLOR_HEX[state.activeColor];
-
-        DOM.stackBadge.classList.toggle('hidden', state.pendingStack <= 0);
-        if (state.pendingStack > 0) DOM.stackBadge.textContent = `+${state.pendingStack}`;
-
+        DOM.roundBadge.textContent = `${t('round')}${state.roundNum}`; DOM.drawBadge.textContent = String(state.drawPile.length);
+        DOM.dirRing.style.color = COLOR_HEX[state.activeColor]; DOM.dirRing.classList.toggle('dir-cw', state.direction === 1); DOM.dirRing.classList.toggle('dir-ccw', state.direction === -1);
+        DOM.colorDot.style.backgroundColor = COLOR_HEX[state.activeColor]; DOM.colorText.textContent = `${prefs.colorblind ? CB_SYM[state.activeColor] + ' ' : ''}${t(state.activeColor)}`; DOM.colorChip.style.borderColor = COLOR_HEX[state.activeColor];
+        DOM.stackBadge.classList.toggle('hidden', state.pendingStack <= 0); if (state.pendingStack > 0) DOM.stackBadge.textContent = `+${state.pendingStack}`;
         DOM.discardSlot.innerHTML = '';
         state.discard.slice(-4).forEach((c, i) => {
           const el = createCardEl(c, 'sz-pile');
-          const tilt = ((c.id * 17) % 15) - 7;
-          const ox = ((c.id * 5) % 5) - 2;
-          const oy = ((c.id * 7) % 5) - 2;
-          el.style.transform = `translate3d(${ox}px, ${oy}px, 0) rotate(${tilt}deg)`;
-          el.style.zIndex = String(i + 1);
-          DOM.discardSlot.appendChild(el);
+          el.style.transform = `translate3d(${((c.id * 5) % 5) - 2}px, ${((c.id * 7) % 5) - 2}px, 0) rotate(${((c.id * 17) % 15) - 7}deg)`;
+          el.style.zIndex = String(i + 1); DOM.discardSlot.appendChild(el);
         });
-
         DOM.opponentsArea.innerHTML = '';
         const compact = state.players.length >= 6;
         state.players.forEach((p, idx) => {
           if (prefs.mode === 'ai' && idx === 0) return;
           if (prefs.mode === 'local' && idx === state.currentIdx) return;
-
+          if (isOnline() && idx === online.mySeat) return;
           const seat = document.createElement('div');
           seat.className = `seat ${compact ? 'compact' : ''} ${idx === state.currentIdx ? 'active' : ''} ${p.hand.length === 1 ? 'danger' : ''}`;
-          seat.dataset.idx = String(idx);
-          seat.title = p.isBot ? `${p.name} (${t(p.persona.key)})` : p.name;
-
+          seat.dataset.idx = String(idx); seat.title = p.isBot ? `${p.name} (${t(p.persona.key)})` : p.name;
           const { ch, isEmoji } = getSafeInitial(p.name, p.id);
           seat.appendChild(createCosmicOrb(ch, p.color, 'cosmic-sm', p.id % 2 === 1, isEmoji));
-
-          if (p.isBot && p.persona) {
-            const bi = document.createElement('span');
-            bi.className = 'seat-bot-ico';
-            bi.textContent = p.persona.icon;
-            seat.appendChild(bi);
-          }
-
-          const nm = document.createElement('span');
-          nm.className = 'seat-name';
+          if (p.isBot && p.persona) { const bi = document.createElement('span'); bi.className = 'seat-bot-ico'; bi.textContent = p.persona.icon; seat.appendChild(bi); }
+          const nm = document.createElement('span'); nm.className = 'seat-name';
           const meta = isOnline() ? online.playersMeta.find(m => m && m.seat === idx) : null;
           nm.textContent = (meta && meta.connected === false) ? `${p.name} (off)` : p.name;
-
-          const cnt = document.createElement('span');
-          cnt.className = 'seat-cnt';
-          cnt.textContent = String(p.hand.length);
-
-          seat.appendChild(nm);
-          seat.appendChild(cnt);
-
-          if (p.hand.length === 1 && p.unoCalled) {
-            const tag = document.createElement('span');
-            tag.className = 'seat-uno';
-            tag.textContent = 'UNO!';
-            seat.appendChild(tag);
-          }
+          const cnt = document.createElement('span'); cnt.className = 'seat-cnt'; cnt.textContent = String(p.hand.length);
+          seat.append(nm, cnt);
+          if (p.hand.length === 1 && p.unoCalled) { const tag = document.createElement('span'); tag.className = 'seat-uno'; tag.textContent = 'UNO!'; seat.appendChild(tag); }
           DOM.opponentsArea.appendChild(seat);
         });
-
-        const cp = state.players[state.currentIdx];
-        if (!cp) return;
-        const viewSeat = isOnline() ? online.mySeat : 0;
-        const isMyTurn = isOnline() ? (state.currentIdx === online.mySeat) : !cp.isBot;
+        const cp = state.players[state.currentIdx]; if (!cp) return;
+        const viewSeat = isOnline() ? online.mySeat : 0, isMyTurn = isOnline() ? (state.currentIdx === online.mySeat) : !cp.isBot;
         DOM.turnName.textContent = (cp.id === viewSeat && (prefs.mode === 'ai' || isOnline())) ? t('yourTurn') : cp.name;
-        DOM.turnName.title = DOM.turnName.textContent;
-        DOM.turnCount.textContent = `(${cp.hand.length})`;
-        DOM.turnChip.classList.toggle('danger', cp.hand.length === 1);
-
+        DOM.turnName.title = DOM.turnName.textContent; DOM.turnCount.textContent = `(${cp.hand.length})`; DOM.turnChip.classList.toggle('danger', cp.hand.length === 1);
         DOM.passBtn.classList.toggle('hidden', !(state.drawnCard && isMyTurn));
-        const canCatch = isOnline()
-          ? (state.vulnerableIdx !== -1 && state.vulnerableIdx !== online.mySeat)
-          : (state.vulnerableIdx !== -1 && state.vulnerableIdx !== state.currentIdx && !cp.isBot);
+        const canCatch = isOnline() ? (state.vulnerableIdx !== -1 && state.vulnerableIdx !== online.mySeat) : (state.vulnerableIdx !== -1 && state.vulnerableIdx !== state.currentIdx && !cp.isBot);
         DOM.catchBtn.classList.toggle('hidden', !canCatch);
-        const unoOwner = isOnline()
-          ? (state.players[online.mySeat] || cp)
-          : ((prefs.mode === 'ai' && state.players[0] && !state.players[0].isBot) ? state.players[0] : cp);
+        const unoOwner = isOnline() ? (state.players[online.mySeat] || cp) : ((prefs.mode === 'ai' && state.players[0] && !state.players[0].isBot) ? state.players[0] : cp);
         DOM.unoBtn.classList.toggle('glow', !unoOwner.isBot && !unoOwner.unoCalled && unoOwner.hand.length <= 2);
         DOM.unoBtn.classList.toggle('armed', !unoOwner.isBot && unoOwner.unoCalled);
-
         const hasLegal = isMyTurn && cp.hand.some(canPlay);
         DOM.drawHint.textContent = state.pendingStack > 0 ? `+${state.pendingStack}` : t('draw');
         DOM.drawHint.classList.toggle('pulse', isMyTurn && !state.drawnCard && (!hasLegal || state.pendingStack > 0));
-
         DOM.handRow.innerHTML = '';
-        if (hideHand) {
-          for (let i = 0; i < Math.min(cp.hand.length, 6); i++) {
-            const b = createBackEl('sz-hand');
-            if (i > 0) b.style.marginLeft = '-22px';
-            DOM.handRow.appendChild(b);
-          }
-          return;
-        }
-
+        if (hideHand) { for (let i = 0; i < Math.min(cp.hand.length, 6); i++) { const b = createBackEl('sz-hand'); if (i > 0) b.style.marginLeft = '-22px'; DOM.handRow.appendChild(b); } return; }
         const owner = isOnline() ? (state.players[online.mySeat] || state.players[0]) : (prefs.mode === 'ai' ? state.players[0] : cp);
         const allowInteract = !state.busy && !owner.isBot && state.currentIdx === owner.id;
-        const count = owner.hand.length;
-        const overlap = count > 12 ? -34 : count > 8 ? -26 : count > 5 ? -18 : -10;
+        const count = owner.hand.length, overlap = count > 12 ? -34 : count > 8 ? -26 : count > 5 ? -18 : -10;
         DOM.handViewport.classList.toggle('scroll-mode', count > 6);
-
         owner.hand.forEach((card, i) => {
           const playable = allowInteract && (state.drawnCard ? card.id === state.drawnCard.id : canPlay(card));
           const el = createCardEl(card, 'sz-hand', playable ? 'playable' : 'dim');
-          el.dataset.cid = String(card.id);
-          if (i > 0) el.style.marginLeft = `${overlap}px`;
-
-          let startY = 0;
-          let swiped = false;
-
-          el.addEventListener('pointerdown', e => {
-            startY = e.clientY;
-            swiped = false;
-          }, { passive: true });
-
-          el.addEventListener('pointerup', e => {
-            if (!allowInteract || state.busy || !playable) return;
-            if (startY - e.clientY > 45) {
-              swiped = true;
-              onCardTap(card, el);
-            }
-          }, { passive: true });
-
+          el.dataset.cid = String(card.id); if (i > 0) el.style.marginLeft = `${overlap}px`;
+          let startY = 0, swiped = false;
+          el.addEventListener('pointerdown', e => { startY = e.clientY; swiped = false; }, { passive: true });
+          el.addEventListener('pointerup', e => { if (!allowInteract || state.busy || !playable) return; if (startY - e.clientY > 45) { swiped = true; onCardTap(card, el); } }, { passive: true });
           el.addEventListener('click', () => {
             if (swiped) { swiped = false; return; }
-            AudioEngine.unlock();
-            if (!allowInteract || state.busy) return;
-            if (!playable) {
-              AudioEngine.invalid();
-              el.classList.remove('shake');
-              void el.offsetWidth;
-              el.classList.add('shake');
-              return;
-            }
+            AudioEngine.unlock(); if (!allowInteract || state.busy) return;
+            if (!playable) { AudioEngine.invalid(); el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); return; }
             onCardTap(card, el);
           });
-
           DOM.handRow.appendChild(el);
         });
-
         if (runFlip) Animator.playFlip();
       }
 
       function onCardTap(card, el) {
-        if (card.color === 'wild') {
-          state.pendingWild = { card, el };
-          DOM.colorModal.classList.remove('hidden');
-          AudioEngine.tick();
-        } else if (isOnlineGuest()) {
-          const net = netRef();
-          if (net) net.playCard(card, null);
-        } else {
-          playCard(state.currentIdx, card, null, el);
-        }
+        if (card.color === 'wild') { state.pendingWild = { card, el }; DOM.colorModal.classList.remove('hidden'); AudioEngine.tick(); }
+        else if (isOnlineGuest()) { const net = netRef(); if (net && typeof net.playCard === 'function') net.playCard(card, null); }
+        else playCard(state.currentIdx, card, null, el);
       }
 
-      /* ================= 14. EVENT WIRING ================= */
       window.addEventListener('pointerdown', () => AudioEngine.unlock(), { passive: true });
-
-      document.querySelectorAll('.lang-seg button').forEach(btn => {
-        btn.addEventListener('click', () => {
-          AudioEngine.unlock();
-          AudioEngine.tick();
-          prefs.lang = btn.dataset.lang;
-          Storage.save(prefs);
-          applyLanguage();
-        });
-      });
-
-      function toggleMute() {
-        AudioEngine.unlock();
-        prefs.muted = !prefs.muted;
-        Storage.save(prefs);
-        AudioEngine.setMuted(prefs.muted);
-        applyLanguage();
-        if (!prefs.muted) AudioEngine.tick();
-      }
-      DOM.menuMuteBtn.addEventListener('click', toggleMute);
-      DOM.gameMuteBtn.addEventListener('click', toggleMute);
-
-      DOM.cntMinus.addEventListener('click', () => {
-        AudioEngine.tick();
-        prefs.playerCount = Math.max(2, prefs.playerCount - 1);
-        Storage.save(prefs);
-        applyLanguage();
-      });
-      DOM.cntPlus.addEventListener('click', () => {
-        AudioEngine.tick();
-        prefs.playerCount = Math.min(10, prefs.playerCount + 1);
-        Storage.save(prefs);
-        applyLanguage();
-      });
-
-      function setPreset(mode) {
-        AudioEngine.tick();
-        prefs.preset = mode;
-        if (mode === 'classic') {
-          prefs.rules = { stack: false, swap70: false, drawToMatch: false, challenge4: true };
-        } else if (mode === 'chaos') {
-          prefs.rules = { stack: true, swap70: true, drawToMatch: true, challenge4: true };
-        }
-        Storage.save(prefs);
-        applyLanguage();
-      }
-      DOM.presetClassic.addEventListener('click', () => setPreset('classic'));
-      DOM.presetChaos.addEventListener('click', () => setPreset('chaos'));
-      DOM.presetCustom.addEventListener('click', () => setPreset('custom'));
-
-      function toggleRule(key) {
-        AudioEngine.tick();
-        prefs.rules[key] = !prefs.rules[key];
-        prefs.preset = 'custom';
-        Storage.save(prefs);
-        applyLanguage();
-      }
-      DOM.ruleStackBtn.addEventListener('click', () => toggleRule('stack'));
-      DOM.rule70Btn.addEventListener('click', () => toggleRule('swap70'));
-      DOM.ruleDtmBtn.addEventListener('click', () => toggleRule('drawToMatch'));
-      DOM.ruleChalBtn.addEventListener('click', () => toggleRule('challenge4'));
-
-      DOM.shotClockBtn.addEventListener('click', () => {
-        AudioEngine.tick();
-        const opts = [0, 5, 8, 10, 15];
-        prefs.shotClock = opts[(opts.indexOf(prefs.shotClock) + 1) % opts.length];
-        Storage.save(prefs);
-        applyLanguage();
-      });
-
-      DOM.modalDeckBtn.addEventListener('click', () => {
-        AudioEngine.tick();
-        const order = ['auto', '1', '2'];
-        prefs.deckPref = order[(order.indexOf(prefs.deckPref) + 1) % order.length];
-        Storage.save(prefs);
-        applyLanguage();
-      });
-
-      function cycleSort() {
-        AudioEngine.tick();
-        const order = ['color', 'value', 'off'];
-        prefs.sortMode = order[(order.indexOf(prefs.sortMode) + 1) % order.length];
-        Storage.save(prefs);
-        if (state.active) {
-          Animator.captureHand();
-          state.players.forEach(p => sortHand(p.hand));
-          applyLanguage();
-          Animator.playFlip();
-        } else {
-          applyLanguage();
-        }
-      }
-      DOM.gameSortBtn.addEventListener('click', cycleSort);
-      DOM.modalSortBtn.addEventListener('click', cycleSort);
-
-      DOM.cbToggle.addEventListener('click', () => {
-        AudioEngine.tick();
-        prefs.colorblind = !prefs.colorblind;
-        Storage.save(prefs);
-        applyLanguage();
-      });
-
-      DOM.settingsBtn.addEventListener('click', () => {
-        AudioEngine.tick();
-        DOM.quitBtn.classList.add('hidden');
-        renderNamesEditor();
-        DOM.settingsModal.classList.remove('hidden');
-      });
-      DOM.gameMenuBtn.addEventListener('click', () => {
-        AudioEngine.tick();
-        DOM.quitBtn.classList.remove('hidden');
-        renderNamesEditor();
-        DOM.settingsModal.classList.remove('hidden');
-      });
-      DOM.closeSettingsBtn.addEventListener('click', () => {
-        AudioEngine.tick();
-        DOM.settingsModal.classList.add('hidden');
-      });
-
-      DOM.themesBtn.addEventListener('click', () => {
-        AudioEngine.tick();
-        DOM.themesTitle.textContent = t('themesTitle');
-        DOM.themesGrid.classList.remove('hidden');
-        DOM.statsHdr.classList.remove('hidden');
-        DOM.statsList.classList.remove('hidden');
-        renderThemesModal();
-        DOM.themesModal.classList.remove('hidden');
-      });
-      if (DOM.ranksBtn) {
-        DOM.ranksBtn.addEventListener('click', () => {
-          AudioEngine.tick();
-          DOM.themesTitle.textContent = t('ranksTitle');
-          DOM.themesGrid.classList.add('hidden');
-          DOM.statsHdr.classList.remove('hidden');
-          DOM.statsList.classList.remove('hidden');
-          renderThemesModal();
-          DOM.themesModal.classList.remove('hidden');
-        });
-      }
-      DOM.closeThemesBtn.addEventListener('click', () => {
-        AudioEngine.tick();
-        DOM.themesModal.classList.add('hidden');
-      });
-
+      document.querySelectorAll('.lang-seg button').forEach(btn => btn.addEventListener('click', () => { AudioEngine.unlock(); AudioEngine.tick(); prefs.lang = btn.dataset.lang; Storage.save(prefs); applyLanguage(); }));
+      function toggleMute() { AudioEngine.unlock(); prefs.muted = !prefs.muted; Storage.save(prefs); AudioEngine.setMuted(prefs.muted); applyLanguage(); if (!prefs.muted) AudioEngine.tick(); }
+      DOM.menuMuteBtn.addEventListener('click', toggleMute); DOM.gameMuteBtn.addEventListener('click', toggleMute);
+      DOM.cntMinus.addEventListener('click', () => { AudioEngine.tick(); prefs.playerCount = Math.max(2, prefs.playerCount - 1); Storage.save(prefs); applyLanguage(); });
+      DOM.cntPlus.addEventListener('click', () => { AudioEngine.tick(); prefs.playerCount = Math.min(10, prefs.playerCount + 1); Storage.save(prefs); applyLanguage(); });
+      function setPreset(mode) { AudioEngine.tick(); prefs.preset = mode; if (mode === 'classic') prefs.rules = { stack: false, swap70: false, drawToMatch: false, challenge4: true }; else if (mode === 'chaos') prefs.rules = { stack: true, swap70: true, drawToMatch: true, challenge4: true }; Storage.save(prefs); applyLanguage(); }
+      DOM.presetClassic.addEventListener('click', () => setPreset('classic')); DOM.presetChaos.addEventListener('click', () => setPreset('chaos')); DOM.presetCustom.addEventListener('click', () => setPreset('custom'));
+      function toggleRule(key) { AudioEngine.tick(); prefs.rules[key] = !prefs.rules[key]; prefs.preset = 'custom'; Storage.save(prefs); applyLanguage(); }
+      DOM.ruleStackBtn.addEventListener('click', () => toggleRule('stack')); DOM.rule70Btn.addEventListener('click', () => toggleRule('swap70')); DOM.ruleDtmBtn.addEventListener('click', () => toggleRule('drawToMatch')); DOM.ruleChalBtn.addEventListener('click', () => toggleRule('challenge4'));
+      DOM.shotClockBtn.addEventListener('click', () => { AudioEngine.tick(); const opts = [0, 5, 8, 10, 15]; prefs.shotClock = opts[(opts.indexOf(prefs.shotClock) + 1) % opts.length]; Storage.save(prefs); applyLanguage(); });
+      DOM.modalDeckBtn.addEventListener('click', () => { AudioEngine.tick(); const order = ['auto', '1', '2']; prefs.deckPref = order[(order.indexOf(prefs.deckPref) + 1) % order.length]; Storage.save(prefs); applyLanguage(); });
+      function cycleSort() { AudioEngine.tick(); const order = ['color', 'value', 'off']; prefs.sortMode = order[(order.indexOf(prefs.sortMode) + 1) % order.length]; Storage.save(prefs); if (state.active) { Animator.captureHand(); state.players.forEach(p => sortHand(p.hand)); applyLanguage(); Animator.playFlip(); } else applyLanguage(); }
+      DOM.gameSortBtn.addEventListener('click', cycleSort); DOM.modalSortBtn.addEventListener('click', cycleSort);
+      DOM.cbToggle.addEventListener('click', () => { AudioEngine.tick(); prefs.colorblind = !prefs.colorblind; Storage.save(prefs); applyLanguage(); });
+      DOM.settingsBtn.addEventListener('click', () => { AudioEngine.tick(); DOM.quitBtn.classList.add('hidden'); renderNamesEditor(); DOM.settingsModal.classList.remove('hidden'); });
+      DOM.gameMenuBtn.addEventListener('click', () => { AudioEngine.tick(); DOM.quitBtn.classList.remove('hidden'); renderNamesEditor(); DOM.settingsModal.classList.remove('hidden'); });
+      DOM.closeSettingsBtn.addEventListener('click', () => { AudioEngine.tick(); DOM.settingsModal.classList.add('hidden'); });
+      DOM.themesBtn.addEventListener('click', () => { AudioEngine.tick(); DOM.themesTitle.textContent = t('themesTitle'); DOM.themesGrid.classList.remove('hidden'); DOM.statsHdr.classList.remove('hidden'); DOM.statsList.classList.remove('hidden'); renderThemesModal(); DOM.themesModal.classList.remove('hidden'); });
+      if (DOM.ranksBtn) DOM.ranksBtn.addEventListener('click', () => { AudioEngine.tick(); DOM.themesTitle.textContent = t('ranksTitle'); DOM.themesGrid.classList.add('hidden'); DOM.statsHdr.classList.remove('hidden'); DOM.statsList.classList.remove('hidden'); renderThemesModal(); DOM.themesModal.classList.remove('hidden'); });
+      DOM.closeThemesBtn.addEventListener('click', () => { AudioEngine.tick(); DOM.themesModal.classList.add('hidden'); });
       DOM.playAiBtn.addEventListener('click', () => startRound(true, 'ai'));
       DOM.playLocalBtn.addEventListener('click', () => startRound(true, 'local'));
-      DOM.nextRoundBtn.addEventListener('click', () => {
-        if (isOnlineGuest()) return;
-        AudioEngine.tick(); Confetti.stop(); state.roundNum++;
-        startRound(false, isOnlineHost() ? 'online' : null);
-      });
-      DOM.newGameBtn.addEventListener('click', () => {
-        if (isOnlineGuest()) return;
-        AudioEngine.tick(); Confetti.stop();
-        startRound(true, isOnlineHost() ? 'online' : null);
-      });
-      DOM.quitBtn.addEventListener('click', goHome);
-      DOM.winMenuBtn.addEventListener('click', goHome);
-
+      DOM.nextRoundBtn.addEventListener('click', () => { if (isOnlineGuest()) return; AudioEngine.tick(); Confetti.stop(); state.roundNum++; startRound(false, isOnlineHost() ? 'online' : null); });
+      DOM.newGameBtn.addEventListener('click', () => { if (isOnlineGuest()) return; AudioEngine.tick(); Confetti.stop(); startRound(true, isOnlineHost() ? 'online' : null); });
+      DOM.quitBtn.addEventListener('click', goHome); DOM.winMenuBtn.addEventListener('click', goHome);
       DOM.drawBtn.addEventListener('click', handleDraw);
-      DOM.passBtn.addEventListener('click', () => {
-        if (!state.drawnCard || state.busy) return;
-        if (isOnlineGuest()) {
-          if (state.currentIdx !== online.mySeat) return;
-          AudioEngine.tick(); const net = netRef(); if (net) net.passTurn(); return;
-        }
-        AudioEngine.tick(); endSimpleTurn();
-      });
+      DOM.passBtn.addEventListener('click', () => { if (!state.drawnCard || state.busy) return; if (isOnlineGuest()) { if (state.currentIdx !== online.mySeat) return; AudioEngine.tick(); const net = netRef(); if (net && typeof net.passTurn === 'function') net.passTurn(); return; } AudioEngine.tick(); endSimpleTurn(); });
       DOM.unoBtn.addEventListener('click', () => {
-        AudioEngine.unlock();
-        if (!state.active) return;
-        if (isOnlineGuest()) {
-          const me = state.players[online.mySeat];
-          if (!me || me.hand.length > 2) return;
-          const net = netRef(); if (net) net.callUno(); return;
-        }
-        const target = isOnlineHost()
-          ? state.players[online.mySeat]
-          : ((prefs.mode === 'ai' && state.players[0] && !state.players[0].isBot) ? state.players[0] : state.players[state.currentIdx]);
-        if (!target) return;
-        callUnoFor(target.id);
+        AudioEngine.unlock(); if (!state.active) return;
+        if (isOnlineGuest()) { const me = state.players[online.mySeat]; if (!me || me.hand.length > 2) return; const net = netRef(); if (net && typeof net.callUno === 'function') net.callUno(); return; }
+        const target = isOnlineHost() ? state.players[online.mySeat] : ((prefs.mode === 'ai' && state.players[0] && !state.players[0].isBot) ? state.players[0] : state.players[state.currentIdx]);
+        if (target) callUnoFor(target.id);
       });
       DOM.catchBtn.addEventListener('click', () => {
-        AudioEngine.unlock();
-        if (!state.active || state.busy) return;
-        if (isOnlineGuest()) {
-          if (state.vulnerableIdx !== -1 && state.vulnerableIdx !== online.mySeat) {
-            const net = netRef(); if (net) net.catchUno(state.vulnerableIdx);
-          }
-          return;
-        }
+        AudioEngine.unlock(); if (!state.active || state.busy) return;
+        if (isOnlineGuest()) { if (state.vulnerableIdx !== -1 && state.vulnerableIdx !== online.mySeat) { const net = netRef(); if (net && typeof net.catchUno === 'function') net.catchUno(state.vulnerableIdx); } return; }
         const myCatcher = isOnlineHost() ? online.mySeat : state.currentIdx;
-        if (state.vulnerableIdx !== -1 && state.vulnerableIdx !== myCatcher) {
-          applyCatch(state.vulnerableIdx, myCatcher);
-        }
+        if (state.vulnerableIdx !== -1 && state.vulnerableIdx !== myCatcher) applyCatch(state.vulnerableIdx, myCatcher);
       });
-
       DOM.chalYesBtn.addEventListener('click', () => resolveChallenge(true));
       DOM.chalStackBtn.addEventListener('click', stackFromChallenge);
       DOM.chalNoBtn.addEventListener('click', () => resolveChallenge(false));
-
       function cancelColorPicker() {
         if (DOM.colorModal.classList.contains('hidden')) return;
-        const pending = state.pendingWild;
-        state.pendingWild = null;
-        DOM.colorModal.classList.add('hidden');
-        AudioEngine.tick();
-        if (pending && pending.fromChallenge) {
-          state.pendingChallenge = pending.fromChallenge;
-          openChallengeModal();
-        }
+        const pending = state.pendingWild; state.pendingWild = null; DOM.colorModal.classList.add('hidden'); AudioEngine.tick();
+        if (pending && pending.fromChallenge) { state.pendingChallenge = pending.fromChallenge; openChallengeModal(); }
       }
-
       if (DOM.colorCloseBtn) DOM.colorCloseBtn.addEventListener('click', cancelColorPicker);
       if (DOM.colorCancelBtn) DOM.colorCancelBtn.addEventListener('click', cancelColorPicker);
-      if (DOM.colorModal) {
-        DOM.colorModal.addEventListener('click', e => {
-          if (e.target === DOM.colorModal) cancelColorPicker();
-        });
-      }
-
+      if (DOM.colorModal) DOM.colorModal.addEventListener('click', e => { if (e.target === DOM.colorModal) cancelColorPicker(); });
       if (DOM.swapSkipBtn) DOM.swapSkipBtn.addEventListener('click', skipSwap);
       if (DOM.swapCloseBtn) DOM.swapCloseBtn.addEventListener('click', skipSwap);
-      if (DOM.swapModal) {
-        DOM.swapModal.addEventListener('click', e => {
-          if (e.target === DOM.swapModal) skipSwap();
-        });
-      }
+      if (DOM.swapModal) DOM.swapModal.addEventListener('click', e => { if (e.target === DOM.swapModal) skipSwap(); });
       window.addEventListener('keydown', e => {
         if (e.key !== 'Escape') return;
-        if (DOM.swapModal && !DOM.swapModal.classList.contains('hidden')) {
-          skipSwap();
-        } else if (DOM.colorModal && !DOM.colorModal.classList.contains('hidden')) {
-          cancelColorPicker();
+        if (DOM.swapModal && !DOM.swapModal.classList.contains('hidden')) skipSwap();
+        else if (DOM.colorModal && !DOM.colorModal.classList.contains('hidden')) cancelColorPicker();
+      });
+      document.querySelectorAll('[data-pick]').forEach(btn => btn.addEventListener('click', () => {
+        DOM.colorModal.classList.add('hidden');
+        if (state.pendingWild) {
+          const { card, el } = state.pendingWild; state.pendingWild = null;
+          if (isOnlineGuest()) { const net = netRef(); if (net && typeof net.playCard === 'function') net.playCard(card, btn.dataset.pick); }
+          else playCard(state.currentIdx, card, btn.dataset.pick, el);
         }
-      });
-
-      document.querySelectorAll('[data-pick]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          DOM.colorModal.classList.add('hidden');
-          if (state.pendingWild) {
-            const { card, el } = state.pendingWild;
-            state.pendingWild = null;
-            if (isOnlineGuest()) {
-              const net = netRef(); if (net) net.playCard(card, btn.dataset.pick);
-            } else {
-              playCard(state.currentIdx, card, btn.dataset.pick, el);
-            }
-          }
-        });
-      });
-
+      }));
       DOM.privReadyBtn.addEventListener('click', () => {
-        AudioEngine.unlock();
-        AudioEngine.tick();
-        DOM.privacyModal.classList.add('hidden');
-        renderGame(false);
-        if (state.pendingChallenge && state.pendingChallenge.victimIdx === state.currentIdx) {
-          openChallengeModal();
-        } else {
-          startShotClock();
-        }
+        AudioEngine.unlock(); AudioEngine.tick(); DOM.privacyModal.classList.add('hidden'); renderGame(false);
+        if (state.pendingChallenge && state.pendingChallenge.victimIdx === state.currentIdx) openChallengeModal();
+        else startShotClock();
       });
+      window.addEventListener('resize', () => { if (!DOM.winModal.classList.contains('hidden')) { DOM.confettiCanvas.width = window.innerWidth; DOM.confettiCanvas.height = window.innerHeight; } });
 
-      window.addEventListener('resize', () => {
-        if (!DOM.winModal.classList.contains('hidden')) {
-          DOM.confettiCanvas.width = window.innerWidth;
-          DOM.confettiCanvas.height = window.innerHeight;
-        }
-      });
-
-      // Boot
       applyTheme();
       applyLanguage();
       if (window.UnoNet) bindOnlineNet();
-      else window.addEventListener('load', bindOnlineNet);
+      else window.addEventListener('load', bindOnlineNet, { once: true });
     })();
   </script>
   <script src="/socket.io/socket.io.js"></script>
   <script src="icons.js"></script>
   <script src="net.js"></script>
-  <script src="/socket.io/socket.io.js"></script>
-<script src="icons.js"></script>
-<script src="net.js"></script>
-<script>
-(() => {
-  if (!window.UnoNet) return;
-
-  function launchOnlineMatch(payload = {}) {
-    const netState = window.UnoNet.getState();
-    const count = Math.max(2, (netState.players && netState.players.length) || 2);
-
-    const startScreen = document.getElementById('startScreen');
-    if (startScreen) startScreen.classList.add('hidden');
-
-    if (typeof window.startGame === 'function') {
-      window.startGame({ mode: 'online', players: count, deckMode: payload.deckMode || netState.deckMode });
-    } else if (typeof window.initGame === 'function') {
-      window.initGame(count, 'online');
-    } else {
-      const countInput = document.querySelector('[data-player-count], #playerCount');
-      if (countInput) countInput.value = String(count);
-      const playBtn = document.querySelector('#playVsAiBtn, #passPlayBtn, [data-start-game]');
-      if (playBtn) playBtn.click();
-    }
-  }
-
-  window.UnoNet.on('gameStarted', launchOnlineMatch);
-  window.UnoNet.on('stateUpdate', (state) => {
-    if (state && typeof window.applyNetState === 'function') window.applyNetState(state);
-  });
-})();
-</script>
-</body>
-</html>
 </body>
 </html>
