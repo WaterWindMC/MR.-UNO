@@ -35,6 +35,10 @@ function cleanName(raw, fallback) {
   return s || fallback;
 }
 
+function cleanMode(raw) {
+  return raw === 'minecraft' ? 'minecraft' : 'classic';
+}
+
 function broadcastLobby(room) {
   io.to(room.code).emit('LOBBY_UPDATE', {
     code: room.code,
@@ -49,17 +53,36 @@ function broadcastLobby(room) {
   });
 }
 
+function markDisconnected(room, socketId) {
+  if (!room) return;
+  const p = room.players.find((x) => x.socketId === socketId);
+  if (!p) return;
+  p.connected = false;
+  p.socketId = null;
+  broadcastLobby(room);
+  if (!room.players.some((x) => x.connected) && !room.cleanupTimer) {
+    room.cleanupTimer = setTimeout(() => {
+      if (!room.players.some((x) => x.connected)) rooms.delete(room.code);
+    }, 10 * 60 * 1000);
+  }
+}
+
 io.on('connection', (socket) => {
   let currentCode = null;
   let mySession = null;
 
   socket.on('CREATE_ROOM', ({ name, deckMode = 'classic' } = {}) => {
+    if (currentCode) {
+      socket.leave(currentCode);
+      markDisconnected(rooms.get(currentCode), socket.id);
+    }
+
     const code = makeCode();
     mySession = crypto.randomUUID();
     const room = {
       code,
       started: false,
-      deckMode: deckMode === 'minecraft' ? 'minecraft' : 'classic',
+      deckMode: cleanMode(deckMode),
       lastGameState: null,
       cleanupTimer: null,
       players: [{
@@ -88,10 +111,15 @@ io.on('connection', (socket) => {
 
     let p = sessionId ? room.players.find((x) => x.sessionId === sessionId) : null;
     if (p) {
+      const oldSocketId = p.socketId;
       p.socketId = socket.id;
       p.connected = true;
       if (name) p.name = cleanName(name, p.name);
       mySession = p.sessionId;
+      if (oldSocketId && oldSocketId !== socket.id) {
+        const oldSock = io.sockets.sockets.get(oldSocketId);
+        if (oldSock) oldSock.disconnect(true);
+      }
     } else {
       if (room.started) return socket.emit('ROOM_ERR', 'Match already started');
       if (room.players.length >= MAX_PLAYERS) return socket.emit('ROOM_ERR', 'Room full');
@@ -105,6 +133,11 @@ io.on('connection', (socket) => {
       room.players.push(p);
     }
 
+    if (currentCode && currentCode !== room.code) {
+      socket.leave(currentCode);
+      markDisconnected(rooms.get(currentCode), socket.id);
+    }
+
     currentCode = room.code;
     socket.join(room.code);
     const seat = room.players.indexOf(p);
@@ -114,7 +147,7 @@ io.on('connection', (socket) => {
     if (room.started && room.lastGameState) {
       socket.emit('GAME_ACTION', {
         type: 'STATE_SYNC',
-        seat,
+        seat: 0,
         code: room.code,
         state: room.lastGameState
       });
@@ -132,9 +165,11 @@ io.on('connection', (socket) => {
 
     if (action.type === 'START_GAME') {
       if (seat !== 0) return socket.emit('ROOM_ERR', 'Only the host can start the game');
+      if (room.players.length < 2) return socket.emit('ROOM_ERR', 'Need at least 2 players to start');
       room.started = true;
-      if (action.deckMode) room.deckMode = action.deckMode;
-      // Host already emits gameStarted locally in net.js; notify peers only.
+      room.lastGameState = null;
+      if (action.deckMode) room.deckMode = cleanMode(action.deckMode);
+      // Host triggers gameStarted locally in net.js; send to other players only.
       socket.to(room.code).emit('GAME_ACTION', action);
       broadcastLobby(room);
       return;
@@ -148,10 +183,15 @@ io.on('connection', (socket) => {
       if (room.lastGameState) {
         socket.emit('GAME_ACTION', {
           type: 'STATE_SYNC',
-          seat,
+          seat: 0,
           code: room.code,
           state: room.lastGameState
         });
+      } else {
+        const host = room.players[0];
+        if (host && host.socketId && host.socketId !== socket.id) {
+          io.to(host.socketId).emit('GAME_ACTION', action);
+        }
       }
       return;
     }
@@ -170,19 +210,7 @@ io.on('connection', (socket) => {
   });
 
   socket.on('disconnect', () => {
-    const room = rooms.get(currentCode);
-    if (!room) return;
-    const p = room.players.find((x) => x.sessionId === mySession);
-    if (p) {
-      p.connected = false;
-      p.socketId = null;
-      broadcastLobby(room);
-    }
-    if (!room.players.some((x) => x.connected) && !room.cleanupTimer) {
-      room.cleanupTimer = setTimeout(() => {
-        if (!room.players.some((x) => x.connected)) rooms.delete(room.code);
-      }, 10 * 60 * 1000);
-    }
+    markDisconnected(rooms.get(currentCode), socket.id);
   });
 });
 
