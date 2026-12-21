@@ -4090,7 +4090,8 @@
 
           const nm = document.createElement('span');
           nm.className = 'seat-name';
-          nm.textContent = p.name;
+          const meta = isOnline() ? online.playersMeta.find(m => m && m.seat === idx) : null;
+          nm.textContent = (meta && meta.connected === false) ? `${p.name} (off)` : p.name;
 
           const cnt = document.createElement('span');
           cnt.className = 'seat-cnt';
@@ -4108,21 +4109,26 @@
           DOM.opponentsArea.appendChild(seat);
         });
 
-        const cp = state.players[state.currentIdx];
-        DOM.turnName.textContent = (!cp.isBot && prefs.mode === 'ai') ? t('yourTurn') : cp.name;
+        const isMyTurn = isOnline() ? (state.currentIdx === online.mySeat) : !cp.isBot;
+        DOM.turnName.textContent = (cp.id === viewSeat && (prefs.mode === 'ai' || isOnline())) ? t('yourTurn') : cp.name;
         DOM.turnName.title = DOM.turnName.textContent;
         DOM.turnCount.textContent = `(${cp.hand.length})`;
         DOM.turnChip.classList.toggle('danger', cp.hand.length === 1);
 
-        DOM.passBtn.classList.toggle('hidden', !(state.drawnCard && !cp.isBot));
-        DOM.catchBtn.classList.toggle('hidden', !(state.vulnerableIdx !== -1 && state.vulnerableIdx !== state.currentIdx && !cp.isBot));
-        const unoOwner = (prefs.mode === 'ai' && state.players[0] && !state.players[0].isBot) ? state.players[0] : cp;
+        DOM.passBtn.classList.toggle('hidden', !(state.drawnCard && isMyTurn));
+        const canCatch = isOnline()
+          ? (state.vulnerableIdx !== -1 && state.vulnerableIdx !== online.mySeat)
+          : (state.vulnerableIdx !== -1 && state.vulnerableIdx !== state.currentIdx && !cp.isBot);
+        DOM.catchBtn.classList.toggle('hidden', !canCatch);
+        const unoOwner = isOnline()
+          ? (state.players[online.mySeat] || cp)
+          : ((prefs.mode === 'ai' && state.players[0] && !state.players[0].isBot) ? state.players[0] : cp);
         DOM.unoBtn.classList.toggle('glow', !unoOwner.isBot && !unoOwner.unoCalled && unoOwner.hand.length <= 2);
         DOM.unoBtn.classList.toggle('armed', !unoOwner.isBot && unoOwner.unoCalled);
 
-        const hasLegal = !cp.isBot && cp.hand.some(canPlay);
+        const hasLegal = isMyTurn && cp.hand.some(canPlay);
         DOM.drawHint.textContent = state.pendingStack > 0 ? `+${state.pendingStack}` : t('draw');
-        DOM.drawHint.classList.toggle('pulse', !cp.isBot && !state.drawnCard && (!hasLegal || state.pendingStack > 0));
+        DOM.drawHint.classList.toggle('pulse', isMyTurn && !state.drawnCard && (!hasLegal || state.pendingStack > 0));
 
         DOM.handRow.innerHTML = '';
         if (hideHand) {
@@ -4134,8 +4140,8 @@
           return;
         }
 
-        const owner = prefs.mode === 'ai' ? state.players[0] : cp;
-        const allowInteract = !owner.isBot && state.currentIdx === owner.id;
+        const owner = isOnline() ? (state.players[online.mySeat] || state.players[0]) : (prefs.mode === 'ai' ? state.players[0] : cp);
+        const allowInteract = !state.busy && !owner.isBot && state.currentIdx === owner.id;
         const count = owner.hand.length;
         const overlap = count > 12 ? -34 : count > 8 ? -26 : count > 5 ? -18 : -10;
         DOM.handViewport.classList.toggle('scroll-mode', count > 6);
@@ -4187,6 +4193,9 @@
           state.pendingWild = { card, el };
           DOM.colorModal.classList.remove('hidden');
           AudioEngine.tick();
+        } else if (isOnlineGuest()) {
+          const net = netRef();
+          if (net) net.playCard(card, null);
         } else {
           playCard(state.currentIdx, card, null, el);
         }
@@ -4341,47 +4350,53 @@
       DOM.playAiBtn.addEventListener('click', () => startRound(true, 'ai'));
       DOM.playLocalBtn.addEventListener('click', () => startRound(true, 'local'));
       DOM.nextRoundBtn.addEventListener('click', () => {
-        AudioEngine.tick();
-        Confetti.stop();
-        state.roundNum++;
-        startRound(false);
+        if (isOnlineGuest()) return;
+        AudioEngine.tick(); Confetti.stop(); state.roundNum++;
+        startRound(false, isOnlineHost() ? 'online' : null);
       });
       DOM.newGameBtn.addEventListener('click', () => {
-        AudioEngine.tick();
-        Confetti.stop();
-        startRound(true);
+        if (isOnlineGuest()) return;
+        AudioEngine.tick(); Confetti.stop();
+        startRound(true, isOnlineHost() ? 'online' : null);
       });
       DOM.quitBtn.addEventListener('click', goHome);
       DOM.winMenuBtn.addEventListener('click', goHome);
 
       DOM.drawBtn.addEventListener('click', handleDraw);
       DOM.passBtn.addEventListener('click', () => {
-        if (state.drawnCard && !state.busy) {
-          AudioEngine.tick();
-          endSimpleTurn();
+        if (!state.drawnCard || state.busy) return;
+        if (isOnlineGuest()) {
+          if (state.currentIdx !== online.mySeat) return;
+          AudioEngine.tick(); const net = netRef(); if (net) net.passTurn(); return;
         }
+        AudioEngine.tick(); endSimpleTurn();
       });
       DOM.unoBtn.addEventListener('click', () => {
         AudioEngine.unlock();
         if (!state.active) return;
-        const target = (prefs.mode === 'ai' && state.players[0] && !state.players[0].isBot)
-          ? state.players[0]
-          : state.players[state.currentIdx];
-        if (!target || target.isBot || target.hand.length > 2) return;
-        target.unoCalled = true;
-        if (state.vulnerableIdx === target.id) {
-          state.vulnerableIdx = -1;
-          state.vulnerableFresh = false;
+        if (isOnlineGuest()) {
+          const me = state.players[online.mySeat];
+          if (!me || me.hand.length > 2) return;
+          const net = netRef(); if (net) net.callUno(); return;
         }
-        AudioEngine.uno();
-        showToast(t('burstUno'));
-        renderGame();
+        const target = isOnlineHost()
+          ? state.players[online.mySeat]
+          : ((prefs.mode === 'ai' && state.players[0] && !state.players[0].isBot) ? state.players[0] : state.players[state.currentIdx]);
+        if (!target) return;
+        callUnoFor(target.id);
       });
       DOM.catchBtn.addEventListener('click', () => {
         AudioEngine.unlock();
         if (!state.active || state.busy) return;
-        if (state.vulnerableIdx !== -1 && state.vulnerableIdx !== state.currentIdx) {
-          applyCatch(state.vulnerableIdx);
+        if (isOnlineGuest()) {
+          if (state.vulnerableIdx !== -1 && state.vulnerableIdx !== online.mySeat) {
+            const net = netRef(); if (net) net.catchUno(state.vulnerableIdx);
+          }
+          return;
+        }
+        const myCatcher = isOnlineHost() ? online.mySeat : state.currentIdx;
+        if (state.vulnerableIdx !== -1 && state.vulnerableIdx !== myCatcher) {
+          applyCatch(state.vulnerableIdx, myCatcher);
         }
       });
 
@@ -4431,7 +4446,11 @@
           if (state.pendingWild) {
             const { card, el } = state.pendingWild;
             state.pendingWild = null;
-            playCard(state.currentIdx, card, btn.dataset.pick, el);
+            if (isOnlineGuest()) {
+              const net = netRef(); if (net) net.playCard(card, btn.dataset.pick);
+            } else {
+              playCard(state.currentIdx, card, btn.dataset.pick, el);
+            }
           }
         });
       });
@@ -4458,6 +4477,8 @@
       // Boot
       applyTheme();
       applyLanguage();
+      if (window.UnoNet) bindOnlineNet();
+      else window.addEventListener('load', bindOnlineNet);
     })();
   </script>
   <script src="/socket.io/socket.io.js"></script>
