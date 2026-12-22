@@ -1,5 +1,5 @@
 /* =====================================================================
-   MR. UNO — www/net.js (1:1 for server.js + APK Socket.IO auto-loader)
+   MR. UNO — www/net.js (1:1 bridge for server.js + index.html)
    ===================================================================== */
 (() => {
   'use strict';
@@ -16,6 +16,7 @@
     events: {
       createRoom:  'CREATE_ROOM',
       joinRoom:    'JOIN_ROOM',
+      leaveRoom:   'LEAVE_ROOM',
       gameAction:  'GAME_ACTION',
       sendEmoji:   'SEND_EMOJI',
       roomJoined:  'ROOM_JOINED',
@@ -68,7 +69,7 @@
   const saveLocal = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
   const dropLocal = k => { try { localStorage.removeItem(k); } catch (e) {} };
 
-  // Use sessionStorage for room session so 2 browser tabs never share/hijack the same seat.
+  // Use sessionStorage so 2 browser tabs never share/hijack the same seat.
   const readSessionLocal = (k, d = '') => { try { return sessionStorage.getItem(k) || d; } catch (e) { return d; } };
   const saveSessionLocal = (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) {} };
   const dropSessionLocal = k => { try { sessionStorage.removeItem(k); } catch (e) {} };
@@ -77,7 +78,6 @@
   const loadSession = () => { try { return JSON.parse(readSessionLocal(SESSION_KEY, 'null')); } catch (e) { return null; } };
   const saveSession = s => saveSessionLocal(SESSION_KEY, JSON.stringify(s));
 
-  // Clear any legacy shared localStorage session from older net.js versions.
   dropLocal(SESSION_KEY);
 
   const t = (key, vars = {}) => {
@@ -126,7 +126,7 @@
       clearTimeout(timer);
       cb(ok && typeof window.io === 'function');
     };
-    const timer = setTimeout(() => finish(false), 8000);
+    const timer = setTimeout(() => finish(false), 20000);
     s.onload = () => finish(true);
     s.onerror = () => finish(false);
     document.head.appendChild(s);
@@ -172,27 +172,113 @@
     if (data.deckMode) netState.deckMode = data.deckMode;
     if (Array.isArray(data.players)) netState.players = data.players;
     syncHostFromLobby();
-    emitLocal('roomUpdate', { ...netState });
+    const snapshot = { ...netState };
+    emitLocal('roomUpdate', snapshot);
+    emitLocal('lobbyUpdate', snapshot);
     renderLobby();
   }
 
+  function findCardInState(seat, cardId) {
+    const players = netState.gameState && netState.gameState.players;
+    if (!Array.isArray(players) || typeof seat !== 'number') return null;
+    const p = players[seat];
+    if (!p || !Array.isArray(p.hand)) return null;
+    return p.hand.find(c => c && c.id === cardId) || null;
+  }
+
+  function normalizeIncomingAction(msg) {
+    if (!msg || typeof msg !== 'object') return msg;
+    const seat = typeof msg.seat === 'number' ? msg.seat : -1;
+    const base = { ...msg, seat };
+    switch (msg.type) {
+      case 'PLAY_CARD': {
+        const card = (msg.card && typeof msg.card === 'object')
+          ? msg.card
+          : findCardInState(seat, msg.cardId);
+        return {
+          ...base,
+          action: 'play',
+          payload: {
+            card,
+            cardId: msg.cardId,
+            color: msg.color || null,
+            targetSeat: msg.targetSeat !== undefined ? msg.targetSeat : null
+          }
+        };
+      }
+      case 'DRAW_CARD':
+        return { ...base, action: 'draw', payload: {} };
+      case 'PASS_TURN':
+        return { ...base, action: 'pass', payload: {} };
+      case 'CALL_UNO':
+        return { ...base, action: 'uno', payload: {} };
+      case 'CATCH_UNO':
+        return { ...base, action: 'catch', payload: { targetSeat: msg.targetSeat } };
+      case 'CHALLENGE':
+        return {
+          ...base,
+          action: 'challenge',
+          payload: {
+            doChallenge: Boolean(msg.challenge !== undefined ? msg.challenge : msg.doChallenge)
+          }
+        };
+      case 'SWAP_TARGET':
+        return { ...base, action: 'swap', payload: { targetSeat: msg.targetSeat } };
+      case 'SKIP_SWAP':
+        return { ...base, action: 'skipSwap', payload: {} };
+      default:
+        return base;
+    }
+  }
+
+  function buildGameStartedPayload(extra = {}) {
+    const players = (Array.isArray(extra.players) && extra.players.length > 0)
+      ? extra.players
+      : netState.players.slice();
+    return {
+      ...extra,
+      type: 'START_GAME',
+      code: netState.roomCode,
+      deckMode: extra.deckMode || netState.deckMode,
+      seat: netState.seat,
+      mySeat: netState.seat,
+      isHost: netState.isHost,
+      role: netState.isHost ? 'host' : 'guest',
+      players
+    };
+  }
+
   function handleGameAction(payload) {
-    emitLocal('gameAction', payload);
     if (!payload || typeof payload !== 'object') return;
     if (payload.type === 'START_GAME') {
       netState.started = true;
       if (payload.deckMode) netState.deckMode = payload.deckMode;
+      if (Array.isArray(payload.players) && payload.players.length > 0) {
+        netState.players = payload.players;
+        syncHostFromLobby();
+      }
       closeModal();
       showFlash(t('matchLive', { c: netState.roomCode || '' }));
-      emitLocal('gameStarted', payload);
+      emitLocal('gameStarted', buildGameStartedPayload(payload));
       renderLobby();
-    } else if (payload.type === 'STATE_SYNC') {
+      return;
+    }
+    if (payload.type === 'STATE_SYNC') {
       netState.gameState = payload.state;
+      // Mid-game guest reconnect: activate guest mode before delivering STATE_SYNC.
+      if (!netState.started && netState.roomCode && netState.seat > 0) {
+        netState.started = true;
+        emitLocal('gameStarted', buildGameStartedPayload());
+      }
       closeModal();
       emitLocal('stateUpdate', payload.state);
-    } else if (payload.type === 'GAME_OVER') {
-      emitLocal('gameOver', payload);
+      return;
     }
+    if (payload.type === 'GAME_OVER') {
+      emitLocal('gameOver', payload);
+      return;
+    }
+    emitLocal('gameAction', normalizeIncomingAction(payload));
   }
 
   const socketTransport = {
@@ -214,7 +300,7 @@
       netState.lastError = '';
       renderLobby();
 
-      const opts = { transports: ['websocket', 'polling'], reconnection: true, reconnectionAttempts: 8, timeout: 8000 };
+      const opts = { transports: ['websocket', 'polling'], reconnection: true, reconnectionAttempts: 8, timeout: 20000 };
       socket = target ? window.io(target, opts) : window.io(opts);
       const ev = CONFIG.events;
 
@@ -326,7 +412,7 @@
       };
       const onConn = () => finish(true);
       const onErr = () => finish(false);
-      const timer = setTimeout(() => finish(false), 8500);
+      const timer = setTimeout(() => finish(false), 21000);
       s.once('connect', onConn);
       s.once('connect_error', onErr);
     };
@@ -380,6 +466,9 @@
   }
 
   function leaveRoom() {
+    if (netState.roomCode && netState.connected) {
+      activeTransport().send(CONFIG.events.leaveRoom, {});
+    }
     emitLocal('leave', {});
     dropSessionLocal(SESSION_KEY);
     dropLocal(SESSION_KEY);
@@ -407,28 +496,44 @@
       renderLobby();
       return false;
     }
-    const payload = { type: 'START_GAME', seat: netState.seat, code: netState.roomCode, deckMode: netState.deckMode, ...options };
-    const sent = activeTransport().send(CONFIG.events.gameAction, payload);
+    const wirePayload = {
+      type: 'START_GAME',
+      seat: netState.seat,
+      code: netState.roomCode,
+      deckMode: netState.deckMode,
+      players: netState.players.slice(),
+      ...options
+    };
+    const sent = activeTransport().send(CONFIG.events.gameAction, wirePayload);
     if (sent) {
       netState.started = true;
       closeModal();
       showFlash(t('matchLive', { c: netState.roomCode }));
-      emitLocal('gameStarted', payload);
+      emitLocal('gameStarted', buildGameStartedPayload(wirePayload));
       renderLobby();
     }
     return sent;
   }
 
   const playCard = (card, color = null, targetSeat = null) =>
-    sendAction('PLAY_CARD', { cardId: typeof card === 'object' && card ? card.id : card, color, targetSeat });
+    sendAction('PLAY_CARD', {
+      cardId: typeof card === 'object' && card ? card.id : card,
+      card: typeof card === 'object' && card ? card : null,
+      color,
+      targetSeat
+    });
   const drawCard = () => sendAction('DRAW_CARD');
   const passTurn = () => sendAction('PASS_TURN');
   const callUno = () => sendAction('CALL_UNO');
   const catchUno = targetSeat => sendAction('CATCH_UNO', { targetSeat });
   const challenge = (accept = true) => sendAction('CHALLENGE', { challenge: Boolean(accept) });
   const swapTarget = targetSeat => sendAction('SWAP_TARGET', { targetSeat });
+  const skipSwap = () => sendAction('SKIP_SWAP');
   const requestSync = () => sendAction('REQUEST_SYNC');
-  const syncState = state => sendAction('STATE_SYNC', { state });
+  const syncState = state => {
+    netState.gameState = state;
+    return sendAction('STATE_SYNC', { state });
+  };
   const sendEmoji = icon =>
     (netState.roomCode && icon) ? activeTransport().send(CONFIG.events.sendEmoji, { icon: String(icon).slice(0, 12) }) : false;
 
@@ -631,6 +736,7 @@
     CONFIG,
     QUICK_EMOJIS,
     getState: () => ({ ...netState }),
+    getPlayers: () => netState.players.slice(),
     getRoomCode: () => netState.roomCode,
     getSeat: () => netState.seat,
     isHost: () => netState.isHost,
@@ -638,8 +744,11 @@
     setServerUrl(url) { CONFIG.serverUrl = normalizeServerUrl(url); saveLocal(SERVER_KEY, CONFIG.serverUrl); },
     connect: url => activeTransport().connect(url),
     disconnect: () => activeTransport().disconnect(),
-    createRoom, joinRoom, leaveRoom, startGame,
-    sendAction, playCard, drawCard, passTurn, callUno, catchUno, challenge, swapTarget, requestSync, syncState, sendEmoji,
+    createRoom, joinRoom, leaveRoom, leave: leaveRoom, startGame,
+    sendAction, playCard, drawCard, passTurn, callUno, catchUno,
+    challenge, respondChallenge: challenge,
+    swapTarget, pickSwap: swapTarget, skipSwap,
+    requestSync, syncState, sendEmoji,
     openLobby: openModal, closeLobby: closeModal, on, off,
     registerTransport(name, adapter) { if (name && adapter) transports.set(name, adapter); },
     useTransport(name) { if (!transports.has(name)) return false; netState.transport = name; renderLobby(); return true; }
