@@ -2443,7 +2443,15 @@
         const b = document.createElement('div');
         b.className = 'emoji-bubble';
         b.textContent = emoji;
-        seat.appendChild(b);
+        // Below the player, on top of everything, and not removed by a redraw.
+        const r = seat.getBoundingClientRect();
+        b.style.position = 'fixed';
+        b.style.left = `${Math.max(36, Math.min(window.innerWidth - 36, r.left + r.width / 2))}px`;
+        b.style.top = `${r.bottom + 8}px`;
+        b.style.bottom = 'auto';
+        b.style.zIndex = '1000'; b.style.fontSize = '1.8rem';
+        b.style.pointerEvents = 'none';
+        document.body.appendChild(b);
         setTimeout(() => { try { b.remove(); } catch (e) {} }, 1300);
       }
 
