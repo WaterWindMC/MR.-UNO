@@ -3361,6 +3361,8 @@
         fly(fromRect, toRect, card, opts = {}) {
           const { faceDown = false, duration = 250, endRot = 0 } = opts;
           return new Promise(resolve => {
+            // A hidden window can't show animations and slows timers: skip.
+            if (document.hidden) { resolve(); return; }
             let cleaned = false;
             const clone = (faceDown || !card) ? createBackEl('sz-hand') : createCardEl(card, 'sz-hand');
             clone.classList.add('fly-card');
@@ -4015,6 +4017,8 @@
           }
           if (isOnlineHost()) {
             online.lastFx = { kind: card.color === 'wild' ? 'wild' : 'play', color: state.activeColor, seat: pIdx };
+            // Tell guests right away, before penalty draws and other effects.
+            emitOnlineSync(online.lastFx);
           }
 
           // Check win BEFORE extra effects (except last-card +2/+4 draw before scoring!)
