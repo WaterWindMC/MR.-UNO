@@ -3355,7 +3355,10 @@
           return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
         },
         anchorFor(idx) {
-          if (idx === state.currentIdx && state.players[idx] && !state.players[idx].isBot) return DOM.handViewport;
+          const isMine = isOnline()
+            ? idx === online.mySeat
+            : (idx === state.currentIdx && state.players[idx] && !state.players[idx].isBot);
+          if (isMine) return DOM.handViewport;
           return document.querySelector(`.seat[data-idx="${idx}"]`) || DOM.opponentsArea;
         },
         fly(fromRect, toRect, card, opts = {}) {
