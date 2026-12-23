@@ -3017,7 +3017,8 @@
           });
           net.on('emoji', (data) => {
             if (data && typeof data.seat === 'number' && data.icon && state.active) {
-              showEmojiBubble(data.seat, data.icon);
+              if (data.seat === online.mySeat) showToast(data.icon);
+              else showEmojiBubble(data.seat, data.icon);
             }
           });
           net.on('gameStarted', (payload) => {
@@ -4746,8 +4747,44 @@
       }
 
       /* ================= 13. UI RENDERER ================= */
+      let emojiDock = null;
+      function updateEmojiDock() {
+        const net = netRef();
+        if (!emojiDock) {
+          if (!net || !isOnline()) return;
+          emojiDock = document.createElement('div');
+          emojiDock.style.cssText = 'position:fixed;right:10px;top:45%;transform:translateY(-50%);z-index:45;display:flex;flex-direction:column;align-items:flex-end;gap:6px;';
+          const list = document.createElement('div');
+          list.style.cssText = 'display:none;grid-template-columns:repeat(2,44px);gap:6px;';
+          const makeBtn = (label, onClick) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'btn btn-pill';
+            b.textContent = label;
+            b.style.cssText = 'width:44px;height:44px;padding:0;font-size:1.1rem;';
+            b.addEventListener('click', onClick);
+            return b;
+          };
+          let lastSent = 0;
+          net.QUICK_EMOJIS.forEach(icon => list.appendChild(makeBtn(icon, () => {
+            list.style.display = 'none';
+            if (Date.now() - lastSent < 1000) return;
+            lastSent = Date.now();
+            net.sendEmoji(icon);
+          })));
+          const toggle = makeBtn('😀', () => {
+            list.style.display = list.style.display === 'none' ? 'grid' : 'none';
+          });
+          toggle.setAttribute('aria-label', 'Quick reactions');
+          emojiDock.append(toggle, list);
+          DOM.gameTable.appendChild(emojiDock);
+        }
+        emojiDock.style.display = isOnline() ? 'flex' : 'none';
+      }
+
       function renderGame(hideHand = false, runFlip = false) {
         if (state.players.length === 0) return;
+        updateEmojiDock();
 
         // Dynamic Cosmic Background Color Tint
         document.documentElement.style.setProperty('--tint-rgb', COLOR_RGB[state.activeColor] || '124, 92, 255');
