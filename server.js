@@ -13,6 +13,7 @@ const io = new Server(server, {
   transports: ['websocket', 'polling']
 });
 
+const rank = require('./rank')(require('./accounts')(app));
 app.use(express.static(path.join(__dirname, 'www')));
 app.get('/health', (_req, res) => res.status(200).json({ ok: true }));
 app.get('/', (_req, res) => {
@@ -207,6 +208,13 @@ io.on('connection', (socket) => {
     const seat = room.players.findIndex((p) => p.sessionId === mySession);
     if (seat < 0) return;
 
+    // Ranking messages stay on the server.
+    if (payload.type === 'IDENTIFY') {
+      rank.identify(room.players[seat], payload.auth).catch((e) => console.error('[rank]', e.message));
+      return;
+    }
+    if (payload.type === 'HUMAN_MOVE') return rank.move(room, seat);
+
     const action = { ...payload, code: room.code, seat };
 
     if (action.type === 'START_GAME') {
@@ -225,6 +233,7 @@ io.on('connection', (socket) => {
     if (action.type === 'STATE_SYNC' && action.state) {
       if (seat !== 0) return;
       room.lastGameState = action.state;
+      rank.sync(room, action.state);
       socket.to(room.code).emit('GAME_ACTION', action);
       return;
     }
